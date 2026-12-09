@@ -1,0 +1,226 @@
+[
+  {
+    "title": "01. Quickstart: installeren, configureren en je eerste geverifieerde taak uitvoeren",
+    "section": "Deel I · Installatie & Kernprincipes",
+    "url": "tutorials/01-first-verified-task.html",
+    "isArticle": false,
+    "headings": "Stap 1: installeer de pstack-plugin Stap 2: voer /setup-pstack uit om modellen en reasoning-budgetten te configureren Stap 3: voer je eerste geverifieerde taak uit met /poteto-mode Stap 4: controleer de output en gebruiksgrenzen Hoe nu verder",
+    "excerpt": "Quickstart: installeren, configureren en je eerste geverifieerde taak uitvoeren Wanneer je voor het eerst AI gebruikt om code te schrijven, past het vaak een bestand aan en verklaart het werk voor voltooid. Soms controle"
+  },
+  {
+    "title": "02. Een end-to-end feature doorlopen van context tot gemergede PR",
+    "section": "Deel I · Installatie & Kernprincipes",
+    "url": "tutorials/02-end-to-end-feature-walkthrough.html",
+    "isArticle": false,
+    "headings": "Stap 1: Context, broncode en eerdere beslissingen afstemmen Stap 2: Verkennen met een wegwerpprototype en interfaces vastleggen Stap 3: Opsplitsen in verifieerbare PR-fasen met multi-phase-plan Stap 4: Gefaseerd implementeren, opschonen en adversariële review uitvoeren Stap 5: De PR openen, CI bewaken en verifiëren voor het mergen Zo herstel je wanneer de workflow afdwaalt Waar je hierna naartoe kunt",
+    "excerpt": "Een end-to-end feature doorlopen van context tot gemergede PR Na het afronden van je eerste taak rond een enkel endpoint is de volgende stap om pstack toe te passen op een echte module-overstijgende feature. De meest gem"
+  },
+  {
+    "title": "03. /poteto-mode starten, prompts aanscherpen en tussentijds bijsturen",
+    "section": "Deel I · Installatie & Kernprincipes",
+    "url": "how-to/01-frame-prompts-and-steer.html",
+    "isArticle": false,
+    "headings": "/poteto-mode starten, wisselen van taak en triviale wijzigingen overslaan Vraag eerst /poteto-help zonder execution-tokens te verbruiken Formuleer je doel en acceptatiecriteria in plaats van skills op te sommen Vier manieren om je prompt aan te scherpen voordat je code bewerkt 1. Controleer het begrip met /in-your-own-words 2. Verdiep je prompt met /sharpen 3. Voeg vaktermen toe met /reframe 4. Leer de code en afwegingen met /teach Stuur in een enkele zin bij wanneer de uitvoering afdrijft Waar je verder kunt gaan",
+    "excerpt": "/poteto-mode starten, prompts aanscherpen en tussentijds bijsturen Bij het prompten van een AI komen twee veelvoorkomende fouten voor: te vaag blijven of elke stap tot in detail voorschrijven. Alleen \"optimaliseer dit\" z"
+  },
+  {
+    "title": "04. Waarom verificatie voorafgaat aan schaalvergroting",
+    "section": "Deel I · Installatie & Kernprincipes",
+    "url": "explanation/01-why-verification-precedes-scale.html",
+    "isArticle": false,
+    "headings": "Schaalt parallellisme de opleversnelheid of de review debt? Vervang vertrouwen in het model door reproduceerbaar bewijs Zet handmatige herhaling om in een herbruikbare hefboom Veranker herhaalde lessen in structurele vangrails Hoe drie verdedigingslinies betrouwbaar parallellisme ondersteunen Verder lezen",
+    "excerpt": "Waarom verificatie voorafgaat aan schaalvergroting Wie voor het eerst met AI-codeertools werkt, deelt vaak dezelfde intuïtie: als één agent snel code schrijft, zou het parallel draaien van vijf of tien agents de oplevers"
+  },
+  {
+    "title": "05. Een onbekende codebase, eigenaarschap en ontwerpgeschiedenis begrijpen",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/02-understand-unfamiliar-code.html",
+    "isArticle": false,
+    "headings": "Kies de juiste skill voor je vraag Runtime-gedrag en eigenaarschap traceren (/how) Ontwerpoverwegingen, postmortems en legacy-drempelwaarden traceren (/why) Echt begrip opbouwen met heldere walkthroughs (/teach) Eerdere context herstellen voordat je gaat wijzigen (/recall) Vreemde legacy-patronen benoemen voordat je ze wijzigt (/reframe) Hoe nu verder",
+    "excerpt": "Een onbekende codebase, eigenaarschap en ontwerpgeschiedenis begrijpen Code aanpassen die je niet begrijpt is de snelste manier om subtiele regressies te introduceren, en dat geldt voor zowel mensen als agents. AI-wijzig"
+  },
+  {
+    "title": "06. Leg contracten, architectuur en prototypes vast vóór het coderen",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/03-design-contracts-and-prototypes.html",
+    "isArticle": false,
+    "headings": "Schrijf eerst de caller-README om het contract vast te leggen Leg interface-vormen en state-eigenaarschap vast met /architect Verken opties met wegwerpprototypes (prototype) Test onder druk met /interrogate en leg het plan vast Veelvoorkomende afwijkingen en snelle bijsturing Hoe nu verder",
+    "excerpt": "Leg contracten, architectuur en prototypes vast vóór het coderen Bij het ontwerpen van een nieuwe module of een module-overschrijdende wijziging trappen teams meestal in een van twee valkuilen: ze accepteren de eerste st"
+  },
+  {
+    "title": "07. Bugs onderzoeken en oplossen met /poteto-mode",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/04-investigate-and-fix-bugs.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Read-only codeonderzoek (investigation) Scenario 2: Diagnose van live processen (runtime-forensics) Scenario 3: Bugs reproduceren en oplossen (bug-fix) Scenario 4: Fixes aansturen met /tdd en omgaan met flaky tests Hoe je de AI kunt corrigeren als hij stappen overslaat Hoe nu verder",
+    "excerpt": "Bugs onderzoeken en oplossen met /poteto-mode Als je een AI vraagt om een bug direct op te lossen, leest die vaak een paar regels code, gokt een oorzaak en voegt snel wat null-checks toe als pleister. Zulke patches stopp"
+  },
+  {
+    "title": "08. Features bouwen en veilig refactoren met /poteto-mode",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/05-build-features-and-refactor.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Een nieuwe feature bouwen (feature) Scenario 2: Structureel refactoren zonder gedragsverandering (refactoring) Scenario 3: Pixelnauwkeurige UI-migratie (visual-parity) Veelvoorkomende afwijkingen en snelle bijsturing Hoe nu verder",
+    "excerpt": "Features bouwen en veilig refactoren met /poteto-mode Wanneer je een AI rechtstreeks vraagt om een feature toe te voegen of oude code op te schonen, schrijft die vaak al logica voordat datastructuren en modulegrenzen vas"
+  },
+  {
+    "title": "09. Profileer bottlenecks en optimaliseer performance met /poteto-mode",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/06-profile-and-optimize-perf.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Een traag endpoint of trage job oplossen (perf-issue) Scenario 2: Opgeslagen tracebestanden analyseren (trace-forensics) Scenario 3: Optimalisatie van een metriek in meerdere rondes (hillclimb) Controleer elke reeks cijfers met /benchmark-checklist Hoe nu verder",
+    "excerpt": "Profileer bottlenecks en optimaliseer performance met /poteto-mode Wanneer je een AI vraagt om trage code direct te optimaliseren, voegt die vaak snel een cachelaag toe of past een lus aan, en beweert soms zelfs een grot"
+  },
+  {
+    "title": "10. Herhaalbare runtime-verificatieskills voor je project bouwen",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/07-build-runtime-verification.html",
+    "isArticle": false,
+    "headings": "Een verificatiehandleiding voor je project genereren met /create-verification-skill /verify-* aanroepen tijdens dagelijkse ontwikkeling Interne CLI's en ops-scripts ontwerpen voor mensen en agents (build-the-lever) Je feature-kaart synchroon houden met /maintain-verification-skill Veelgemaakte fouten en hoe je ze corrigeert Hoe nu verder",
+    "excerpt": "Herhaalbare runtime-verificatieskills voor je project bouwen Elke keer dat je een nieuw AI-gesprek start, gedraagt de agent zich alsof hij je repository voor het eerst ziet. Hij weet niet hoe hij lokale services moet sta"
+  },
+  {
+    "title": "11. Vang concurrency- en state-machine-bugs af met formele verificatie en statecharts",
+    "section": "Deel II · Dagelijkse ontwikkeling & Verificatie",
+    "url": "how-to/08-formal-verification-and-statecharts.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Formele verificatie opzetten voor kritieke invarianten (/create-formal-verification-skill) Scenario 2: Modellen gesynchroniseerd houden na refactors (/maintain-formal-verification-skill) Scenario 3: TLA+-modellen omzetten in voor de business leesbare statecharts (/statechart) Scenario 4: Lean 4-bewijzen direct visualiseren (v0.15.50) Veelgemaakte fouten en snelle correcties Hoe nu verder",
+    "excerpt": "Vang concurrency- en state-machine-bugs af met formele verificatie en statecharts Unittests en live verificatie dekken de paden die je actief aanstuurt. Concurrency-bugs, zoals twee requests die tegelijk de voorraad van "
+  },
+  {
+    "title": "12. Parallel ontwikkelen en code review vanuit meerdere invalshoeken",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "how-to/09-parallel-work-and-code-review.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Concurrerende implementaties uitspelen en het beste samenvoegen (/arena) Scenario 2: Dekking opsplitsen en batchtaken parallel draaien (/swarm) Scenario 3: Adversariële bugjacht en impactanalyse (/interrogate en /blast-radius) Scenario 4: Ruiscomments verwijderen en TypeScript-types aanscherpen Veelvoorkomende valkuilen en bijstuurzinnen Waar je hierna naartoe gaat",
+    "excerpt": "Parallel ontwikkelen en code review vanuit meerdere invalshoeken Wanneer één enkele AI code schrijft langs één gedachtelijn, kiest deze bij de eerste stap vaak de verkeerde structuur of lost een directe fout op terwijl n"
+  },
+  {
+    "title": "13. PR's van teamgenoten beoordelen en menselijke review-threads afhandelen",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "how-to/10-review-others-prs-and-threads.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Een PR begrijpen en de grondoorzaak toetsen met /teach Scenario 2: Een kleine diff die je niet volledig vertrouwt controleren met /blast-radius Scenario 3: Een geclaimde versnelling toetsen met /benchmark-checklist Scenario 4: Een inkomende branch aan de tand voelen met /interrogate Scenario 5: Reageren op threads van mensen en bots of eenmalige controles uitvoeren met babysit Sneloverzicht voor PR-review en threadafhandeling Hoe nu verder",
+    "excerpt": "PR's van teamgenoten beoordelen en menselijke review-threads afhandelen Het beoordelen van andermans PR gaat meestal op een van twee manieren mis. Je scant de diff, keurt hem goed omdat het aannemelijk oogt en laat zo ee"
+  },
+  {
+    "title": "14. Verstuur PR's, houd CI in de gaten en merge veilig",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "how-to/11-pr-shipping-and-babysit.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Open een PR klaar voor review (opening-a-pr) Scenario 2: Schrijf commitberichten, changelogs en scherpe PR-beschrijvingen met /technical-writing en /unslop Scenario 3: PR-checks bewaken (babysit in drive-modus) Scenario 4: Onafhankelijke verificatie en gestapeld mergen (shipping) Scenario 5: Groot werk opsplitsen in een meerfasig PR-plan (multi-phase-plan) Scenario 6: Verouderde worktrees en schijfruimte opschonen (worktree-cleanup) Veelvoorkomende patronen van overschrijding en bijsturende zinnen Hoe nu verder",
+    "excerpt": "Verstuur PR's, houd CI in de gaten en merge veilig Lokaal slagende tests zijn nog maar de helft van het shippen. Wanneer je een AI zelfstandig PR's laat openen, CI laat bewaken en naar trunk laat mergen, slaat deze vaak "
+  },
+  {
+    "title": "15. Zelfstandige nachtruns, pauzeren en overdracht",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "how-to/12-overnight-and-handover.html",
+    "isArticle": false,
+    "headings": "Enkelvoudige nachtruns: autonomous-run en /loop Parallelle batchlevering: autopilot-full en autopilot-stack Eigen workflows als geen Playbook past: /figure-it-out Netjes pauzeren en branches overnemen: pause-safely en session-pickup Veilig pauzeren met pause-safely Een eerdere branch hervatten met session-pickup Snel bijpraten en beslissingen auditen bij terugkomst Hoe nu verder",
+    "excerpt": "Zelfstandige nachtruns, pauzeren en overdracht Als je een AI urenlang zelfstandig laat draaien, komen twee faalmodi snel naar voren. Zonder objectieve eindvoorwaarde stopt hij te vroeg met een zwak resultaat. Of hij laat"
+  },
+  {
+    "title": "16. Teamstandaarden en custom skills",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "how-to/13-team-standards-and-custom-skills.html",
+    "isArticle": false,
+    "headings": "Weer herhaalde fouten uit de repo met /correct Licht opgeblazen agent-documentatie door en snoei met /no-prose Zet sessielessen om in skill-aanpassingen met /reflect Bouw custom workflow-skills en test ze blind (eval) Genereer een persoonlijke mode-skill en schrijf taak-skills Test skill-wijzigingen blind met eval Houd documentatie scherp met /technical-writing, /unslop en /bro Hoe nu verder",
+    "excerpt": "Teamstandaarden en custom skills Een AI in de chat corrigeren beschermt alleen het huidige gesprek; een nieuwe sessie maakt dezelfde fout opnieuw. Een nieuwe agent kijkt naar de bestanden die hij opent en kopieert nabijg"
+  },
+  {
+    "title": "17. Architectuur, adapters en veilige automatisering",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "explanation/02-architecture-and-safe-automation.html",
+    "isArticle": false,
+    "headings": "De lazy-loading router /poteto-mode en subagent-isolatie Rolgebaseerde modelrouting en multi-host adapters De codebase als duurzaam geheugen en de vier fasen naar veilige automatisering Verder lezen",
+    "excerpt": "Architectuur, adapters en veilige automatisering Om te begrijpen hoe pstack onder de motorkap werkt, draait het om drie ideeën: hoe de router een eindig contextvenster beschermt, hoe modelrouting en host-adapters workflo"
+  },
+  {
+    "title": "18. pstack vergeleken met gangbare AI-engineeringworkflows",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "explanation/03-comparing-ai-engineering-workflows.html",
+    "isArticle": false,
+    "headings": "Overzicht van zes gangbare workflows Verdieping: waarin elk systeem verschilt van pstack 1. Vergeleken met Matt Pococks /grill-me (mattpocock/skills) 2. Vergeleken met obra/superpowers 3. Vergeleken met garrytan/gstack 4. Vergeleken met EveryInc/compound-engineering-plugin 5. Vergeleken met github/spec-kit en BMAD-METHOD Hoe te kiezen en te combineren Waar nu verder",
+    "excerpt": "pstack vergeleken met gangbare AI-engineeringworkflows Zodra een team voorbij ad-hoc chatprompting groeit, is de volgende vraag welk engineering-harness de meest betrouwbare resultaten oplevert. Naast pstack worden versc"
+  },
+  {
+    "title": "19. Kostengrenzen, upgrades en troubleshooting-FAQ",
+    "section": "Deel III · Parallel werken, Oplevering & Teamstandaarden",
+    "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
+    "isArticle": false,
+    "headings": "Wanneer je /poteto-mode niet gebruikt en hoe je afsluit Houd token- en modelkosten onder controle Kostenloze routering en probleemoplossing met /poteto-help Opmerkingen voor upgrades en migratie Waar ga je hierna naartoe",
+    "excerpt": "Kostengrenzen, upgrades en troubleshooting-FAQ pstack ruilt extra tokens en doorlooptijd in voor subagents, onafhankelijke verificatie en reviewpanels met meerdere modellen. De volledige workflow draaien voor een wijzigi"
+  },
+  {
+    "title": "20. Playbooks-snelreferentie voor alle 22 checklists",
+    "section": "Deel IV · Volledige naslag & Woordenlijst",
+    "url": "reference/01-playbooks-reference.html",
+    "isArticle": false,
+    "headings": "Korte engineering-begrippenlijst Onderzoek en triage Implementatie Verificatie en optimalisatie PR en oplevering Automatisering en meta Terugvaloptie als geen enkel playbook past Waar nu verder",
+    "excerpt": "Playbooks-snelreferentie voor alle 22 checklists /poteto-mode is het centrale taakstartpunt in pstack. Wanneer je een verzoek stuurt, koppelt de agent het aan een van de 22 ingebouwde checklists (playbooks), laadt de sta"
+  },
+  {
+    "title": "21. Volledige referentie voor 36 skills en 2 ingebouwde agents",
+    "section": "Deel IV · Volledige naslag & Woordenlijst",
+    "url": "reference/02-skills-reference.html",
+    "isArticle": false,
+    "headings": "Aanroepmodi en algemene grenzen Snelreferentie voor de 36 functionele skills Start, setup en hulp (3 skills) Vereisten aanscherpen en communicatie (6 skills) Codebegrip en context ophalen (4 skills) Architectuur, programmeren en code review (7 skills) Parallelle samenwerking, langlopende taken en tool-setup (5 skills) Voortgangssynchronisatie per sessie (2 skills) Runtime- en formele verificatie (5 skills) Lessen vastleggen en teamstandaarden (4 skills) Snelreferentie voor de 2 ingebouwde agents Verwarrende mogelijkheden en grenzen van host-commando's Kiezen tussen vergelijkbare skills Veelvoorkomende slash-commando's die niet in pstack zitten Functies exclusief voor Cursor en overslaggedrag in Antigravity Vervolgstappen",
+    "excerpt": "Volledige referentie voor 36 skills en 2 ingebouwde agents Deze referentie is gebaseerd op de lokale broncode van de pstack-plugin (v0.15.51). Het document behandelt alle 36 functionele Skills (taakgerichte instructiepak"
+  },
+  {
+    "title": "22. Referentie voor 24 engineeringprincipes",
+    "section": "Deel IV · Volledige naslag & Woordenlijst",
+    "url": "reference/03-principles-reference.html",
+    "isArticle": false,
+    "headings": "Zo gebruik je deze referentie Kernprincipes voor ontwerp (10) Principes voor architectuur en datagrenzen (6) Principes voor verificatie en debuggen (5) Principes voor delegatie en samenwerking (2) Metaprincipe (1) Veelgebruikte correctieprompts Waar je hierna naartoe kunt",
+    "excerpt": "Referentie voor 24 engineeringprincipes In pstack (v0.15.51) is een engineeringprincipe een beslisregel, geen stapsgewijze Playbook-checklist en geen zelfstandige Skill-tool. /poteto-mode laadt elk principe op aanvraag z"
+  },
+  {
+    "title": "23. Gespecialiseerde referentie, cross-host setup en begrippenlijst",
+    "section": "Deel IV · Volledige naslag & Woordenlijst",
+    "url": "reference/04-specialized-reference-and-glossary.html",
+    "isArticle": false,
+    "headings": "De 16 TypeScript-engineeringregels Parameters voor /statechart, Pele en Lean 4-snelreferentie TLA+ view-API, budgetten en Pele-rendering Lean 4 (v4.34.1) outputs, view-soundness en exitcodes Snelreferentie voor koppeling van de /make-bot-ui-bedieningspagina Begrippenlijst van het handboek Cross-host installatie- en upgradereferentie Vervolgstappen",
+    "excerpt": "Gespecialiseerde referentie, cross-host setup en begrippenlijst Deze pagina bundelt vijf veel geraadpleegde referenties: alle 16 TypeScript-engineeringregels uit /typescript-best-practices, de flags en exitcodes van /sta"
+  },
+  {
+    "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",
+    "section": "Verdiepende essays (ZH)",
+    "url": "articles/01-architecture.html",
+    "isArticle": true,
+    "headings": "深度第 1 篇",
+    "excerpt": "单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。"
+  },
+  {
+    "title": "从编译通过到证明能跑：pstack 的单任务开发与排障流程",
+    "section": "Verdiepende essays (ZH)",
+    "url": "articles/02-dev-debug-loop.html",
+    "isArticle": true,
+    "headings": "深度第 2 篇",
+    "excerpt": "把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。"
+  },
+  {
+    "title": "什么时候该上多代理：分清 /arena、/swarm 与 /interrogate",
+    "section": "Verdiepende essays (ZH)",
+    "url": "articles/03-multi-agent.html",
+    "isArticle": true,
+    "headings": "深度第 3 篇",
+    "excerpt": "比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。"
+  },
+  {
+    "title": "24 条原则与 /correct：把一次纠偏变成永久防线",
+    "section": "Verdiepende essays (ZH)",
+    "url": "articles/04-principles-correct.html",
+    "isArticle": true,
+    "headings": "深度第 4 篇",
+    "excerpt": "用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。"
+  },
+  {
+    "title": "无人值守、安全合入与跨平台适配：pstack 的工程化收官",
+    "section": "Verdiepende essays (ZH)",
+    "url": "articles/05-shipping-autonomous.html",
+    "isArticle": true,
+    "headings": "深度第 5 篇",
+    "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
+  }
+]

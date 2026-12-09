@@ -1,0 +1,226 @@
+[
+  {
+    "title": "01. Bắt đầu nhanh: cài đặt, cấu hình và chạy task đầu tiên được kiểm chứng",
+    "section": "Phần I · Khởi đầu & Tư duy cốt lõi",
+    "url": "tutorials/01-first-verified-task.html",
+    "isArticle": false,
+    "headings": "Bước 1: cài đặt plugin pstack Bước 2: chạy /setup-pstack để cấu hình model và reasoning budget Bước 3: chạy task đầu tiên được kiểm chứng với /poteto-mode Bước 4: kiểm chứng đầu ra và giới hạn sử dụng Bước tiếp theo",
+    "excerpt": "Bắt đầu nhanh: cài đặt, cấu hình và chạy task đầu tiên được kiểm chứng Khi mới dùng AI để viết code, AI thường sửa xong một file rồi báo hoàn thành. Đôi khi nó chỉ kiểm tra code biên dịch được hay không, còn endpoint thì"
+  },
+  {
+    "title": "02. Đi trọn một tính năng end-to-end từ ngữ cảnh đến khi merge PR",
+    "section": "Phần I · Khởi đầu & Tư duy cốt lõi",
+    "url": "tutorials/02-end-to-end-feature-walkthrough.html",
+    "isArticle": false,
+    "headings": "Bước 1: Đồng bộ ngữ cảnh, mã nguồn và các quyết định cũ Bước 2: Thăm dò bằng prototype dùng một lần và chốt giao diện Bước 3: Chia nhỏ thành các chặng PR có thể kiểm chứng với multi-phase-plan Bước 4: Triển khai theo từng pha, dọn sạch và chạy review đối kháng Bước 5: Mở PR, trông chừng CI và kiểm chứng trước khi merge Cách kéo lại khi quy trình bị trôi Đi tiếp từ đây",
+    "excerpt": "Đi trọn một tính năng end-to-end từ ngữ cảnh đến khi merge PR Sau khi hoàn thành tác vụ single-endpoint đầu tiên, bước tiếp theo là áp dụng pstack cho một tính năng thực tế xuyên suốt nhiều module. Sai lầm phổ biến nhất "
+  },
+  {
+    "title": "03. Bắt đầu /poteto-mode, tinh chỉnh prompt và điều hướng giữa chừng",
+    "section": "Phần I · Khởi đầu & Tư duy cốt lõi",
+    "url": "how-to/01-frame-prompts-and-steer.html",
+    "isArticle": false,
+    "headings": "Bắt đầu /poteto-mode, chuyển tác vụ và bỏ qua các sửa đổi nhỏ Hỏi /poteto-help trước mà không tốn execution token Nêu rõ mục tiêu và tiêu chí nghiệm thu thay vì liệt kê skill Bốn cách làm sắc nét prompt trước khi sửa code 1. Kiểm tra mức độ hiểu với /in-your-own-words 2. Đào sâu prompt với /sharpen 3. Bổ sung thuật ngữ kỹ thuật với /reframe 4. Tìm hiểu code và các đánh đổi thiết kế với /teach Chỉnh hướng chỉ bằng một câu khi quá trình chạy bị lệch Đọc tiếp ở đâu",
+    "excerpt": "Bắt đầu /poteto-mode, tinh chỉnh prompt và điều hướng giữa chừng Hai lỗi phổ biến thường gặp khi prompt cho AI là nói quá mơ hồ hoặc chỉ đạo chi tiết từng bước. Chỉ nói \"tối ưu hóa chỗ này\" buộc agent phải đoán tiêu chí "
+  },
+  {
+    "title": "04. Vì sao cần kiểm chứng trước khi mở rộng song song",
+    "section": "Phần I · Khởi đầu & Tư duy cốt lõi",
+    "url": "explanation/01-why-verification-precedes-scale.html",
+    "isArticle": false,
+    "headings": "Chạy song song mở rộng tốc độ bàn giao hay nợ review? Thay niềm tin vào model bằng bằng chứng tái hiện được Biến thao tác lặp lại thủ công thành đòn bẩy chạy lại được Mã hóa bài học lặp lại thành hàng rào cấu trúc Ba lớp phòng thủ hỗ trợ chạy song song tin cậy như thế nào Bước tiếp theo",
+    "excerpt": "Vì sao cần kiểm chứng trước khi mở rộng song song Khi mới tiếp cận các công cụ AI viết code, nhiều người thường có chung một trực giác: nếu một agent viết code nhanh, chạy song song năm hay mười agent sẽ nhân tốc độ bàn "
+  },
+  {
+    "title": "05. Hiểu codebase lạ, quyền sở hữu và lịch sử thiết kế",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/02-understand-unfamiliar-code.html",
+    "isArticle": false,
+    "headings": "Chọn đúng skill cho câu hỏi của bạn Truy vết hành vi runtime và quyền sở hữu (/how) Truy vết lý do thiết kế, postmortem và các ngưỡng cũ (/why) Xây dựng hiểu biết thực chất qua giải thích trực quan (/teach) Khôi phục ngữ cảnh trước khi sửa code (/recall) Gọi tên đúng pattern legacy lạ trước khi sửa (/reframe) Bước tiếp theo",
+    "excerpt": "Hiểu codebase lạ, quyền sở hữu và lịch sử thiết kế Sửa code khi chưa hiểu rõ là cách nhanh nhất để đẩy regression ngầm lên production, điều này đúng với cả con người lẫn agent. Bản sửa của AI thường hỏng vì một trong hai"
+  },
+  {
+    "title": "06. Chốt contract, kiến trúc và prototype trước khi viết code",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/03-design-contracts-and-prototypes.html",
+    "isArticle": false,
+    "headings": "Viết README cho caller trước để chốt contract Định hình interface và quyền sở hữu trạng thái với /architect Khám phá các phương án bằng prototype dùng một lần (prototype) Kiểm tra áp lực với /interrogate và chốt kế hoạch Các lỗi lệch hướng thường gặp và cách chỉnh nhanh Đi tiếp tới đâu",
+    "excerpt": "Chốt contract, kiến trúc và prototype trước khi viết code Khi thiết kế một module mới hoặc một thay đổi xuyên biên giới giữa các thành phần, các nhóm thường rơi vào một trong hai cái bẫy: chấp nhận ngay cấu trúc đầu tiên"
+  },
+  {
+    "title": "07. Điều tra và sửa bug với /poteto-mode",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/04-investigate-and-fix-bugs.html",
+    "isArticle": false,
+    "headings": "Kịch bản 1: Điều tra code ở chế độ chỉ đọc (investigation) Kịch bản 2: Chẩn đoán tiến trình đang chạy (runtime-forensics) Kịch bản 3: Tái hiện và sửa bug (bug-fix) Kịch bản 4: Dẫn dắt việc sửa lỗi bằng /tdd và xử lý flaky test Cách chỉnh lại AI khi nó bỏ qua các bước Đọc tiếp ở đâu",
+    "excerpt": "Điều tra và sửa bug với /poteto-mode Khi bạn yêu cầu AI sửa thẳng một bug, nó thường chỉ đọc vài dòng code, đoán nguyên nhân rồi chắp vá bằng vài lệnh kiểm tra null. Các bản vá kiểu đó chỉ chặn lỗi trên bề mặt, nhưng lại"
+  },
+  {
+    "title": "08. Xây dựng tính năng và refactor an toàn với /poteto-mode",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/05-build-features-and-refactor.html",
+    "isArticle": false,
+    "headings": "Kịch bản 1: Xây dựng tính năng mới (feature) Kịch bản 2: Refactor cấu trúc mà không làm thay đổi hành vi (refactoring) Kịch bản 3: Chuyển đổi UI chuẩn xác từng pixel (visual-parity) Các lỗi lệch hướng thường gặp và cách chỉnh nhanh Đi tiếp tới đâu",
+    "excerpt": "Xây dựng tính năng và refactor an toàn với /poteto-mode Khi bạn yêu cầu trực tiếp một AI thêm tính năng mới hoặc dọn dẹp code cũ, nó thường viết logic trước khi chốt cấu trúc dữ liệu và ranh giới module. Kết quả là tính "
+  },
+  {
+    "title": "09. Đo điểm nghẽn và tối ưu hiệu năng với /poteto-mode",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/06-profile-and-optimize-perf.html",
+    "isArticle": false,
+    "headings": "Kịch bản 1: Sửa một endpoint hoặc job bị chậm (perf-issue) Kịch bản 2: Phân tích các file trace đã lưu (trace-forensics) Kịch bản 3: Chạy tối ưu chỉ số qua nhiều vòng lặp (hillclimb) Kiểm tra mọi bộ số liệu với /benchmark-checklist Đọc tiếp ở đâu",
+    "excerpt": "Đo điểm nghẽn và tối ưu hiệu năng với /poteto-mode Khi bạn yêu cầu AI tối ưu thẳng một đoạn code chậm, nó thường thêm vội một lớp cache hoặc tinh chỉnh một vòng lặp, thậm chí tuyên bố đã tăng tốc đáng kể mà không hề đo đ"
+  },
+  {
+    "title": "10. Xây dựng skill xác minh runtime lặp lại cho dự án của bạn",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/07-build-runtime-verification.html",
+    "isArticle": false,
+    "headings": "Tạo sổ tay xác minh cho dự án với /create-verification-skill Gọi /verify-* trong quá trình phát triển hằng ngày Thiết kế CLI nội bộ và ops script cho cả người và agent (build-the-lever) Giữ feature map luôn đồng bộ với /maintain-verification-skill Các lỗi thường gặp và cách chỉnh lại Đọc tiếp ở đâu",
+    "excerpt": "Xây dựng skill xác minh runtime lặp lại cho dự án của bạn Mỗi khi bạn bắt đầu một cuộc hội thoại AI mới, agent hành xử như thể mới nhìn thấy repository của bạn lần đầu. Nó không biết cách khởi động các service local, tài"
+  },
+  {
+    "title": "11. Bắt bug concurrency và state machine bằng xác minh hình thức và statechart",
+    "section": "Phần II · Phát triển hằng ngày & Xác minh",
+    "url": "how-to/08-formal-verification-and-statecharts.html",
+    "isArticle": false,
+    "headings": "Kịch bản 1: Tạo xác minh hình thức cho các bất biến trọng yếu (/create-formal-verification-skill) Kịch bản 2: Giữ mô hình đồng bộ sau khi refactor (/maintain-formal-verification-skill) Kịch bản 3: Biến mô hình TLA+ thành statechart dễ đọc theo ngôn ngữ nghiệp vụ (/statechart) Kịch bản 4: Trực quan hóa trực tiếp các chứng minh Lean 4 (v0.15.50) Sai lầm thường gặp và cách chỉnh nhanh Đọc tiếp ở đâu",
+    "excerpt": "Bắt bug concurrency và state machine bằng xác minh hình thức và statechart Unit test và xác minh khi chạy thực tế bao phủ các luồng bạn chủ động kích hoạt. Những bug concurrency như hai request cùng trừ tồn kho của một m"
+  },
+  {
+    "title": "12. Phát triển song song và code review đa góc nhìn",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "how-to/09-parallel-work-and-code-review.html",
+    "isArticle": false,
+    "headings": "Kịch bản 1: Cho các phương án cạnh tranh và gộp phần tốt nhất (/arena) Kịch bản 2: Chia shard phạm vi kiểm tra và chạy tác vụ hàng loạt song song (/swarm) Kịch bản 3: Săn lỗi phản biện và phân tích tác động (/interrogate và /blast-radius) Kịch bản 4: Dọn comment nhiễu và siết chặt kiểu TypeScript Các bẫy thường gặp và câu chỉnh hướng Đọc tiếp ở đâu",
+    "excerpt": "Phát triển song song và code review đa góc nhìn Khi một AI duy nhất viết code theo một mạch suy nghĩ, nó thường chọn sai cấu trúc ngay từ bước đầu hoặc chỉ vá lỗi trước mắt mà bỏ sót tác dụng phụ ở các thành phần phía sa"
+  },
+  {
+    "title": "13. Review PR của đồng đội và xử lý thread góp ý",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "how-to/10-review-others-prs-and-threads.html",
+    "isArticle": false,
+    "headings": "Tình huống 1: Hiểu một PR và kiểm chứng nguyên nhân gốc với /teach Tình huống 2: Kiểm tra một diff nhỏ bạn chưa hoàn toàn tin tưởng với /blast-radius Tình huống 3: Thẩm định mức tăng tốc được tuyên bố với /benchmark-checklist Tình huống 4: Kiểm thử áp lực một branch PR đến với /interrogate Tình huống 5: Trả lời thread từ người và bot hoặc kiểm tra một lần với babysit Tra cứu nhanh cho review PR và xử lý thread Đọc tiếp",
+    "excerpt": "Review PR của đồng đội và xử lý thread góp ý Việc review PR của người khác thường thất bại theo một trong hai kiểu. Hoặc bạn lướt nhanh diff, approve vì thấy có vẻ hợp lý, rồi để lọt một regression ngầm vào trunk. Hoặc b"
+  },
+  {
+    "title": "14. Ship PR, theo dõi CI và merge an toàn",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "how-to/11-pr-shipping-and-babysit.html",
+    "isArticle": false,
+    "headings": "Kịch bản 1: Mở PR sẵn sàng review (opening-a-pr) Kịch bản 2: Viết commit message, changelog và mô tả PR sắc nét với /technical-writing và /unslop Kịch bản 3: Theo dõi kiểm tra PR (babysit ở chế độ drive) Kịch bản 4: Xác minh độc lập và merge chồng tầng (shipping) Kịch bản 5: Chia tác vụ lớn thành kế hoạch PR nhiều giai đoạn (multi-phase-plan) Kịch bản 6: Dọn dẹp worktree cũ và giải phóng dung lượng đĩa (worktree-cleanup) Các lỗi vượt ranh giới thường gặp và câu lệnh điều hướng Đọc tiếp ở đâu",
+    "excerpt": "Ship PR, theo dõi CI và merge an toàn Vượt qua các bài test ở local mới chỉ là một nửa chặng đường để đưa code lên production. Khi bạn để AI tự mở PR, theo dõi CI và merge vào nhánh chính (trunk), nó thường bỏ qua bước x"
+  },
+  {
+    "title": "15. Chạy tự động qua đêm, tạm dừng và bàn giao",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "how-to/12-overnight-and-handover.html",
+    "isArticle": false,
+    "headings": "Chạy tự động một tác vụ qua đêm: autonomous-run và /loop Ship song song theo lô: autopilot-full và autopilot-stack Workflow tùy biến khi không có Playbook nào khớp: /figure-it-out Tạm dừng gọn gàng và tiếp quản branch: pause-safely và session-pickup Tạm dừng an toàn với pause-safely Tiếp tục một branch cũ với session-pickup Nắm bắt nhanh tình hình và kiểm tra lại quyết định khi quay lại Đọc tiếp",
+    "excerpt": "Chạy tự động qua đêm, tạm dừng và bàn giao Khi để AI tự chạy hàng giờ liền, hai kiểu lỗi rất nhanh xuất hiện. Nếu không có điều kiện kết thúc khách quan, nó sẽ dừng sớm với một kết quả sơ sài. Hoặc nó để lại những phần s"
+  },
+  {
+    "title": "16. Tiêu chuẩn nhóm và skill tùy biến",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "how-to/13-team-standards-and-custom-skills.html",
+    "isArticle": false,
+    "headings": "Chặn lỗi lặp lại ngay trong repo bằng /correct Kiểm toán và cắt tỉa tài liệu phình to cho agent bằng /no-prose Biến bài học từ session thành bản chỉnh sửa skill bằng /reflect Xây dựng skill workflow tùy biến và kiểm thử mù (eval) Tạo mode skill cá nhân và viết skill tác vụ Kiểm thử mù các thay đổi của skill bằng eval Giữ tài liệu gọn sắc với /technical-writing, /unslop và /bro Bước tiếp theo",
+    "excerpt": "Tiêu chuẩn nhóm và skill tùy biến Việc sửa lỗi cho AI ngay trong khung chat chỉ bảo vệ được cuộc trò chuyện hiện tại; một session mới sẽ lặp lại đúng sai lầm đó. Một agent mới sẽ nhìn vào các file mà nó mở và sao chép cá"
+  },
+  {
+    "title": "17. Kiến trúc, adapter và tự động hóa an toàn",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "explanation/02-architecture-and-safe-automation.html",
+    "isArticle": false,
+    "headings": "Bộ định tuyến tải lười /poteto-mode và cô lập subagent Phân tuyến model theo vai trò và adapter đa nền tảng Codebase như bộ nhớ bền vững và bốn giai đoạn tới tự động hóa an toàn Bước tiếp theo",
+    "excerpt": "Kiến trúc, adapter và tự động hóa an toàn Hiểu cách pstack vận hành bên dưới xoay quanh ba ý chính: cách bộ định tuyến bảo vệ context window hữu hạn, cách phân tuyến model và adapter cho từng công cụ chủ giúp workflow ch"
+  },
+  {
+    "title": "18. So sánh pstack với các quy trình kỹ thuật AI phổ biến",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "explanation/03-comparing-ai-engineering-workflows.html",
+    "isArticle": false,
+    "headings": "Tổng quan sáu quy trình phổ biến Phân tích sâu: mỗi quy trình khác pstack ở điểm nào 1. So với /grill-me của Matt Pocock (mattpocock/skills) 2. So với obra/superpowers 3. So với garrytan/gstack 4. So với EveryInc/compound-engineering-plugin 5. So với github/spec-kit và BMAD-METHOD Cách chọn và kết hợp các quy trình Đọc tiếp",
+    "excerpt": "So sánh pstack với các quy trình kỹ thuật AI phổ biến Khi một nhóm vượt qua giai đoạn gõ prompt rời rạc trên khung chat, câu hỏi tiếp theo là bộ khung điều phối kỹ thuật (engineering harness) nào mang lại kết quả ổn định"
+  },
+  {
+    "title": "19. Giới hạn chi phí, nâng cấp và câu hỏi thường gặp khi xử lý sự cố",
+    "section": "Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm",
+    "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
+    "isArticle": false,
+    "headings": "Khi nào không nên dùng /poteto-mode và cách thoát Kiểm soát chi phí token và model Điều hướng không tốn chi phí thực thi và xử lý sự cố với /poteto-help Lưu ý nâng cấp và di chuyển cấu hình Đọc tiếp ở đâu",
+    "excerpt": "Giới hạn chi phí, nâng cấp và câu hỏi thường gặp khi xử lý sự cố pstack đánh đổi thêm token và thời gian chờ thực tế để có subagent, bước xác minh độc lập và các hội đồng review đa model. Chạy toàn bộ workflow cho một bả"
+  },
+  {
+    "title": "20. Tra cứu nhanh Playbook cho toàn bộ 22 checklist",
+    "section": "Phần IV · Phụ lục tra cứu & Bảng thuật ngữ",
+    "url": "reference/01-playbooks-reference.html",
+    "isArticle": false,
+    "headings": "Bảng thuật ngữ kỹ thuật nhanh Nghiên cứu và phân loại Triển khai Xác minh và tối ưu hóa PR và bàn giao Tự động hóa và điều phối cấp cao Phương án dự phòng khi không có Playbook nào khớp Điểm đến tiếp theo",
+    "excerpt": "Tra cứu nhanh Playbook cho toàn bộ 22 checklist /poteto-mode là điểm vào tác vụ chính trong pstack. Khi bạn gửi một yêu cầu, agent sẽ khớp yêu cầu đó với một trong 22 checklist tích hợp sẵn (các Playbook), nạp các bước v"
+  },
+  {
+    "title": "21. Tài liệu tham khảo đầy đủ cho 36 skill và 2 agent tích hợp sẵn",
+    "section": "Phần IV · Phụ lục tra cứu & Bảng thuật ngữ",
+    "url": "reference/02-skills-reference.html",
+    "isArticle": false,
+    "headings": "Cơ chế kích hoạt và ranh giới chung Tra cứu nhanh 36 skill chức năng Điểm vào, thiết lập và trợ giúp (3 skill) Làm rõ yêu cầu và giao tiếp (6 skill) Đọc hiểu code và truy xuất ngữ cảnh (4 skill) Kiến trúc, viết code và code review (7 skill) Cộng tác song song, tác vụ dài hạn và thiết lập công cụ (5 skill) Đồng bộ tiến độ phiên làm việc (2 skill) Xác minh runtime và xác minh hình thức (5 skill) Đúc kết bài học và tiêu chuẩn đội ngũ (4 skill) Tra cứu nhanh 2 agent tích hợp sẵn Các năng lực dễ nhầm lẫn và ranh giới lệnh của nền tảng Cách chọn giữa các skill tương tự Các lệnh gạch chéo phổ biến không thuộc pstack Tính năng chỉ có trên Cursor và hành vi bỏ qua trên Antigravity Đọc tiếp ở đâu",
+    "excerpt": "Tài liệu tham khảo đầy đủ cho 36 skill và 2 agent tích hợp sẵn Tài liệu tham khảo này dựa trên mã nguồn cục bộ của plugin pstack (v0.15.51), bao gồm toàn bộ 36 Skill chức năng (các gói hướng dẫn tác vụ nạp theo nhu cầu) "
+  },
+  {
+    "title": "22. Tài liệu tham khảo 24 nguyên lý kỹ thuật",
+    "section": "Phần IV · Phụ lục tra cứu & Bảng thuật ngữ",
+    "url": "reference/03-principles-reference.html",
+    "isArticle": false,
+    "headings": "Cách sử dụng tài liệu tham khảo này Nguyên lý thiết kế cốt lõi (10) Nguyên lý về kiến trúc và ranh giới dữ liệu (6) Nguyên lý xác minh và gỡ lỗi (5) Nguyên lý ủy quyền và phối hợp (2) Siêu nguyên lý (1) Prompt chấn chỉnh tần suất cao Bước tiếp theo",
+    "excerpt": "Tài liệu tham khảo 24 nguyên lý kỹ thuật Trong pstack (v0.15.51), một nguyên lý kỹ thuật (principle) là một quy tắc ra quyết định, không phải checklist từng bước của Playbook và cũng không phải một công cụ Skill độc lập."
+  },
+  {
+    "title": "23. Tham khảo chuyên sâu, thiết lập đa nền tảng và bảng thuật ngữ",
+    "section": "Phần IV · Phụ lục tra cứu & Bảng thuật ngữ",
+    "url": "reference/04-specialized-reference-and-glossary.html",
+    "isArticle": false,
+    "headings": "16 quy tắc kỹ thuật TypeScript Tham số /statechart, Pele và tra cứu nhanh Lean 4 API view cho TLA+, giới hạn trạng thái và render với Pele Kết quả đầu ra của Lean 4 (v4.34.1), tính hợp lệ của view và mã thoát Tra cứu nhanh cách đấu nối trang điều khiển /make-bot-ui Bảng thuật ngữ của sổ tay Tham khảo cài đặt và nâng cấp đa nền tảng Bước tiếp theo",
+    "excerpt": "Tham khảo chuyên sâu, thiết lập đa nền tảng và bảng thuật ngữ Trang này tổng hợp năm tài liệu tham khảo thường xuyên được tra cứu: toàn bộ 16 quy tắc kỹ thuật TypeScript từ /typescript-best-practices, các cờ và mã thoát "
+  },
+  {
+    "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",
+    "section": "Bài chuyên sâu (ZH)",
+    "url": "articles/01-architecture.html",
+    "isArticle": true,
+    "headings": "深度第 1 篇",
+    "excerpt": "单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。"
+  },
+  {
+    "title": "从编译通过到证明能跑：pstack 的单任务开发与排障流程",
+    "section": "Bài chuyên sâu (ZH)",
+    "url": "articles/02-dev-debug-loop.html",
+    "isArticle": true,
+    "headings": "深度第 2 篇",
+    "excerpt": "把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。"
+  },
+  {
+    "title": "什么时候该上多代理：分清 /arena、/swarm 与 /interrogate",
+    "section": "Bài chuyên sâu (ZH)",
+    "url": "articles/03-multi-agent.html",
+    "isArticle": true,
+    "headings": "深度第 3 篇",
+    "excerpt": "比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。"
+  },
+  {
+    "title": "24 条原则与 /correct：把一次纠偏变成永久防线",
+    "section": "Bài chuyên sâu (ZH)",
+    "url": "articles/04-principles-correct.html",
+    "isArticle": true,
+    "headings": "深度第 4 篇",
+    "excerpt": "用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。"
+  },
+  {
+    "title": "无人值守、安全合入与跨平台适配：pstack 的工程化收官",
+    "section": "Bài chuyên sâu (ZH)",
+    "url": "articles/05-shipping-autonomous.html",
+    "isArticle": true,
+    "headings": "深度第 5 篇",
+    "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
+  }
+]

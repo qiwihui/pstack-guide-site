@@ -6,7 +6,7 @@ part: "Teil I · Einstieg & Grundprinzipien"
 chapter: "02"
 canonical_html: "https://pstack.qiwihui.com/de/tutorials/02-end-to-end-feature-walkthrough.html"
 markdown_url: "https://pstack.qiwihui.com/de/tutorials/02-end-to-end-feature-walkthrough.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
 ---

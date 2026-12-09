@@ -5,7 +5,7 @@ version: "pstack v0.15.51"
 series: "pstack 深度系列"
 canonical_html: "https://pstack.qiwihui.com/articles/03-multi-agent.html"
 markdown_url: "https://pstack.qiwihui.com/articles/03-multi-agent.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---

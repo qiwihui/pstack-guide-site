@@ -1,0 +1,96 @@
+# pstack Engineering Handboek (pstack v0.15.51)
+
+> Bouw een verifieerbare, parallelliseerbare en in de repo verankerde AI-ontwikkelworkflow. Gebaseerd op de lokale pstack v0.15.51-broncode leidt dit 4-delige handboek met 23 hoofdstukken engineers van eerste installatie tot formele verificatie, multi-agent reviews, workflowverelijking en gestapelde PRs.
+
+- Canonical HTML: https://pstack.qiwihui.com/nl/
+- Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
+- Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
+- Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [Trakteer op koffie](https://buymeacoffee.com/qiwihui)
+
+## Core Facts (pstack v0.15.51)
+
+- **22 Ingebouwde Playbooks**: Taakchecklists aangestuurd via /poteto-mode
+- **36 + 2 Skills & Agents**: /architect, /tdd, /arena, /interrogate en poteto-agent
+- **24 Principles**: On-demand vangrails met kant-en-klare bijstuurprompts
+- **3 Hostplatformen**: Ondersteunt Cursor, Claude Code en Antigravity
+
+## Key Commands
+
+- `/poteto-mode`: Main task router that picks 1 of 22 Playbooks and enforces verification gates.
+- `/setup-pstack`: Configures role-based model tiers and reasoning budgets (`large` / `medium` / `small`).
+- `/poteto-help`: Zero-side-effect Q&A advisor that recommends Skills/Playbooks and sample prompts.
+- `/architect`: Designs data structures, types, and module boundaries before writing multi-file code.
+- `/tdd`: Writes a failing behavioral test first and proves the fix on the local test path.
+- `/arena`: Competes multiple isolated implementations on the same brief and grafts the winner.
+- `/swarm`: Fans out disjoint slices in parallel across worker subagents.
+- `/interrogate`: Multi-model adversarial diff review that keeps only defects with reproduction proof.
+- `/statechart`: Models concurrency and state machines with TLA+ and Lean 4 before coding.
+- `/correct` & `/no-prose`: Encodes recurring lessons into repo guardrails and tests prose/eval quality.
+- `/babysit` & `/ship`: Watches PR threads/CI and lands verified PR stacks with `git patch-id` checks.
+
+## Chapters (23 Chapters, Markdown & HTML)
+
+### Deel I · Installatie & Kernprincipes
+
+- [01. Quickstart: installeren, configureren en je eerste geverifieerde taak uitvoeren](https://pstack.qiwihui.com/nl/tutorials/01-first-verified-task.md) ([HTML](https://pstack.qiwihui.com/nl/tutorials/01-first-verified-task.html)): Wanneer je voor het eerst AI gebruikt om code te schrijven, past het vaak een bestand aan en verklaart het werk voor voltooid. Soms controleert het alleen…
+- [02. Een end-to-end feature doorlopen van context tot gemergede PR](https://pstack.qiwihui.com/nl/tutorials/02-end-to-end-feature-walkthrough.md) ([HTML](https://pstack.qiwihui.com/nl/tutorials/02-end-to-end-feature-walkthrough.html)): Na het afronden van je eerste taak rond een enkel endpoint is de volgende stap om pstack toe te passen op een echte module-overstijgende feature. De meest…
+- [03. /poteto-mode starten, prompts aanscherpen en tussentijds bijsturen](https://pstack.qiwihui.com/nl/how-to/01-frame-prompts-and-steer.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/01-frame-prompts-and-steer.html)): Bij het prompten van een AI komen twee veelvoorkomende fouten voor: te vaag blijven of elke stap tot in detail voorschrijven. Alleen "optimaliseer dit"…
+- [04. Waarom verificatie voorafgaat aan schaalvergroting](https://pstack.qiwihui.com/nl/explanation/01-why-verification-precedes-scale.md) ([HTML](https://pstack.qiwihui.com/nl/explanation/01-why-verification-precedes-scale.html)): Wie voor het eerst met AI-codeertools werkt, deelt vaak dezelfde intuïtie: als één agent snel code schrijft, zou het parallel draaien van vijf of tien…
+
+### Deel II · Dagelijkse ontwikkeling & Verificatie
+
+- [05. Een onbekende codebase, eigenaarschap en ontwerpgeschiedenis begrijpen](https://pstack.qiwihui.com/nl/how-to/02-understand-unfamiliar-code.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/02-understand-unfamiliar-code.html)): Code aanpassen die je niet begrijpt is de snelste manier om subtiele regressies te introduceren, en dat geldt voor zowel mensen als agents. AI-wijzigingen…
+- [06. Leg contracten, architectuur en prototypes vast vóór het coderen](https://pstack.qiwihui.com/nl/how-to/03-design-contracts-and-prototypes.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/03-design-contracts-and-prototypes.html)): Bij het ontwerpen van een nieuwe module of een module-overschrijdende wijziging trappen teams meestal in een van twee valkuilen: ze accepteren de eerste…
+- [07. Bugs onderzoeken en oplossen met /poteto-mode](https://pstack.qiwihui.com/nl/how-to/04-investigate-and-fix-bugs.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/04-investigate-and-fix-bugs.html)): Als je een AI vraagt om een bug direct op te lossen, leest die vaak een paar regels code, gokt een oorzaak en voegt snel wat null-checks toe als pleister…
+- [08. Features bouwen en veilig refactoren met /poteto-mode](https://pstack.qiwihui.com/nl/how-to/05-build-features-and-refactor.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/05-build-features-and-refactor.html)): Wanneer je een AI rechtstreeks vraagt om een feature toe te voegen of oude code op te schonen, schrijft die vaak al logica voordat datastructuren en…
+- [09. Profileer bottlenecks en optimaliseer performance met /poteto-mode](https://pstack.qiwihui.com/nl/how-to/06-profile-and-optimize-perf.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/06-profile-and-optimize-perf.html)): Wanneer je een AI vraagt om trage code direct te optimaliseren, voegt die vaak snel een cachelaag toe of past een lus aan, en beweert soms zelfs een grote…
+- [10. Herhaalbare runtime-verificatieskills voor je project bouwen](https://pstack.qiwihui.com/nl/how-to/07-build-runtime-verification.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/07-build-runtime-verification.html)): Elke keer dat je een nieuw AI-gesprek start, gedraagt de agent zich alsof hij je repository voor het eerst ziet. Hij weet niet hoe hij lokale services moet…
+- [11. Vang concurrency- en state-machine-bugs af met formele verificatie en statecharts](https://pstack.qiwihui.com/nl/how-to/08-formal-verification-and-statecharts.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/08-formal-verification-and-statecharts.html)): Unittests en live verificatie dekken de paden die je actief aanstuurt. Concurrency-bugs, zoals twee requests die tegelijk de voorraad van hetzelfde artikel…
+
+### Deel III · Parallel werken, Oplevering & Teamstandaarden
+
+- [12. Parallel ontwikkelen en code review vanuit meerdere invalshoeken](https://pstack.qiwihui.com/nl/how-to/09-parallel-work-and-code-review.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/09-parallel-work-and-code-review.html)): Wanneer één enkele AI code schrijft langs één gedachtelijn, kiest deze bij de eerste stap vaak de verkeerde structuur of lost een directe fout op terwijl…
+- [13. PR's van teamgenoten beoordelen en menselijke review-threads afhandelen](https://pstack.qiwihui.com/nl/how-to/10-review-others-prs-and-threads.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/10-review-others-prs-and-threads.html)): Het beoordelen van andermans PR gaat meestal op een van twee manieren mis. Je scant de diff, keurt hem goed omdat het aannemelijk oogt en laat zo een…
+- [14. Verstuur PR's, houd CI in de gaten en merge veilig](https://pstack.qiwihui.com/nl/how-to/11-pr-shipping-and-babysit.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/11-pr-shipping-and-babysit.html)): Lokaal slagende tests zijn nog maar de helft van het shippen. Wanneer je een AI zelfstandig PR's laat openen, CI laat bewaken en naar trunk laat mergen…
+- [15. Zelfstandige nachtruns, pauzeren en overdracht](https://pstack.qiwihui.com/nl/how-to/12-overnight-and-handover.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/12-overnight-and-handover.html)): Als je een AI urenlang zelfstandig laat draaien, komen twee faalmodi snel naar voren. Zonder objectieve eindvoorwaarde stopt hij te vroeg met een zwak…
+- [16. Teamstandaarden en custom skills](https://pstack.qiwihui.com/nl/how-to/13-team-standards-and-custom-skills.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/13-team-standards-and-custom-skills.html)): Een AI in de chat corrigeren beschermt alleen het huidige gesprek; een nieuwe sessie maakt dezelfde fout opnieuw. Een nieuwe agent kijkt naar de bestanden…
+- [17. Architectuur, adapters en veilige automatisering](https://pstack.qiwihui.com/nl/explanation/02-architecture-and-safe-automation.md) ([HTML](https://pstack.qiwihui.com/nl/explanation/02-architecture-and-safe-automation.html)): Om te begrijpen hoe pstack onder de motorkap werkt, draait het om drie ideeën: hoe de router een eindig contextvenster beschermt, hoe modelrouting en…
+- [18. pstack vergeleken met gangbare AI-engineeringworkflows](https://pstack.qiwihui.com/nl/explanation/03-comparing-ai-engineering-workflows.md) ([HTML](https://pstack.qiwihui.com/nl/explanation/03-comparing-ai-engineering-workflows.html)): Zodra een team voorbij ad-hoc chatprompting groeit, is de volgende vraag welk engineering-harness de meest betrouwbare resultaten oplevert. Naast pstack…
+- [19. Kostengrenzen, upgrades en troubleshooting-FAQ](https://pstack.qiwihui.com/nl/how-to/14-cost-boundaries-and-troubleshooting.md) ([HTML](https://pstack.qiwihui.com/nl/how-to/14-cost-boundaries-and-troubleshooting.html)): pstack ruilt extra tokens en doorlooptijd in voor subagents, onafhankelijke verificatie en reviewpanels met meerdere modellen. De volledige workflow draaien…
+
+### Deel IV · Volledige naslag & Woordenlijst
+
+- [20. Playbooks-snelreferentie voor alle 22 checklists](https://pstack.qiwihui.com/nl/reference/01-playbooks-reference.md) ([HTML](https://pstack.qiwihui.com/nl/reference/01-playbooks-reference.html)): /poteto-mode is het centrale taakstartpunt in pstack. Wanneer je een verzoek stuurt, koppelt de agent het aan een van de 22 ingebouwde checklists…
+- [21. Volledige referentie voor 36 skills en 2 ingebouwde agents](https://pstack.qiwihui.com/nl/reference/02-skills-reference.md) ([HTML](https://pstack.qiwihui.com/nl/reference/02-skills-reference.html)): Deze referentie is gebaseerd op de lokale broncode van de pstack-plugin (v0.15.51). Het document behandelt alle 36 functionele Skills (taakgerichte…
+- [22. Referentie voor 24 engineeringprincipes](https://pstack.qiwihui.com/nl/reference/03-principles-reference.md) ([HTML](https://pstack.qiwihui.com/nl/reference/03-principles-reference.html)): In pstack (v0.15.51) is een engineeringprincipe een beslisregel, geen stapsgewijze Playbook-checklist en geen zelfstandige Skill-tool. /poteto-mode laadt…
+- [23. Gespecialiseerde referentie, cross-host setup en begrippenlijst](https://pstack.qiwihui.com/nl/reference/04-specialized-reference-and-glossary.md) ([HTML](https://pstack.qiwihui.com/nl/reference/04-specialized-reference-and-glossary.html)): Deze pagina bundelt vijf veel geraadpleegde referenties: alle 16 TypeScript-engineeringregels uit /typescript-best-practices, de flags en exitcodes van…
+
+## Veelgestelde vragen (FAQ)
+
+- **Wat is pstack en welk probleem lost het op?** pstack is een AI-engineeringplugin rond /poteto-mode (gedocumenteerd voor v0.15.51). Met 22 Playbooks, 36 Skills, 2 Agents en 24 Principles maakt het van losse prompts een reproduceerbare, runtime-geverifieerde workflow.
+- **Welke AI-codeertools ondersteunen pstack?** pstack werkt in Cursor (/add-plugin pstack met ~/.cursor/rules/pstack-models.mdc), Claude Code (/plugin install pstack@cursor-plugins met /pstack:*-prefix en ~/.claude/rules/pstack-models.md) en Antigravity (~/.gemini/config/plugins/pstack en ~/.gemini/config/rules/pstack-models.md).
+- **Hoe werkt /poteto-mode zonder het contextvenster te vullen?** /poteto-mode fungeert als lichte router: kiest 1 van de 22 Playbooks per taak, laadt alleen benodigde Skills en Principles per stap, en delegeert zware scans en edits naar geïsoleerde poteto-agent subagents.
+- **Waarin verschilt pstack van /grill-me, Superpowers, gstack of Spec Kit?** pstack richt zich op runtime-verificatie tijdens uitvoering, Playbook-routing, /arena-/swarm-/interrogate-reviews en in de repo vastgelegde vangrails. Het combineert goed met specificatietools zoals /grill-me of Spec Kit.
+- **Hoe beheers ik tokengebruik en modelbudgetten in pstack?** Draai /setup-pstack om een large-, medium- of small-budget te kiezen, wijs snelle modellen toe aan swarm workers, beperk het aantal reviewers in arena/interrogate en sla /poteto-mode over bij simpele eenregelige aanpassingen.
+- **Wat is het verschil tussen /arena, /swarm en /interrogate?** /arena laat meerdere ontwerpen concurreren met een cross-judge; /swarm verdeelt losse deeltaken parallel; /interrogate valt een diff aan over meerdere modellen en meldt alleen gereproduceerde bugs.
+
+## Editions
+
+- [简体中文 (zh-Hans)](https://pstack.qiwihui.com/) ([llms.txt](https://pstack.qiwihui.com/llms-zh.txt))
+- [繁體中文 (zh-Hant)](https://pstack.qiwihui.com/zh-tw/) ([llms.txt](https://pstack.qiwihui.com/zh-tw/llms.txt))
+- [English (en)](https://pstack.qiwihui.com/en/) ([llms.txt](https://pstack.qiwihui.com/en/llms.txt))
+- [日本語 (ja)](https://pstack.qiwihui.com/ja/) ([llms.txt](https://pstack.qiwihui.com/ja/llms.txt))
+- [한국어 (ko)](https://pstack.qiwihui.com/ko/) ([llms.txt](https://pstack.qiwihui.com/ko/llms.txt))
+- [Deutsch (de)](https://pstack.qiwihui.com/de/) ([llms.txt](https://pstack.qiwihui.com/de/llms.txt))
+- [Français (fr)](https://pstack.qiwihui.com/fr/) ([llms.txt](https://pstack.qiwihui.com/fr/llms.txt))
+- [Nederlands (nl)](https://pstack.qiwihui.com/nl/) ([llms.txt](https://pstack.qiwihui.com/nl/llms.txt))
+- [Tiếng Việt (vi)](https://pstack.qiwihui.com/vi/) ([llms.txt](https://pstack.qiwihui.com/vi/llms.txt))
+
+## Verdiepende essays (Chinees, 5 artikelen)
+
+- [为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构](https://pstack.qiwihui.com/articles/01-architecture.html) ([Markdown](https://pstack.qiwihui.com/articles/01-architecture.md)): 单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。
+- [从编译通过到证明能跑：pstack 的单任务开发与排障流程](https://pstack.qiwihui.com/articles/02-dev-debug-loop.html) ([Markdown](https://pstack.qiwihui.com/articles/02-dev-debug-loop.md)): 把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。
+- [什么时候该上多代理：分清 /arena、/swarm 与 /interrogate](https://pstack.qiwihui.com/articles/03-multi-agent.html) ([Markdown](https://pstack.qiwihui.com/articles/03-multi-agent.md)): 比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。
+- [24 条原则与 /correct：把一次纠偏变成永久防线](https://pstack.qiwihui.com/articles/04-principles-correct.html) ([Markdown](https://pstack.qiwihui.com/articles/04-principles-correct.md)): 用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。
+- [无人值守、安全合入与跨平台适配：pstack 的工程化收官](https://pstack.qiwihui.com/articles/05-shipping-autonomous.html) ([Markdown](https://pstack.qiwihui.com/articles/05-shipping-autonomous.md)): 退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。

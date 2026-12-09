@@ -6,7 +6,7 @@ part: "第1部 · 導入と基本アプローチ"
 chapter: "02"
 canonical_html: "https://pstack.qiwihui.com/ja/tutorials/02-end-to-end-feature-walkthrough.html"
 markdown_url: "https://pstack.qiwihui.com/ja/tutorials/02-end-to-end-feature-walkthrough.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 ---

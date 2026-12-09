@@ -84,6 +84,8 @@
 - [한국어 (ko)](https://pstack.qiwihui.com/ko/) ([llms.txt](https://pstack.qiwihui.com/ko/llms.txt))
 - [Deutsch (de)](https://pstack.qiwihui.com/de/) ([llms.txt](https://pstack.qiwihui.com/de/llms.txt))
 - [Français (fr)](https://pstack.qiwihui.com/fr/) ([llms.txt](https://pstack.qiwihui.com/fr/llms.txt))
+- [Nederlands (nl)](https://pstack.qiwihui.com/nl/) ([llms.txt](https://pstack.qiwihui.com/nl/llms.txt))
+- [Tiếng Việt (vi)](https://pstack.qiwihui.com/vi/) ([llms.txt](https://pstack.qiwihui.com/vi/llms.txt))
 
 ## Vertiefende Essays (Chinesisch, 5 Artikel)
 

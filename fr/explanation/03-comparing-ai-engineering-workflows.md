@@ -6,7 +6,7 @@ part: "Partie III · Collaboration parallèle, livraison et équipe"
 chapter: "18"
 canonical_html: "https://pstack.qiwihui.com/fr/explanation/03-comparing-ai-engineering-workflows.html"
 markdown_url: "https://pstack.qiwihui.com/fr/explanation/03-comparing-ai-engineering-workflows.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
 ---

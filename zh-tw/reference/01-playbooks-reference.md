@@ -6,7 +6,7 @@ part: "第四部分 · 全量速查與技術參考"
 chapter: "20"
 canonical_html: "https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html"
 markdown_url: "https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 ---

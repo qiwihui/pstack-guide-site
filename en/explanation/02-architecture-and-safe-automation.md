@@ -6,7 +6,7 @@ part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
 chapter: "17"
 canonical_html: "https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html"
 markdown_url: "https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---

@@ -6,7 +6,7 @@ part: "第三部分 · 并行协作、交付与团队落地"
 chapter: "13"
 canonical_html: "https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html"
 markdown_url: "https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---

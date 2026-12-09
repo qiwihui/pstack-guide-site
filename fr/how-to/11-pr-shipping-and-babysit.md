@@ -6,7 +6,7 @@ part: "Partie III · Collaboration parallèle, livraison et équipe"
 chapter: "14"
 canonical_html: "https://pstack.qiwihui.com/fr/how-to/11-pr-shipping-and-babysit.html"
 markdown_url: "https://pstack.qiwihui.com/fr/how-to/11-pr-shipping-and-babysit.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
 ---

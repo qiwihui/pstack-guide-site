@@ -6,7 +6,7 @@ part: "4부 · 전체 레퍼런스 및 용어집"
 chapter: "20"
 canonical_html: "https://pstack.qiwihui.com/ko/reference/01-playbooks-reference.html"
 markdown_url: "https://pstack.qiwihui.com/ko/reference/01-playbooks-reference.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
 ---

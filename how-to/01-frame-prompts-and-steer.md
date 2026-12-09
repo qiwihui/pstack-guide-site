@@ -6,7 +6,7 @@ part: "第一部分 · 起步与核心方法"
 chapter: "03"
 canonical_html: "https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html"
 markdown_url: "https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---

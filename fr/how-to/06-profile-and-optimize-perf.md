@@ -6,7 +6,7 @@ part: "Partie II · Développement quotidien et vérification"
 chapter: "09"
 canonical_html: "https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html"
 markdown_url: "https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
 ---

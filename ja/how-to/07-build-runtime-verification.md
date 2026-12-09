@@ -6,7 +6,7 @@ part: "第2部 · 日常開発と検証ループ"
 chapter: "10"
 canonical_html: "https://pstack.qiwihui.com/ja/how-to/07-build-runtime-verification.html"
 markdown_url: "https://pstack.qiwihui.com/ja/how-to/07-build-runtime-verification.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 ---

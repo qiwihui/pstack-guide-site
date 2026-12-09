@@ -1,0 +1,96 @@
+# Cẩm nang Kỹ thuật pstack (pstack v0.15.51)
+
+> Xây dựng quy trình kỹ thuật AI có thể xác minh, chạy song song và lưu bền vững trong repo. Bám sát mã nguồn pstack v0.15.51 cục bộ, cẩm nang 4 phần gồm 23 chương này hướng dẫn kỹ sư từ cài đặt ban đầu đến xác minh hình thức, review đa agent, so sánh workflow, gộp PR xếp chồng và tra cứu toàn diện.
+
+- Canonical HTML: https://pstack.qiwihui.com/vi/
+- Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
+- Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
+- Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [Mời tác giả ly cà phê](https://buymeacoffee.com/qiwihui)
+
+## Core Facts (pstack v0.15.51)
+
+- **22 Playbook tích hợp**: Danh sách kiểm tra tác vụ định tuyến qua /poteto-mode
+- **36 + 2 Skill & Agent**: /architect, /tdd, /arena, /interrogate và poteto-agent
+- **24 Nguyên tắc (Principle)**: Rào chắn nạp theo nhu cầu kèm câu lệnh chỉnh hướng
+- **3 Nền tảng hỗ trợ**: Chạy trên Cursor, Claude Code và Antigravity
+
+## Key Commands
+
+- `/poteto-mode`: Main task router that picks 1 of 22 Playbooks and enforces verification gates.
+- `/setup-pstack`: Configures role-based model tiers and reasoning budgets (`large` / `medium` / `small`).
+- `/poteto-help`: Zero-side-effect Q&A advisor that recommends Skills/Playbooks and sample prompts.
+- `/architect`: Designs data structures, types, and module boundaries before writing multi-file code.
+- `/tdd`: Writes a failing behavioral test first and proves the fix on the local test path.
+- `/arena`: Competes multiple isolated implementations on the same brief and grafts the winner.
+- `/swarm`: Fans out disjoint slices in parallel across worker subagents.
+- `/interrogate`: Multi-model adversarial diff review that keeps only defects with reproduction proof.
+- `/statechart`: Models concurrency and state machines with TLA+ and Lean 4 before coding.
+- `/correct` & `/no-prose`: Encodes recurring lessons into repo guardrails and tests prose/eval quality.
+- `/babysit` & `/ship`: Watches PR threads/CI and lands verified PR stacks with `git patch-id` checks.
+
+## Chapters (23 Chapters, Markdown & HTML)
+
+### Phần I · Khởi đầu & Tư duy cốt lõi
+
+- [01. Bắt đầu nhanh: cài đặt, cấu hình và chạy task đầu tiên được kiểm chứng](https://pstack.qiwihui.com/vi/tutorials/01-first-verified-task.md) ([HTML](https://pstack.qiwihui.com/vi/tutorials/01-first-verified-task.html)): Khi mới dùng AI để viết code, AI thường sửa xong một file rồi báo hoàn thành. Đôi khi nó chỉ kiểm tra code biên dịch được hay không, còn endpoint thì vẫn…
+- [02. Đi trọn một tính năng end-to-end từ ngữ cảnh đến khi merge PR](https://pstack.qiwihui.com/vi/tutorials/02-end-to-end-feature-walkthrough.md) ([HTML](https://pstack.qiwihui.com/vi/tutorials/02-end-to-end-feature-walkthrough.html)): Sau khi hoàn thành tác vụ single-endpoint đầu tiên, bước tiếp theo là áp dụng pstack cho một tính năng thực tế xuyên suốt nhiều module. Sai lầm phổ biến…
+- [03. Bắt đầu /poteto-mode, tinh chỉnh prompt và điều hướng giữa chừng](https://pstack.qiwihui.com/vi/how-to/01-frame-prompts-and-steer.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/01-frame-prompts-and-steer.html)): Hai lỗi phổ biến thường gặp khi prompt cho AI là nói quá mơ hồ hoặc chỉ đạo chi tiết từng bước. Chỉ nói "tối ưu hóa chỗ này" buộc agent phải đoán tiêu chí…
+- [04. Vì sao cần kiểm chứng trước khi mở rộng song song](https://pstack.qiwihui.com/vi/explanation/01-why-verification-precedes-scale.md) ([HTML](https://pstack.qiwihui.com/vi/explanation/01-why-verification-precedes-scale.html)): Khi mới tiếp cận các công cụ AI viết code, nhiều người thường có chung một trực giác: nếu một agent viết code nhanh, chạy song song năm hay mười agent sẽ…
+
+### Phần II · Phát triển hằng ngày & Xác minh
+
+- [05. Hiểu codebase lạ, quyền sở hữu và lịch sử thiết kế](https://pstack.qiwihui.com/vi/how-to/02-understand-unfamiliar-code.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/02-understand-unfamiliar-code.html)): Sửa code khi chưa hiểu rõ là cách nhanh nhất để đẩy regression ngầm lên production, điều này đúng với cả con người lẫn agent. Bản sửa của AI thường hỏng vì…
+- [06. Chốt contract, kiến trúc và prototype trước khi viết code](https://pstack.qiwihui.com/vi/how-to/03-design-contracts-and-prototypes.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/03-design-contracts-and-prototypes.html)): Khi thiết kế một module mới hoặc một thay đổi xuyên biên giới giữa các thành phần, các nhóm thường rơi vào một trong hai cái bẫy: chấp nhận ngay cấu trúc…
+- [07. Điều tra và sửa bug với /poteto-mode](https://pstack.qiwihui.com/vi/how-to/04-investigate-and-fix-bugs.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/04-investigate-and-fix-bugs.html)): Khi bạn yêu cầu AI sửa thẳng một bug, nó thường chỉ đọc vài dòng code, đoán nguyên nhân rồi chắp vá bằng vài lệnh kiểm tra null. Các bản vá kiểu đó chỉ chặn…
+- [08. Xây dựng tính năng và refactor an toàn với /poteto-mode](https://pstack.qiwihui.com/vi/how-to/05-build-features-and-refactor.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/05-build-features-and-refactor.html)): Khi bạn yêu cầu trực tiếp một AI thêm tính năng mới hoặc dọn dẹp code cũ, nó thường viết logic trước khi chốt cấu trúc dữ liệu và ranh giới module. Kết quả…
+- [09. Đo điểm nghẽn và tối ưu hiệu năng với /poteto-mode](https://pstack.qiwihui.com/vi/how-to/06-profile-and-optimize-perf.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/06-profile-and-optimize-perf.html)): Khi bạn yêu cầu AI tối ưu thẳng một đoạn code chậm, nó thường thêm vội một lớp cache hoặc tinh chỉnh một vòng lặp, thậm chí tuyên bố đã tăng tốc đáng kể mà…
+- [10. Xây dựng skill xác minh runtime lặp lại cho dự án của bạn](https://pstack.qiwihui.com/vi/how-to/07-build-runtime-verification.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/07-build-runtime-verification.html)): Mỗi khi bạn bắt đầu một cuộc hội thoại AI mới, agent hành xử như thể mới nhìn thấy repository của bạn lần đầu. Nó không biết cách khởi động các service…
+- [11. Bắt bug concurrency và state machine bằng xác minh hình thức và statechart](https://pstack.qiwihui.com/vi/how-to/08-formal-verification-and-statecharts.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/08-formal-verification-and-statecharts.html)): Unit test và xác minh khi chạy thực tế bao phủ các luồng bạn chủ động kích hoạt. Những bug concurrency như hai request cùng trừ tồn kho của một mặt hàng…
+
+### Phần III · Cộng tác song song, Bàn giao & Chuẩn nhóm
+
+- [12. Phát triển song song và code review đa góc nhìn](https://pstack.qiwihui.com/vi/how-to/09-parallel-work-and-code-review.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/09-parallel-work-and-code-review.html)): Khi một AI duy nhất viết code theo một mạch suy nghĩ, nó thường chọn sai cấu trúc ngay từ bước đầu hoặc chỉ vá lỗi trước mắt mà bỏ sót tác dụng phụ ở các…
+- [13. Review PR của đồng đội và xử lý thread góp ý](https://pstack.qiwihui.com/vi/how-to/10-review-others-prs-and-threads.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/10-review-others-prs-and-threads.html)): Việc review PR của người khác thường thất bại theo một trong hai kiểu. Hoặc bạn lướt nhanh diff, approve vì thấy có vẻ hợp lý, rồi để lọt một regression…
+- [14. Ship PR, theo dõi CI và merge an toàn](https://pstack.qiwihui.com/vi/how-to/11-pr-shipping-and-babysit.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/11-pr-shipping-and-babysit.html)): Vượt qua các bài test ở local mới chỉ là một nửa chặng đường để đưa code lên production. Khi bạn để AI tự mở PR, theo dõi CI và merge vào nhánh chính…
+- [15. Chạy tự động qua đêm, tạm dừng và bàn giao](https://pstack.qiwihui.com/vi/how-to/12-overnight-and-handover.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/12-overnight-and-handover.html)): Khi để AI tự chạy hàng giờ liền, hai kiểu lỗi rất nhanh xuất hiện. Nếu không có điều kiện kết thúc khách quan, nó sẽ dừng sớm với một kết quả sơ sài. Hoặc…
+- [16. Tiêu chuẩn nhóm và skill tùy biến](https://pstack.qiwihui.com/vi/how-to/13-team-standards-and-custom-skills.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/13-team-standards-and-custom-skills.html)): Việc sửa lỗi cho AI ngay trong khung chat chỉ bảo vệ được cuộc trò chuyện hiện tại; một session mới sẽ lặp lại đúng sai lầm đó. Một agent mới sẽ nhìn vào…
+- [17. Kiến trúc, adapter và tự động hóa an toàn](https://pstack.qiwihui.com/vi/explanation/02-architecture-and-safe-automation.md) ([HTML](https://pstack.qiwihui.com/vi/explanation/02-architecture-and-safe-automation.html)): Hiểu cách pstack vận hành bên dưới xoay quanh ba ý chính: cách bộ định tuyến bảo vệ context window hữu hạn, cách phân tuyến model và adapter cho từng công…
+- [18. So sánh pstack với các quy trình kỹ thuật AI phổ biến](https://pstack.qiwihui.com/vi/explanation/03-comparing-ai-engineering-workflows.md) ([HTML](https://pstack.qiwihui.com/vi/explanation/03-comparing-ai-engineering-workflows.html)): Khi một nhóm vượt qua giai đoạn gõ prompt rời rạc trên khung chat, câu hỏi tiếp theo là bộ khung điều phối kỹ thuật (engineering harness) nào mang lại kết…
+- [19. Giới hạn chi phí, nâng cấp và câu hỏi thường gặp khi xử lý sự cố](https://pstack.qiwihui.com/vi/how-to/14-cost-boundaries-and-troubleshooting.md) ([HTML](https://pstack.qiwihui.com/vi/how-to/14-cost-boundaries-and-troubleshooting.html)): pstack đánh đổi thêm token và thời gian chờ thực tế để có subagent, bước xác minh độc lập và các hội đồng review đa model. Chạy toàn bộ workflow cho một bản…
+
+### Phần IV · Phụ lục tra cứu & Bảng thuật ngữ
+
+- [20. Tra cứu nhanh Playbook cho toàn bộ 22 checklist](https://pstack.qiwihui.com/vi/reference/01-playbooks-reference.md) ([HTML](https://pstack.qiwihui.com/vi/reference/01-playbooks-reference.html)): /poteto-mode là điểm vào tác vụ chính trong pstack. Khi bạn gửi một yêu cầu, agent sẽ khớp yêu cầu đó với một trong 22 checklist tích hợp sẵn (các…
+- [21. Tài liệu tham khảo đầy đủ cho 36 skill và 2 agent tích hợp sẵn](https://pstack.qiwihui.com/vi/reference/02-skills-reference.md) ([HTML](https://pstack.qiwihui.com/vi/reference/02-skills-reference.html)): Tài liệu tham khảo này dựa trên mã nguồn cục bộ của plugin pstack (v0.15.51), bao gồm toàn bộ 36 Skill chức năng (các gói hướng dẫn tác vụ nạp theo nhu cầu)…
+- [22. Tài liệu tham khảo 24 nguyên lý kỹ thuật](https://pstack.qiwihui.com/vi/reference/03-principles-reference.md) ([HTML](https://pstack.qiwihui.com/vi/reference/03-principles-reference.html)): Trong pstack (v0.15.51), một nguyên lý kỹ thuật (principle) là một quy tắc ra quyết định, không phải checklist từng bước của Playbook và cũng không phải một…
+- [23. Tham khảo chuyên sâu, thiết lập đa nền tảng và bảng thuật ngữ](https://pstack.qiwihui.com/vi/reference/04-specialized-reference-and-glossary.md) ([HTML](https://pstack.qiwihui.com/vi/reference/04-specialized-reference-and-glossary.html)): Trang này tổng hợp năm tài liệu tham khảo thường xuyên được tra cứu: toàn bộ 16 quy tắc kỹ thuật TypeScript từ /typescript-best-practices, các cờ và mã…
+
+## Câu hỏi thường gặp (FAQ)
+
+- **pstack là gì và giải quyết vấn đề nào?** pstack là plugin kỹ thuật AI xoay quanh điểm vào /poteto-mode (tài liệu theo bản v0.15.51). Với 22 Playbook, 36 Skill, 2 Agent và 24 Principle, nó biến cách prompt ngẫu hứng thành quy trình tái hiện lỗi trước, sửa tối thiểu và xác minh thực tế.
+- **Những công cụ lập trình AI nào hỗ trợ pstack?** pstack chạy trên Cursor (/add-plugin pstack với ~/.cursor/rules/pstack-models.mdc), Claude Code (/plugin install pstack@cursor-plugins dùng tiền tố /pstack:* và ~/.claude/rules/pstack-models.md) và Antigravity (~/.gemini/config/plugins/pstack cùng ~/.gemini/config/rules/pstack-models.md).
+- **/poteto-mode hoạt động thế nào mà không làm đầy cửa sổ ngữ cảnh?** /poteto-mode đóng vai trò bộ định tuyến gọn nhẹ: chỉ khớp 1 trong 22 Playbook cho mỗi tác vụ, nạp Skill và Principle đúng bước cần dùng, và giao các thao tác quét mã hoặc chỉnh sửa nặng cho subagent poteto-agent tách biệt.
+- **pstack khác gì với /grill-me, Superpowers, gstack hay Spec Kit?** pstack tập trung vào định tuyến Playbook lúc thực thi, xác minh trên bề mặt chạy thật, review đa mô hình qua /arena /swarm /interrogate và rào chắn lưu trong repo. Có thể kết hợp mượt với các công cụ đặc tả đầu vào như /grill-me hoặc Spec Kit.
+- **Làm sao kiểm soát lượng token và ngân sách mô hình trong pstack?** Chạy /setup-pstack để chọn ngân sách large, medium hoặc small, gán mô hình nhanh cho swarm workers, rút gọn số reviewer trong arena/interrogate và bỏ qua /poteto-mode khi sửa nhanh một dòng.
+- **Sự khác nhau giữa /arena, /swarm và /interrogate là gì?** /arena cho nhiều thiết kế thi đấu trên cùng đề bài rồi ghép phần tốt nhất; /swarm chia các lát cắt độc lập để chạy song song; /interrogate phản biện diff trên nhiều mô hình và chỉ giữ lại lỗi có bằng chứng tái hiện thật.
+
+## Editions
+
+- [简体中文 (zh-Hans)](https://pstack.qiwihui.com/) ([llms.txt](https://pstack.qiwihui.com/llms-zh.txt))
+- [繁體中文 (zh-Hant)](https://pstack.qiwihui.com/zh-tw/) ([llms.txt](https://pstack.qiwihui.com/zh-tw/llms.txt))
+- [English (en)](https://pstack.qiwihui.com/en/) ([llms.txt](https://pstack.qiwihui.com/en/llms.txt))
+- [日本語 (ja)](https://pstack.qiwihui.com/ja/) ([llms.txt](https://pstack.qiwihui.com/ja/llms.txt))
+- [한국어 (ko)](https://pstack.qiwihui.com/ko/) ([llms.txt](https://pstack.qiwihui.com/ko/llms.txt))
+- [Deutsch (de)](https://pstack.qiwihui.com/de/) ([llms.txt](https://pstack.qiwihui.com/de/llms.txt))
+- [Français (fr)](https://pstack.qiwihui.com/fr/) ([llms.txt](https://pstack.qiwihui.com/fr/llms.txt))
+- [Nederlands (nl)](https://pstack.qiwihui.com/nl/) ([llms.txt](https://pstack.qiwihui.com/nl/llms.txt))
+- [Tiếng Việt (vi)](https://pstack.qiwihui.com/vi/) ([llms.txt](https://pstack.qiwihui.com/vi/llms.txt))
+
+## Loạt bài chuyên sâu (Tiếng Trung, 5 bài)
+
+- [为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构](https://pstack.qiwihui.com/articles/01-architecture.html) ([Markdown](https://pstack.qiwihui.com/articles/01-architecture.md)): 单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。
+- [从编译通过到证明能跑：pstack 的单任务开发与排障流程](https://pstack.qiwihui.com/articles/02-dev-debug-loop.html) ([Markdown](https://pstack.qiwihui.com/articles/02-dev-debug-loop.md)): 把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。
+- [什么时候该上多代理：分清 /arena、/swarm 与 /interrogate](https://pstack.qiwihui.com/articles/03-multi-agent.html) ([Markdown](https://pstack.qiwihui.com/articles/03-multi-agent.md)): 比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。
+- [24 条原则与 /correct：把一次纠偏变成永久防线](https://pstack.qiwihui.com/articles/04-principles-correct.html) ([Markdown](https://pstack.qiwihui.com/articles/04-principles-correct.md)): 用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。
+- [无人值守、安全合入与跨平台适配：pstack 的工程化收官](https://pstack.qiwihui.com/articles/05-shipping-autonomous.html) ([Markdown](https://pstack.qiwihui.com/articles/05-shipping-autonomous.md)): 退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。

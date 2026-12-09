@@ -6,7 +6,7 @@ part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
 chapter: "13"
 canonical_html: "https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html"
 markdown_url: "https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---

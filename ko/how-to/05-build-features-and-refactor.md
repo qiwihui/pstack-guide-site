@@ -6,7 +6,7 @@ part: "2부 · 일상 개발과 검증 루프"
 chapter: "08"
 canonical_html: "https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html"
 markdown_url: "https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
 ---

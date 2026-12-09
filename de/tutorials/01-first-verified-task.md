@@ -6,7 +6,7 @@ part: "Teil I · Einstieg & Grundprinzipien"
 chapter: "01"
 canonical_html: "https://pstack.qiwihui.com/de/tutorials/01-first-verified-task.html"
 markdown_url: "https://pstack.qiwihui.com/de/tutorials/01-first-verified-task.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
 ---

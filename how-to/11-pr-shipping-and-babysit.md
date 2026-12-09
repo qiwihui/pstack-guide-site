@@ -6,7 +6,7 @@ part: "第三部分 · 并行协作、交付与团队落地"
 chapter: "14"
 canonical_html: "https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html"
 markdown_url: "https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---

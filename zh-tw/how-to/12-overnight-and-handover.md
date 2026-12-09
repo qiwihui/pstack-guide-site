@@ -6,7 +6,7 @@ part: "第三部分 · 平行協作、交付與團隊落地"
 chapter: "15"
 canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html"
 markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 ---

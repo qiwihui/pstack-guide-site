@@ -6,7 +6,7 @@ part: "第4部 · 全量リファレンスと用語集"
 chapter: "21"
 canonical_html: "https://pstack.qiwihui.com/ja/reference/02-skills-reference.html"
 markdown_url: "https://pstack.qiwihui.com/ja/reference/02-skills-reference.md"
-updated: "2026-12-06"
+updated: "2026-12-09"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 ---
