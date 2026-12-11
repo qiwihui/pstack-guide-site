@@ -2,7 +2,7 @@
 title: "pstack-all: Install pstack Skills on Antigravity, Codex, Copilot, and Other Agents (v0.15.51)"
 lang: "en"
 version: "pstack v0.15.51"
-part: "Host Setup Guides"
+part: "Host & Ecosystem Guides"
 canonical_html: "https://pstack.qiwihui.com/en/guides/pstack-all.html"
 markdown_url: "https://pstack.qiwihui.com/en/guides/pstack-all.md"
 updated: "2026-12-11"

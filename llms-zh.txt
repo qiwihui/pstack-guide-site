@@ -16,6 +16,19 @@
 - **24 工程原则**: 按需加载的决策约束与可复制纠偏指令
 - **6+ 支持运行端**: 原生 Cursor / Claude Code，经 pstack-all 支持 Antigravity、Codex、Copilot 与 ~/.agents/skills/
 
+## Interactive Tools & Companion Directory
+
+- [pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）](https://pstack.qiwihui.com/tools/skills-explorer.html): 交互式筛选全部 36 个 pstack Skill 与 2 个内置 Agent，按真实开发场景推荐命令与提示词，支持一键切换 Cursor、Claude Code、Antigravity、Codex 与 GitHub Copilot 前缀。
+- [pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）](https://pstack.qiwihui.com/tools/config-generator.html): 在线生成 pstack 各宿主模型与推理预算配置文件，支持 Cursor alwaysApply、Antigravity trigger: always_on 四档枚举、Codex/Copilot 路径与 SessionStart Hook 开关。
+- [pstack-all Multi-Agent CLI](https://github.com/qiwihui/pstack-all): Install pstack skills and SessionStart hooks across Antigravity, Codex, GitHub Copilot, Claude Code, Cursor, and ~/.agents/skills/ (`npx pstack-all`).
+
+## Common Engineering Problems Solved by pstack
+
+- **How to keep Claude Code, Cursor, Codex, or Antigravity disciplined on complex edits**: Route tasks through `/poteto-mode` (or `/pstack:poteto-mode`) to enforce data-structure design, behavioral tests, and live runtime proof ([Quickstart](https://pstack.qiwihui.com/tutorials/01-first-verified-task.html)).
+- **How to pick the right pstack Skill out of 36 options**: Use the [Interactive Skills Explorer & Task Finder](https://pstack.qiwihui.com/tools/skills-explorer.html) or [One-Page Cheat Sheet](https://pstack.qiwihui.com/guides/pstack-cheat-sheet.html), or ask `/poteto-help` in chat.
+- **How to assign AI reasoning budgets per role and reduce unnecessary token spend**: Generate `pstack-models` configs with the [Online Config Generator](https://pstack.qiwihui.com/tools/config-generator.html) and skip `/poteto-mode` on trivial single-line edits ([Cost & Troubleshooting FAQ](https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html)).
+- **Where to find pstack tools, ports, and alternatives**: Read the [Companion Tools Directory & Worth-It Matrix](https://pstack.qiwihui.com/guides/pstack-tools.html) and [Workflow Comparison](https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html).
+
 ## Key Commands
 
 - `/poteto-mode`: Main task router that picks 1 of 22 Playbooks and enforces verification gates.
@@ -66,6 +79,11 @@
 - [21. 36 个 Skill 与 2 个内置 Agent 全量速查表](https://pstack.qiwihui.com/reference/02-skills-reference.md) ([HTML](https://pstack.qiwihui.com/reference/02-skills-reference.html)): 本速查表基于本地 pstack 插件源码（v0.15.51）整理，涵盖全部 36 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 principle-* 编码原则属于单条约束规则，由 /poteto-mode 在执行中按需引用，不计入这…
 - [22. 24 条工程原则速查表](https://pstack.qiwihui.com/reference/03-principles-reference.md) ([HTML](https://pstack.qiwihui.com/reference/03-principles-reference.html)): 在 pstack（v0.15.51）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 /poteto-mode 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent…
 - [23. 专项速查、跨宿主安装与全书术语表](https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.md) ([HTML](https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html)): 本页汇总五个在实战中高频翻查的参考模块：/typescript-best-practices 的 16 条 TypeScript 工程规则对照、/statechart 的 TLA+ / Pele / Lean 4 参数与退出码速查、/make-bot-ui 的 Webhook 与 Tailscale…
+
+## Host & Ecosystem Guides
+
+- [pstack 配套工具、生态项目与适用边界（v0.15.51）](https://pstack.qiwihui.com/guides/pstack-tools.md) ([HTML](https://pstack.qiwihui.com/guides/pstack-tools.html)): pstack 本身围绕单一路由器 /poteto-mode 提供 22 个 Playbook、36 个 Skill、2 个内置 Agent 与 24 条工程原则。围绕这套核心工作流，官方仓库、多端分发工具与本站交互页面构成了一套可直接落地的配套生态，用来解决跨宿主安装、按任务选技能、生成模型配置以及判断是否值得启…
+- [pstack 单页速查卡：命令、Playbook、原则与宿主前缀（v0.15.51）](https://pstack.qiwihui.com/guides/pstack-cheat-sheet.md) ([HTML](https://pstack.qiwihui.com/guides/pstack-cheat-sheet.html)): 这一页把高频斜杠命令、22 个 Playbook 阶段入口、最常用的 10 条纠偏短句与 6 类宿主前缀压缩在一屏内，方便开发时直接对照或打印成 PDF。如需按任务自动筛选技能，请打开 Skills Explorer 与 Skill Finder；如需生成模型配置，请打开 pstack-models…
 
 ## 常见问题（FAQ）
 

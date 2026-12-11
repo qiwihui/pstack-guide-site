@@ -463,6 +463,58 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
   </url>
   <url>
+    <loc>https://pstack.qiwihui.com/guides/pstack-tools.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>pstack 配套工具、生态项目与适用边界（v0.15.51）</image:title>
+      <image:caption>把规则与校验沉淀进仓库书架（Lint、Types、Tests、Verify），让每个新会话都能直接继承记忆。</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/guides/pstack-tools.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/guides/pstack-tools.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-tools.html" />
+  </url>
+  <url>
+    <loc>https://pstack.qiwihui.com/guides/pstack-cheat-sheet.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>pstack 单页速查卡：命令、Playbook、原则与宿主前缀（v0.15.51）</image:title>
+      <image:caption>/poteto-mode 调度大厅：说明目标与验收标准后，请求被分流至对应的 Playbook 轨道并按需加载工具。</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/guides/pstack-cheat-sheet.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html" />
+  </url>
+  <url>
+    <loc>https://pstack.qiwihui.com/tools/skills-explorer.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）</image:title>
+      <image:caption>pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tools/skills-explorer.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tools/skills-explorer.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/tools/skills-explorer.html" />
+  </url>
+  <url>
+    <loc>https://pstack.qiwihui.com/tools/config-generator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）</image:title>
+      <image:caption>pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tools/config-generator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tools/config-generator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/tools/config-generator.html" />
+  </url>
+  <url>
     <loc>https://pstack.qiwihui.com/</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
@@ -1423,6 +1475,32 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
   </url>
   <url>
+    <loc>https://pstack.qiwihui.com/en/guides/pstack-tools.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>pstack Companion Tools, Ecosystem Directory, and When to Use It (v0.15.51)</image:title>
+      <image:caption>Store durable memory in the repository itself (lints, types, tests, verification) so every fresh agent stays aligned.</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/guides/pstack-tools.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/guides/pstack-tools.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-tools.html" />
+  </url>
+  <url>
+    <loc>https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>pstack Cheat Sheet: Commands, Playbooks, Principles, and Host Prefixes (v0.15.51)</image:title>
+      <image:caption>The /poteto-mode dispatch hall: state the goal and check, and work routes onto the matching Playbook track.</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/guides/pstack-cheat-sheet.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html" />
+  </url>
+  <url>
     <loc>https://pstack.qiwihui.com/en/guides/pstack-cursor.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.9</priority>
@@ -1457,6 +1535,32 @@
     </image:image>
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/guides/pstack-all.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-all.html" />
+  </url>
+  <url>
+    <loc>https://pstack.qiwihui.com/en/tools/skills-explorer.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack Skills Explorer and Task Finder (36 Skills + 2 Agents)</image:title>
+      <image:caption>pstack Skills Explorer and Task Finder (36 Skills + 2 Agents)</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tools/skills-explorer.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tools/skills-explorer.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/tools/skills-explorer.html" />
+  </url>
+  <url>
+    <loc>https://pstack.qiwihui.com/en/tools/config-generator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Online pstack-models Config Generator (Cursor, Claude Code, Antigravity, Codex, Copilot)</image:title>
+      <image:caption>Online pstack-models Config Generator (Cursor, Claude Code, Antigravity, Codex, Copilot)</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tools/config-generator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tools/config-generator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/tools/config-generator.html" />
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/</loc>

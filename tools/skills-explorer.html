@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）</title>
+  <meta name="description" content="交互式筛选全部 36 个 pstack Skill 与 2 个内置 Agent，按真实开发场景推荐命令与提示词，支持一键切换 Cursor、Claude Code、Antigravity、Codex 与 GitHub Copilot 前缀。" />
+  <meta name="keywords" content="pstack skills explorer, pstack skill finder, pstack 技能浏览器, pstack 推荐工具, /poteto-mode, /poteto-help" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="qiwihui" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/tools/skills-explorer.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tools/skills-explorer.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tools/skills-explorer.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/tools/skills-explorer.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (简体中文)" href="https://pstack.qiwihui.com/llms-zh.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (English)" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="pstack 工程实战手册" />
+  <meta property="og:title" content="pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）" />
+  <meta property="og:description" content="交互式筛选全部 36 个 pstack Skill 与 2 个内置 Agent，按真实开发场景推荐命令与提示词，支持一键切换 Cursor、Claude Code、Antigravity、Codex 与 GitHub Copilot 前缀。" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/tools/skills-explorer.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta property="og:locale:alternate" content="vi_VN" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1264" />
+  <meta property="og:image:height" content="848" />
+  <meta property="og:image:alt" content="pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@qiwihuix" />
+  <meta name="twitter:creator" content="@qiwihuix" />
+  <meta name="twitter:title" content="pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）" />
+  <meta name="twitter:description" content="交互式筛选全部 36 个 pstack Skill 与 2 个内置 Agent，按真实开发场景推荐命令与提示词，支持一键切换 Cursor、Claude Code、Antigravity、Codex 与 GitHub Copilot 前缀。" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <meta name="twitter:image:alt" content="pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://pstack.qiwihui.com/#author","name":"qiwihui","alternateName":"Chris","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris","https://buymeacoffee.com/qiwihui"]},{"@type":"SoftwareApplication","@id":"https://pstack.qiwihui.com/#pstack","name":"pstack","softwareVersion":"0.15.51","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","downloadUrl":"https://github.com/qiwihui/pstack-all","sameAs":["https://github.com/cursor/plugins/tree/main/pstack","https://github.com/qiwihui/pstack-all"],"description":"面向 Cursor、Claude Code、Antigravity、Codex、GitHub Copilot 与共享 ~/.agents/skills/（经 pstack-all 分发）的 AI 工程工作流插件，提供 22 个 Playbook、36 个 Skill、2 个内置 Agent 与 24 条工程原则。"},{"@type":"WebApplication","@id":"https://pstack.qiwihui.com/tools/skills-explorer.html#app","name":"pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）","description":"交互式筛选全部 36 个 pstack Skill 与 2 个内置 Agent，按真实开发场景推荐命令与提示词，支持一键切换 Cursor、Claude Code、Antigravity、Codex 与 GitHub Copilot 前缀。","url":"https://pstack.qiwihui.com/tools/skills-explorer.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser)","inLanguage":"zh-Hans","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","author":{"@id":"https://pstack.qiwihui.com/#author"},"about":{"@id":"https://pstack.qiwihui.com/#pstack"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"Skills 浏览器与推荐器","item":"https://pstack.qiwihui.com/tools/skills-explorer.html"}]},{"@type":"FAQPage","@id":"https://pstack.qiwihui.com/tools/skills-explorer.html#faq","mainEntity":[{"@type":"Question","name":"怎么知道某个任务该用哪个 pstack Skill？","acceptedAnswer":{"@type":"Answer","text":"可以直接在本页点选最接近的开发场景，或者在对话中运行 /poteto-help（不启动编辑，只返回推荐 Skill 和提示词）；涉及代码改动或验证闭环时直接用总入口 /poteto-mode 自动路由 Playbook。"}},{"@type":"Question","name":"不同宿主的斜杠命令写法有什么区别？","acceptedAnswer":{"@type":"Answer","text":"Cursor 与 Antigravity 直接输入 /poteto-mode；Claude Code 与 GitHub Copilot CLI 需要加插件命名空间 /pstack:poteto-mode；Codex 通过 pstack-all 安装后使用 $pstack:poteto-mode 或 /skills；共享 ~/.agents/skills/ 目录直接提及 poteto-mode。"}}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.51</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="topbar-coffee" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer" aria-label="请作者喝杯咖啡" title="请作者喝杯咖啡"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切换语言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>简中</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option active" href="../tools/skills-explorer.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../zh-tw/"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../en/tools/skills-explorer.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../ja/"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../ko/"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../de/"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../fr/"><span class="lang-opt-code">FR</span><span>Français</span></a><a class="lang-option" href="../nl/"><span class="lang-opt-code">NL</span><span>Nederlands</span></a><a class="lang-option" href="../vi/"><span class="lang-opt-code">VI</span><span>Tiếng Việt</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 与主流 AI 工程工作流对比</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">21</span><span>36 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title"><span>交互工具</span></div><a class="active" href="../tools/skills-explorer.html"><span class="nav-num">T1</span><span>Skills 浏览器与推荐器</span></a><a href="../tools/config-generator.html"><span class="nav-num">T2</span><span>在线配置生成器</span></a></div><div class="nav-group"><div class="nav-group-title"><span>生态指南与速查</span></div><a href="../guides/pstack-tools.html"><span class="nav-num">G1</span><span>配套工具与适用边界</span></a><a href="../guides/pstack-cheat-sheet.html"><span class="nav-num">G2</span><span>单页速查卡（可打印）</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><nav class="breadcrumb" aria-label="面包屑导航"><a href="../">pstack 工程实战手册</a><span aria-hidden="true">/</span><span>交互工具</span><span aria-hidden="true">/</span><span aria-current="page">Skills 浏览器与推荐器</span></nav><div class="chapter-meta"><span class="chapter-pill">交互工具 · Skills Explorer</span><span>交互工具</span><span>·</span><time datetime="2026-12-11">更新于 2026-12-11</time></div><h1>pstack Skills 浏览器与任务推荐器（36 个 Skill + 2 个 Agent）</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#skill-finder">2. 按开发任务推荐 Skill（Skill Finder）</a><a class="lvl-2" href="#skills-directory">3. 浏览与筛选全部 36 个 Skill + 2 个 Agent</a><a class="lvl-2" href="#related-tools">更多实用工具与手册入口</a><a class="lvl-2" href="#faq">常见问题（FAQ）</a></div></details>
+<p class="tool-lead">刚装好 pstack 不知道 36 个 Skill 该用哪一个？先在下方切换你正在用的宿主工具，再点选开发场景直接拿到推荐技能与可复制提示词，或在下方按类别与关键词过滤全部 38 项能力。</p>
+
+<section class="tool-panel" id="sec-host">
+  <div class="tool-panel-label">1. 选择宿主工具（命令前缀实时切换）</div>
+  <div class="tool-pill-row" role="group" aria-label="1. 选择宿主工具（命令前缀实时切换）"><button type="button" class="tool-pill active" data-host-btn="cursor" aria-pressed="true">Cursor</button><button type="button" class="tool-pill" data-host-btn="claude" aria-pressed="false">Claude Code</button><button type="button" class="tool-pill" data-host-btn="antigravity" aria-pressed="false">Antigravity</button><button type="button" class="tool-pill" data-host-btn="codex" aria-pressed="false">Codex</button><button type="button" class="tool-pill" data-host-btn="copilot" aria-pressed="false">Copilot</button><button type="button" class="tool-pill" data-host-btn="skills" aria-pressed="false">~/.agents/skills/</button></div>
+  <div class="host-meta-bar" id="explorer-host-meta">
+    <span>Install: <code id="explorer-install-cmd">/add-plugin pstack</code></span>
+    <span>Config: <code id="explorer-config-path">~/.cursor/rules/pstack-models.mdc</code></span>
+  </div>
+</section>
+
+<h2 id="skill-finder"><a class="anchor" href="#skill-finder">#</a>2. 按开发任务推荐 Skill（Skill Finder）</h2>
+<p>点击你当前最接近的任务场景，下方会给出推荐命令、匹配 Playbook、适用边界与可直接粘贴进对话的提示词。</p>
+<section class="finder-shell">
+  <div class="finder-grid" role="group" aria-label="2. 按开发任务推荐 Skill（Skill Finder）"><button type="button" class="finder-btn active" data-preset-btn="first-install" aria-pressed="true">刚装好 pstack，不知道怎么开局</button><button type="button" class="finder-btn" data-preset-btn="bug-fix" aria-pressed="false">定位线上或本地 Bug，避免乱打补丁</button><button type="button" class="finder-btn" data-preset-btn="new-feature" aria-pressed="false">开发跨文件新功能或重写模块</button><button type="button" class="finder-btn" data-preset-btn="unfamiliar-repo" aria-pressed="false">接手陌生仓库，搞清调用链和历史原因</button><button type="button" class="finder-btn" data-preset-btn="pr-review" aria-pressed="false">提 PR 前自审或审阅同事 PR</button><button type="button" class="finder-btn" data-preset-btn="design-arena" aria-pressed="false">架构方案拿不准，想多模型竞争择优</button><button type="button" class="finder-btn" data-preset-btn="perf-concurrency" aria-pressed="false">性能优化与并发状态机防竞态</button><button type="button" class="finder-btn" data-preset-btn="control-budget" aria-pressed="false">减少 Token 消耗与按任务分配推理预算</button><button type="button" class="finder-btn" data-preset-btn="team-guardrails" aria-pressed="false">阻止 AI 反复犯同一个错，把经验固化进仓库</button><button type="button" class="finder-btn" data-preset-btn="cross-host" aria-pressed="false">在 Antigravity、Codex、Copilot 或 Gemini CLI 中使用</button></div>
+  <div class="finder-result" id="finder-result" aria-live="polite">
+    <h3 id="finder-res-title">刚装好 pstack，不知道怎么开局</h3>
+    <p id="finder-res-summary">先按宿主配置模型预算，再拿一句不确定的问题先问 /poteto-help 选命令，或直接用 /poteto-mode 跑带验证的小任务。</p>
+    <div class="finder-meta-grid">
+      <div><span class="finder-meta-key">推荐命令</span><div class="finder-chips" id="finder-res-skills"><code>/setup-pstack</code><code>/poteto-help</code><code>/poteto-mode</code></div></div>
+      <div><span class="finder-meta-key">关联 Playbook</span><div class="finder-chips" id="finder-res-playbooks"><code>feature</code><code>investigation</code></div></div>
+    </div>
+    <p class="finder-skip"><strong>注意边界:</strong> <span id="finder-res-skip">若只是改一行错别字或纯概念问答，跳过 /poteto-mode 直接普通对话。</span></p>
+    <div class="finder-prompt-box">
+      <div class="finder-prompt-head"><span>可直接发送的示例提示词</span><button type="button" class="mini-copy-btn" id="finder-copy-prompt">复制提示词</button></div>
+      <pre><code id="finder-res-prompt">/poteto-help 我刚安装 pstack，准备重构用户登录接口并补充真实 curl 验证，应该按什么顺序调用哪些 Skill？请只给建议和可直接复制的提示词。</code></pre>
+    </div>
+  </div>
+</section>
+
+<h2 id="skills-directory"><a class="anchor" href="#skills-directory">#</a>3. 浏览与筛选全部 36 个 Skill + 2 个 Agent</h2>
+<section class="explorer-controls">
+  <div class="explorer-search-row">
+    <input id="explorer-search" type="search" placeholder="输入命令名、场景关键词或能力边界（如 /tdd、并发、重构、审查）..." autocomplete="off" />
+    <select id="explorer-trigger" aria-label="全部触发方式">
+      <option value="all">全部触发方式</option>
+      <option value="explicit">显式调用 / 路由</option>
+      <option value="auto">自动触发（/setup-pstack）</option>
+      <option value="agent">内置子代理（2 个）</option>
+    </select>
+    <span class="ref-count" id="explorer-count">共 38 / 38 项</span>
+    <button type="button" class="mini-copy-btn" id="explorer-reset">重置筛选</button>
+  </div>
+  <div class="tool-pill-row" id="explorer-cat-pills" role="group" aria-label="Category filter"><button type="button" class="tool-pill active" data-cat-btn="all" aria-pressed="true">全部分类</button><button type="button" class="tool-pill" data-cat-btn="entry" aria-pressed="false">入口与配置</button><button type="button" class="tool-pill" data-cat-btn="framing" aria-pressed="false">需求打磨</button><button type="button" class="tool-pill" data-cat-btn="understanding" aria-pressed="false">代码理解</button><button type="button" class="tool-pill" data-cat-btn="architecture" aria-pressed="false">架构与审查</button><button type="button" class="tool-pill" data-cat-btn="parallel" aria-pressed="false">并行与长程</button><button type="button" class="tool-pill" data-cat-btn="sync" aria-pressed="false">进度同步</button><button type="button" class="tool-pill" data-cat-btn="verification" aria-pressed="false">运行与形式化验证</button><button type="button" class="tool-pill" data-cat-btn="standards" aria-pressed="false">规范沉淀</button><button type="button" class="tool-pill" data-cat-btn="agents" aria-pressed="false">内置子代理</button></div>
+</section>
+
+<div class="skill-cards-grid" id="explorer-grid"><article class="skill-card" data-skill-id="poteto-mode" data-cat="entry" data-trigger="explicit" data-search="/poteto-mode 入口与配置 任务总调度入口。把需求匹配到 22 个内置 playbook 之一，建立待办清单，按步调用相关 skill、principle（执行原则）和 poteto-agent 完成开发与真实运行验证。 适合有明确验证标准的工程任务；闲聊或简单问答不要挂载。不要在提示词里硬写一长串 skill 调用顺序，交由 playbook 决定即可。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/poteto-mode">/poteto-mode</code>
+            <span class="skill-badge">入口与配置</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/poteto-mode">复制命令</button>
+        </div>
+        <p class="skill-summary">任务总调度入口。把需求匹配到 22 个内置 Playbook 之一，建立待办清单，按步调用相关 Skill、Principle（执行原则）和 poteto-agent 完成开发与真实运行验证。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>适合有明确验证标准的工程任务；闲聊或简单问答不要挂载。不要在提示词里硬写一长串 Skill 调用顺序，交由 Playbook 决定即可。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-poteto-mode">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../tutorials/01-first-verified-task.html">首个带验证的任务</a> · <a href="../explanation/02-architecture-and-safe-automation.html">底层架构与按需路由</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="setup-pstack" data-cat="entry" data-trigger="auto" data-search="/setup-pstack 入口与配置 检测当前可用的模型列表，让你选择推理预算（large、medium、small），生成按角色分配模型的规则文件，并按项目情况询问是否生成运行时或形式化验证 skill。 修改后的配置仅对新开会话生效，当前对话不会即时切换。不会跳过模型可用性校验去写入未授权的模型标识。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/setup-pstack">/setup-pstack</code>
+            <span class="skill-badge">入口与配置</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/setup-pstack">复制命令</button>
+        </div>
+        <p class="skill-summary">检测当前可用的模型列表，让你选择推理预算（large、medium、small），生成按角色分配模型的规则文件，并按项目情况询问是否生成运行时或形式化验证 Skill。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>修改后的配置仅对新开会话生效，当前对话不会即时切换。不会跳过模型可用性校验去写入未授权的模型标识。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-setup-pstack">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../tutorials/01-first-verified-task.html">首个带验证的任务</a> · <a href="../how-to/14-cost-boundaries-and-troubleshooting.html">成本控制与排障指南</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="poteto-help" data-cat="entry" data-trigger="explicit" data-search="/poteto-help 入口与配置 向导与选型问答。帮你排查模型配置、成本消耗、运行跑偏等问题，并针对具体任务推荐对应的 skill 或 playbook，附带可直接复制使用的提示词示例。 仅用于提问和选型指导，不会直接动手改代码。若你的消息本身是在下达研发任务（如“用 pstack 修这个 bug”），应直接走 /poteto-mode。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/poteto-help">/poteto-help</code>
+            <span class="skill-badge">入口与配置</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/poteto-help">复制命令</button>
+        </div>
+        <p class="skill-summary">向导与选型问答。帮你排查模型配置、成本消耗、运行跑偏等问题，并针对具体任务推荐对应的 Skill 或 Playbook，附带可直接复制使用的提示词示例。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>仅用于提问和选型指导，不会直接动手改代码。若你的消息本身是在下达研发任务（如“用 pstack 修这个 Bug”），应直接走 /poteto-mode。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-poteto-help">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/01-frame-prompts-and-steer.html">写好提示词与中途纠偏</a> · <a href="../how-to/14-cost-boundaries-and-troubleshooting.html">成本控制与排障指南</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="in-your-own-words" data-cat="framing" data-trigger="explicit" data-search="/in-your-own-words 需求打磨 让 ai 在动手前用自己的话复述你的目标与要解决的问题，帮你核对双方理解是否一致。 只做理解对齐，不写代码也不产方案。适合需求容易产生歧义时的前置确认。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/in-your-own-words">/in-your-own-words</code>
+            <span class="skill-badge">需求打磨</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/in-your-own-words">复制命令</button>
+        </div>
+        <p class="skill-summary">让 AI 在动手前用自己的话复述你的目标与要解决的问题，帮你核对双方理解是否一致。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只做理解对齐，不写代码也不产方案。适合需求容易产生歧义时的前置确认。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-in-your-own-words">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/01-frame-prompts-and-steer.html">写好提示词与中途纠偏</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="sharpen" data-cat="framing" data-trigger="explicit" data-search="/sharpen 需求打磨 先诊断当前需求缺了什么（资深专家会补充什么、最原始的一手材料是什么、用什么工具、怎么客观验证），再把提示词重写得更深入而非更庞大。 只返回重写后的提示词，不会直接执行任务。产品偏好类选择留给你自己定，实验能测出的选项则要求后续 agent 先做原型对比。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/sharpen">/sharpen</code>
+            <span class="skill-badge">需求打磨</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/sharpen">复制命令</button>
+        </div>
+        <p class="skill-summary">先诊断当前需求缺了什么（资深专家会补充什么、最原始的一手材料是什么、用什么工具、怎么客观验证），再把提示词重写得更深入而非更庞大。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只返回重写后的提示词，不会直接执行任务。产品偏好类选择留给你自己定，实验能测出的选项则要求后续 Agent 先做原型对比。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-sharpen">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/01-frame-prompts-and-steer.html">写好提示词与中途纠偏</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="reframe" data-cat="framing" data-trigger="explicit" data-search="/reframe 需求打磨 根据你的代码和描述，提炼 8 至 12 个行业专业术语及邻近领域的同类解法，核验每条外部引用后，用更精准的术语重写你的需求描述。 当你隐约知道想做什么、但不确定业界标准叫法时使用。无法核实来源的链接与术语会被删掉，不硬凑内容。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/reframe">/reframe</code>
+            <span class="skill-badge">需求打磨</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/reframe">复制命令</button>
+        </div>
+        <p class="skill-summary">根据你的代码和描述，提炼 8 至 12 个行业专业术语及邻近领域的同类解法，核验每条外部引用后，用更精准的术语重写你的需求描述。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>当你隐约知道想做什么、但不确定业界标准叫法时使用。无法核实来源的链接与术语会被删掉，不硬凑内容。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-reframe">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/01-frame-prompts-and-steer.html">写好提示词与中途纠偏</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="bro" data-cat="framing" data-trigger="explicit" data-search="/bro 需求打磨 把 ai 刚刚发出的上一条回复，去掉行话和冗长修饰，用口语化的短句重新讲一遍。 仅改写上一条消息的表达，不重新查代码或推翻原结论。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/bro">/bro</code>
+            <span class="skill-badge">需求打磨</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/bro">复制命令</button>
+        </div>
+        <p class="skill-summary">把 AI 刚刚发出的上一条回复，去掉行话和冗长修饰，用口语化的短句重新讲一遍。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>仅改写上一条消息的表达，不重新查代码或推翻原结论。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-bro">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/01-frame-prompts-and-steer.html">写好提示词与中途纠偏</a> · <a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="unslop" data-cat="framing" data-trigger="explicit" data-search="/unslop 需求打磨 按固定规则编号清单清理文本中的“ai 腔”，删掉空洞副词、套话、破折号、装饰性 emoji、滥用比喻和多余总结。 适用于文档、pr 描述、回复正文和决策日志；不负责更改技术内容本身。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/unslop">/unslop</code>
+            <span class="skill-badge">需求打磨</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/unslop">复制命令</button>
+        </div>
+        <p class="skill-summary">按固定规则编号清单清理文本中的“AI 腔”，删掉空洞副词、套话、破折号、装饰性 emoji、滥用比喻和多余总结。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>适用于文档、PR 描述、回复正文和决策日志；不负责更改技术内容本身。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-unslop">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="technical-writing" data-cat="framing" data-trigger="explicit" data-search="/technical-writing 需求打磨 按 diátaxis 文档分类（教程、操作指南、参考、解释）、google 开发者风格、简明技术英语（ste）和 /unslop 规范撰写或审查技术文档。 不用于产品界面里的终端用户文案（ui 文案应遵循产品自身规范）；写 pr 描述时要求一分钟可读完，长日志改用链接附在外部。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/technical-writing">/technical-writing</code>
+            <span class="skill-badge">需求打磨</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/technical-writing">复制命令</button>
+        </div>
+        <p class="skill-summary">按 Diátaxis 文档分类（教程、操作指南、参考、解释）、Google 开发者风格、简明技术英语（STE）和 /unslop 规范撰写或审查技术文档。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>不用于产品界面里的终端用户文案（UI 文案应遵循产品自身规范）；写 PR 描述时要求一分钟可读完，长日志改用链接附在外部。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-technical-writing">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="how" data-cat="understanding" data-trigger="explicit" data-search="/how 代码理解 派发只读子代理（readonly: true）探索代码库，从架构视角讲清楚“某模块现在怎么运行”或“新代码该放在哪一层”。 只读不改代码，重点回答运行机制与归属分层；若想知道“当初为什么这么设计”，改用 /why。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/how">/how</code>
+            <span class="skill-badge">代码理解</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/how">复制命令</button>
+        </div>
+        <p class="skill-summary">派发只读子代理（readonly: true）探索代码库，从架构视角讲清楚“某模块现在怎么运行”或“新代码该放在哪一层”。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只读不改代码，重点回答运行机制与归属分层；若想知道“当初为什么这么设计”，改用 /why。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-how">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/02-understand-unfamiliar-code.html">看懂陌生代码</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="why" data-cat="understanding" data-trigger="explicit" data-search="/why 代码理解 从提交记录、pr 讨论和历史变更（而非仅看当前源码）中查明某段代码、某个阈值或设计决策背后的原因，并给出明确引用与推断标注。 遇到记录缺失时会直接说明“记录未回答”，不编造原因；不负责讲解当前代码逐行如何运行。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/why">/why</code>
+            <span class="skill-badge">代码理解</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/why">复制命令</button>
+        </div>
+        <p class="skill-summary">从提交记录、PR 讨论和历史变更（而非仅看当前源码）中查明某段代码、某个阈值或设计决策背后的原因，并给出明确引用与推断标注。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>遇到记录缺失时会直接说明“记录未回答”，不编造原因；不负责讲解当前代码逐行如何运行。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-why">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/02-understand-unfamiliar-code.html">看懂陌生代码</a> · <a href="../how-to/10-review-others-prs-and-threads.html">评审他人 PR 与处理线程</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="teach" data-cat="understanding" data-trigger="explicit" data-search="/teach 代码理解 并行调度 /how 和 /why，再用逐层递增的短段落、白话例子和分步图示（如 mermaid 流程图或架构草图）把一个模块或改动讲透。 目标是让你理解而非直接改代码；回答中会保留 /why 对历史结论确定性的严谨措辞，不把猜测说成事实。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/teach">/teach</code>
+            <span class="skill-badge">代码理解</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/teach">复制命令</button>
+        </div>
+        <p class="skill-summary">并行调度 /how 和 /why，再用逐层递增的短段落、白话例子和分步图示（如 Mermaid 流程图或架构草图）把一个模块或改动讲透。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>目标是让你理解而非直接改代码；回答中会保留 /why 对历史结论确定性的严谨措辞，不把猜测说成事实。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-teach">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/02-understand-unfamiliar-code.html">看懂陌生代码</a> · <a href="../how-to/10-review-others-prs-and-threads.html">评审他人 PR 与处理线程</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="recall" data-cat="understanding" data-trigger="explicit" data-search="/recall 代码理解 跨历史会话（按文件修改时间检索，默认近 7 天）和共享记录（git、issue、pr、工单、报错追踪）重建你在某个主题上的工作上下文，输出简明现状简报。 适合换线程后找回进度或接手积压问题；若只是恢复某一个具体分支或单次会话用 session-pickup 清单，若只想看当前对话最后一条消息之后的进展用 /ketchup。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/recall">/recall</code>
+            <span class="skill-badge">代码理解</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/recall">复制命令</button>
+        </div>
+        <p class="skill-summary">跨历史会话（按文件修改时间检索，默认近 7 天）和共享记录（Git、Issue、PR、工单、报错追踪）重建你在某个主题上的工作上下文，输出简明现状简报。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>适合换线程后找回进度或接手积压问题；若只是恢复某一个具体分支或单次会话用 session-pickup 清单，若只想看当前对话最后一条消息之后的进展用 /ketchup。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-recall">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/02-understand-unfamiliar-code.html">看懂陌生代码</a> · <a href="../how-to/12-overnight-and-handover.html">长时无人值守与断点接管</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="architect" data-cat="architecture" data-trigger="explicit" data-search="/architect 架构与审查 写代码前先梳理受影响的系统，对比两种结构方案（类型定义、函数签名、模块边界），选出状态归属单一、调用方负担最小的方案并全程跟进落地。 适合跨函数边界或复杂状态改动；若单次尝试分歧很大或属于重大争议设计，会自动建议改走 /arena。简单单函数修改无需调用。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/architect">/architect</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/architect">复制命令</button>
+        </div>
+        <p class="skill-summary">写代码前先梳理受影响的系统，对比两种结构方案（类型定义、函数签名、模块边界），选出状态归属单一、调用方负担最小的方案并全程跟进落地。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>适合跨函数边界或复杂状态改动；若单次尝试分歧很大或属于重大争议设计，会自动建议改走 /arena。简单单函数修改无需调用。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-architect">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/03-design-contracts-and-prototypes.html">契约设计与原型试探</a> · <a href="../how-to/05-build-features-and-refactor.html">开发新功能与重构</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="tdd" data-cat="architecture" data-trigger="explicit" data-search="/tdd 架构与审查 先写一个能稳定复现当前 bug 的最小失败测试并运行确认失败，再写最小修复代码让测试通过，用执行结果证明修复有效。 仅在项目已有低成本本地测试路径时使用。若写单测需要大范围 mock、搭建重型环境或测试本身极脆弱，应跳过它，改用真实接口/脚本复现验证。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/tdd">/tdd</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/tdd">复制命令</button>
+        </div>
+        <p class="skill-summary">先写一个能稳定复现当前 Bug 的最小失败测试并运行确认失败，再写最小修复代码让测试通过，用执行结果证明修复有效。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>仅在项目已有低成本本地测试路径时使用。若写单测需要大范围 Mock、搭建重型环境或测试本身极脆弱，应跳过它，改用真实接口/脚本复现验证。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-tdd">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/04-investigate-and-fix-bugs.html">排查与修复 Bug</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="typescript-best-practices" data-cat="architecture" data-trigger="explicit" data-search="/typescript-best-practices 架构与审查 执行 typescript 16 条工程规范：用可辨识联合类型与构造约束消除非法状态、禁止无校验的 as 强转与 any、在系统边界用 schema 解析外部数据、用 never 做分支穷尽检查。 仅面向 .ts 和 .tsx 代码阅读与编辑；鼓励在本地运行真实组件或框架原语，不滥用 mock 或在交付代码里留 console.log。完整 16 条对照见 专项速查与术语表。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/typescript-best-practices">/typescript-best-practices</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/typescript-best-practices">复制命令</button>
+        </div>
+        <p class="skill-summary">执行 TypeScript 16 条工程规范：用可辨识联合类型与构造约束消除非法状态、禁止无校验的 as 强转与 any、在系统边界用 Schema 解析外部数据、用 never 做分支穷尽检查。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>仅面向 .ts 和 .tsx 代码阅读与编辑；鼓励在本地运行真实组件或框架原语，不滥用 Mock 或在交付代码里留 console.log。完整 16 条对照见 专项速查与术语表。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-typescript-best-practices">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/05-build-features-and-refactor.html">开发新功能与重构</a> · <a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="no-comments" data-cat="architecture" data-trigger="explicit" data-search="/no-comments 架构与审查 派发 comment-sicko 清理变更范围内的多余注释和坏代码掩饰注释，然后由主代理基于它的报告逐项修复根因、运行 /architect（若需重构）并把关键约束固化进类型或测试。 只在提交评审前针对指定文件或相对 main 的改动执行；若 comment-sicko 误删白名单注释或越界改代码，主代理会回滚重跑，二次失败则中止任务。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/no-comments">/no-comments</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/no-comments">复制命令</button>
+        </div>
+        <p class="skill-summary">派发 comment-sicko 清理变更范围内的多余注释和坏代码掩饰注释，然后由主代理基于它的报告逐项修复根因、运行 /architect（若需重构）并把关键约束固化进类型或测试。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只在提交评审前针对指定文件或相对 main 的改动执行；若 comment-sicko 误删白名单注释或越界改代码，主代理会回滚重跑，二次失败则中止任务。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-no-comments">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="blast-radius" data-cat="architecture" data-trigger="explicit" data-search="/blast-radius 架构与审查 分析一个小改动在代码搜索（grep）之外可能破坏的下游行为，找出确保本次改动安全的“唯一关键事实”，并写出实际运行外部库或目标代码的脚本来证明它。 只写文字分析不算完成，必须用真实脚本或复现结果来证明或标明 unproven；大范围重构建议配合 /arena 多模型交叉排查。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/blast-radius">/blast-radius</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/blast-radius">复制命令</button>
+        </div>
+        <p class="skill-summary">分析一个小改动在代码搜索（grep）之外可能破坏的下游行为，找出确保本次改动安全的“唯一关键事实”，并写出实际运行外部库或目标代码的脚本来证明它。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只写文字分析不算完成，必须用真实脚本或复现结果来证明或标明 unproven；大范围重构建议配合 /arena 多模型交叉排查。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-blast-radius">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a> · <a href="../how-to/10-review-others-prs-and-threads.html">评审他人 PR 与处理线程</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="interrogate" data-cat="architecture" data-trigger="explicit" data-search="/interrogate 架构与审查 派发多个不同模型的对抗审查者（默认 3 个），各自在独立 worktree（git 隔离工作树）里尝试攻破你的改动或方案，只保留有真实运行命令和报错输出的缺陷报告。 纯风格吐槽、命名建议或未实际运行的猜测会被直接剔除；只负责报告被证实的问题，不会替你修改代码。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/interrogate">/interrogate</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/interrogate">复制命令</button>
+        </div>
+        <p class="skill-summary">派发多个不同模型的对抗审查者（默认 3 个），各自在独立 Worktree（Git 隔离工作树）里尝试攻破你的改动或方案，只保留有真实运行命令和报错输出的缺陷报告。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>纯风格吐槽、命名建议或未实际运行的猜测会被直接剔除；只负责报告被证实的问题，不会替你修改代码。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-interrogate">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a> · <a href="../how-to/10-review-others-prs-and-threads.html">评审他人 PR 与处理线程</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="benchmark-checklist" data-cat="architecture" data-trigger="explicit" data-search="/benchmark-checklist 架构与审查 对性能测试数字进行七项核查（是否找到瓶颈上限、配置是否对齐生产、是否突破硬件物理极限、是否统计错误请求、是否交替运行 5 次以上、端到端占比、工作是否真被执行）。 任何性能提升结论或工具选型前必过此表；缺少瓶颈定位、配置未调优或未确认错误率的跑分，结论只能标为 inconclusive（无定论）。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/benchmark-checklist">/benchmark-checklist</code>
+            <span class="skill-badge">架构与审查</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/benchmark-checklist">复制命令</button>
+        </div>
+        <p class="skill-summary">对性能测试数字进行七项核查（是否找到瓶颈上限、配置是否对齐生产、是否突破硬件物理极限、是否统计错误请求、是否交替运行 5 次以上、端到端占比、工作是否真被执行）。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>任何性能提升结论或工具选型前必过此表；缺少瓶颈定位、配置未调优或未确认错误率的跑分，结论只能标为 inconclusive（无定论）。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-benchmark-checklist">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/06-profile-and-optimize-perf.html">性能定位与持续调优</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="arena" data-cat="parallel" data-trigger="explicit" data-search="/arena 并行与长程 六阶段竞优流程（定标准、并发多模型、跨厂商裁判评分、选底座、手工嫁接优点、最终验证）。让多个子代理在各自隔离目录同时实现同一需求，取长补短合并出最佳方案。 跨厂商裁判必须避开主对话所用模型家族。适合探索关键结构方案；如果各候选方案彻底发散，说明题目没定义清楚，应重定标准再跑而非硬拼。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/arena">/arena</code>
+            <span class="skill-badge">并行与长程</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/arena">复制命令</button>
+        </div>
+        <p class="skill-summary">六阶段竞优流程（定标准、并发多模型、跨厂商裁判评分、选底座、手工嫁接优点、最终验证）。让多个子代理在各自隔离目录同时实现同一需求，取长补短合并出最佳方案。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>跨厂商裁判必须避开主对话所用模型家族。适合探索关键结构方案；如果各候选方案彻底发散，说明题目没定义清楚，应重定标准再跑而非硬拼。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-arena">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="swarm" data-cat="parallel" data-trigger="explicit" data-search="/swarm 并行与长程 把大任务拆成互不冲突的分片，或让多个 worker 按同题竞速（支持 first pass、rank all、best-of 规则），默认在云端隔离环境并行执行并汇总为单份报告。 适合批量独立检查、多分支对比验证；不负责把多个版本揉合成一个代码文件（合优用 /arena）。只有需访问本地设备资源时才切回 local 环境。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/swarm">/swarm</code>
+            <span class="skill-badge">并行与长程</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/swarm">复制命令</button>
+        </div>
+        <p class="skill-summary">把大任务拆成互不冲突的分片，或让多个 Worker 按同题竞速（支持 first pass、rank all、best-of 规则），默认在云端隔离环境并行执行并汇总为单份报告。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>适合批量独立检查、多分支对比验证；不负责把多个版本揉合成一个代码文件（合优用 /arena）。只有需访问本地设备资源时才切回 local 环境。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-swarm">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="figure-it-out" data-cat="parallel" data-trigger="explicit" data-search="/figure-it-out 并行与长程 为跨模块大迁移或无人值守长程任务现设计一套可审计流程：先明确可证伪的完成条件、风险等级与实验验证夹具，再逐单元做实验验证，并用 /show-me-your-work 记录决策轨迹。 适合耗时较长、需要事后向人交代清楚的复杂改造；简单常规任务直接由标准 playbook 处理，不要过度设计。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/figure-it-out">/figure-it-out</code>
+            <span class="skill-badge">并行与长程</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/figure-it-out">复制命令</button>
+        </div>
+        <p class="skill-summary">为跨模块大迁移或无人值守长程任务现设计一套可审计流程：先明确可证伪的完成条件、风险等级与实验验证夹具，再逐单元做实验验证，并用 /show-me-your-work 记录决策轨迹。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>适合耗时较长、需要事后向人交代清楚的复杂改造；简单常规任务直接由标准 Playbook 处理，不要过度设计。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-figure-it-out">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/12-overnight-and-handover.html">长时无人值守与断点接管</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="show-me-your-work" data-cat="parallel" data-trigger="explicit" data-search="/show-me-your-work 并行与长程 维护一份只追加不修改的 tsv 决策日志（默认放在本地 decisions.tsv），记录每个关键决策的时间、阶段、原因、证据路径和结果，并在交差前对比对话记录自查及引入异厂商模型审计。 跳过琐碎操作，只记决策分叉、单元验收、回滚与阻塞点；常规小任务无需开启，避免额外维护成本。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/show-me-your-work">/show-me-your-work</code>
+            <span class="skill-badge">并行与长程</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/show-me-your-work">复制命令</button>
+        </div>
+        <p class="skill-summary">维护一份只追加不修改的 TSV 决策日志（默认放在本地 decisions.tsv），记录每个关键决策的时间、阶段、原因、证据路径和结果，并在交差前对比对话记录自查及引入异厂商模型审计。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>跳过琐碎操作，只记决策分叉、单元验收、回滚与阻塞点；常规小任务无需开启，避免额外维护成本。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-show-me-your-work">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/12-overnight-and-handover.html">长时无人值守与断点接管</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="make-bot-ui" data-cat="parallel" data-trigger="explicit" data-search="/make-bot-ui 并行与长程 搭建一套点击页面按钮即可通过 webhook 唤醒 grok bot 的本地网页控制台，包含创建 webhook routine、通过密钥请求卡安全收集 sender key、服务端转发以及可选的 tailscale 内网穿透配置。 发送密钥严禁出现在前端页面、聊天文本或 skill 文档中，必须保存在服务端配置目录；本地服务需监听 0.0.0.0:&lt;port&gt; 才能被 tailscale 节点访问。参数清单见 专项速查与术语表。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/make-bot-ui">/make-bot-ui</code>
+            <span class="skill-badge">并行与长程</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/make-bot-ui">复制命令</button>
+        </div>
+        <p class="skill-summary">搭建一套点击页面按钮即可通过 Webhook 唤醒 Grok Bot 的本地网页控制台，包含创建 Webhook Routine、通过密钥请求卡安全收集 Sender Key、服务端转发以及可选的 Tailscale 内网穿透配置。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>发送密钥严禁出现在前端页面、聊天文本或 Skill 文档中，必须保存在服务端配置目录；本地服务需监听 0.0.0.0:&lt;port&gt; 才能被 Tailscale 节点访问。参数清单见 专项速查与术语表。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-make-bot-ui">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="ketchup" data-cat="sync" data-trigger="explicit" data-search="/ketchup 进度同步 用 /bro 的大白话风格总结当前对话从你上一条消息之后发生的所有实质变化，先给配图/流程图，再按条目列出等待你拍板或操作的事项，并给出建议选项与风险。 严格只读，不改代码不启任务；总结字数尽量压在 100 词（英文口径）以内，但绝不为了凑短而省略待你决策的事项。若需跨多个历史会话找回上下文，用 /recall。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/ketchup">/ketchup</code>
+            <span class="skill-badge">进度同步</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/ketchup">复制命令</button>
+        </div>
+        <p class="skill-summary">用 /bro 的大白话风格总结当前对话从你上一条消息之后发生的所有实质变化，先给配图/流程图，再按条目列出等待你拍板或操作的事项，并给出建议选项与风险。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>严格只读，不改代码不启任务；总结字数尽量压在 100 词（英文口径）以内，但绝不为了凑短而省略待你决策的事项。若需跨多个历史会话找回上下文，用 /recall。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-ketchup">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/12-overnight-and-handover.html">长时无人值守与断点接管</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="ketchup-video" data-cat="sync" data-trigger="explicit" data-search="/ketchup-video 进度同步 在 /ketchup 的基础上，把“发生了什么”渲染成一段带底部字幕的无声横屏幻灯片视频（最多 10 页，按新增字数控制停留秒数），把待你拍板的事项放在视频下方文字区。 仅允许在仓库外渲染视频文件，其余过程保持只读；每页幻灯片只讲一件事，禁止塞入文字列表或未真实截取的假界面截图。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/ketchup-video">/ketchup-video</code>
+            <span class="skill-badge">进度同步</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/ketchup-video">复制命令</button>
+        </div>
+        <p class="skill-summary">在 /ketchup 的基础上，把“发生了什么”渲染成一段带底部字幕的无声横屏幻灯片视频（最多 10 页，按新增字数控制停留秒数），把待你拍板的事项放在视频下方文字区。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>仅允许在仓库外渲染视频文件，其余过程保持只读；每页幻灯片只讲一件事，禁止塞入文字列表或未真实截取的假界面截图。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-ketchup-video">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/12-overnight-and-handover.html">长时无人值守与断点接管</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="create-verification-skill" data-cat="verification" data-trigger="explicit" data-search="/create-verification-skill 运行与形式化验证 先调研你的项目启动方式、用户交互界面（web、cli、tui、api 等）和可捕获证据，再生成项目本地的 /verify-&lt;app&gt; skill 与功能地图，并亲自跑通一遍才交付。 面向后续接手的 agent 编写，禁止保留占位符，且清理环境时不得误删验证截图或日志；若仓库当前连构建启动都失败，需先修通或报错。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/create-verification-skill">/create-verification-skill</code>
+            <span class="skill-badge">运行与形式化验证</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/create-verification-skill">复制命令</button>
+        </div>
+        <p class="skill-summary">先调研你的项目启动方式、用户交互界面（Web、CLI、TUI、API 等）和可捕获证据，再生成项目本地的 /verify-&lt;app&gt; Skill 与功能地图，并亲自跑通一遍才交付。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>面向后续接手的 Agent 编写，禁止保留占位符，且清理环境时不得误删验证截图或日志；若仓库当前连构建启动都失败，需先修通或报错。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-create-verification-skill">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/07-build-runtime-verification.html">建立运行时验证 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="maintain-verification-skill" data-cat="verification" data-trigger="explicit" data-search="/maintain-verification-skill 运行与形式化验证 定期巡检已有的 /verify-&lt;app&gt; 技能和功能地图：并发核对源码实现、用单个会话实测每个功能点，只编辑验证技能目录自身，输出 clean、changed 或 blocked 结果。 绝不顺手修改业务产品代码；如果发现产品本身坏了，只记录为产品回归问题，禁止在文档里改写预期去迁就 bug。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/maintain-verification-skill">/maintain-verification-skill</code>
+            <span class="skill-badge">运行与形式化验证</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/maintain-verification-skill">复制命令</button>
+        </div>
+        <p class="skill-summary">定期巡检已有的 /verify-&lt;app&gt; 技能和功能地图：并发核对源码实现、用单个会话实测每个功能点，只编辑验证技能目录自身，输出 clean、changed 或 blocked 结果。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>绝不顺手修改业务产品代码；如果发现产品本身坏了，只记录为产品回归问题，禁止在文档里改写预期去迁就 Bug。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-maintain-verification-skill">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/07-build-runtime-verification.html">建立运行时验证 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="create-formal-verification-skill" data-cat="verification" data-trigger="explicit" data-search="/create-formal-verification-skill 运行与形式化验证 针对测试难以覆盖的并发竞态、状态机或关键不变量，选用最低成本的形式化验证工具（如 tla+ 模型检测或代码级校验器）建立验证模型并生成项目本地校验 skill，同时故意制造破坏验证它确实能抓出 bug。 不替你修改业务代码（除非你明确要求）；生成时必须记录所覆盖的源码文件与最后同步的 git commit，如果是 tla+ 模型则规定通过 /statechart 解读结果。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/create-formal-verification-skill">/create-formal-verification-skill</code>
+            <span class="skill-badge">运行与形式化验证</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/create-formal-verification-skill">复制命令</button>
+        </div>
+        <p class="skill-summary">针对测试难以覆盖的并发竞态、状态机或关键不变量，选用最低成本的形式化验证工具（如 TLA+ 模型检测或代码级校验器）建立验证模型并生成项目本地校验 Skill，同时故意制造破坏验证它确实能抓出 Bug。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>不替你修改业务代码（除非你明确要求）；生成时必须记录所覆盖的源码文件与最后同步的 Git Commit，如果是 TLA+ 模型则规定通过 /statechart 解读结果。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-create-formal-verification-skill">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/08-formal-verification-and-statecharts.html">形式化验证与状态图</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="maintain-formal-verification-skill" data-cat="verification" data-trigger="explicit" data-search="/maintain-formal-verification-skill 运行与形式化验证 当受保护的业务代码合并新提交或重构后，对照最后同步的 commit 逐条审查变更，更新形式化模型或约束，重新运行并明确区分“验证模型过期（drift）”还是“代码真有 bug”。 仅修改验证模型、测试夹具和验证 skill 本身，不改产品代码，也不得为了跑通而削弱原有不变量属性。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/maintain-formal-verification-skill">/maintain-formal-verification-skill</code>
+            <span class="skill-badge">运行与形式化验证</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/maintain-formal-verification-skill">复制命令</button>
+        </div>
+        <p class="skill-summary">当受保护的业务代码合并新提交或重构后，对照最后同步的 Commit 逐条审查变更，更新形式化模型或约束，重新运行并明确区分“验证模型过期（drift）”还是“代码真有 Bug”。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>仅修改验证模型、测试夹具和验证 Skill 本身，不改产品代码，也不得为了跑通而削弱原有不变量属性。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-maintain-formal-verification-skill">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/08-formal-verification-and-statecharts.html">形式化验证与状态图</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="statechart" data-cat="verification" data-trigger="explicit" data-search="/statechart 运行与形式化验证 支持两种模式：用 tlc 检查 tla+ 模型并生成彩色 mermaid 状态图（默认上限 500 状态、20 条箭头，超限仅画违例路径）；或直接编译 lean 4（v4.34.1）定理文件生成引理依赖图 lemmas.mmd（上限 60 节点）、证明树 proof.mmd（上限 40 块）与审计报告 report.md。 --view 严禁隐藏 sorry、失败步骤、自定义公理或未检原生代码，也不能篡改可信分级；lean 模式退出码 0 表示闭证明，1 表示含审计问题，2 表示参数或可靠性校验失败。详细参数见 专项速查与术语表。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/statechart">/statechart</code>
+            <span class="skill-badge">运行与形式化验证</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/statechart">复制命令</button>
+        </div>
+        <p class="skill-summary">支持两种模式：用 TLC 检查 TLA+ 模型并生成彩色 Mermaid 状态图（默认上限 500 状态、20 条箭头，超限仅画违例路径）；或直接编译 Lean 4（v4.34.1）定理文件生成引理依赖图 lemmas.mmd（上限 60 节点）、证明树 proof.mmd（上限 40 块）与审计报告 report.md。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>--view 严禁隐藏 sorry、失败步骤、自定义公理或未检原生代码，也不能篡改可信分级；Lean 模式退出码 0 表示闭证明，1 表示含审计问题，2 表示参数或可靠性校验失败。详细参数见 专项速查与术语表。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-statechart">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/08-formal-verification-and-statecharts.html">形式化验证与状态图</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="correct" data-cat="standards" data-trigger="explicit" data-search="/correct 规范沉淀 梳理近期提交、回滚记录和评审意见，归纳 agent 反复犯错的同类问题（出现 2 次以上才算一类），按“架构消除 &gt; 类型限制 &gt; 报错即指明修法的 lint/ci 检查 &gt; 行为测试 &gt; 规则文档”的优先级落地防错机制。 每条新加的拦截检查都要用历史真实错误证明它能拦截失败；纯靠写自然语言规则而不配检查手段是最后保底方案。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/correct">/correct</code>
+            <span class="skill-badge">规范沉淀</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/correct">复制命令</button>
+        </div>
+        <p class="skill-summary">梳理近期提交、回滚记录和评审意见，归纳 Agent 反复犯错的同类问题（出现 2 次以上才算一类），按“架构消除 &gt; 类型限制 &gt; 报错即指明修法的 Lint/CI 检查 &gt; 行为测试 &gt; 规则文档”的优先级落地防错机制。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>每条新加的拦截检查都要用历史真实错误证明它能拦截失败；纯靠写自然语言规则而不配检查手段是最后保底方案。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-correct">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="no-prose" data-cat="standards" data-trigger="explicit" data-search="/no-prose 规范沉淀 盘点作用域内面向代理的非结构化 markdown（agents.md、claude.md、.cursor/rules/、.cursor/skills/ 与架构文档），按 principle-encode-lessons-in-structure 先把可校验规则转为代码/类型/lint/测试并删死文档，再对剩余文本按 eval 跑三臂盲测消融并淘汰未达门槛内容。 零剩余或仅剩简短运维与策略护栏时直接收尾，不做冗余消融；绝不凭猜测删除运行或安全护栏；重复失败模式须编码成检查而非补写散文。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/no-prose">/no-prose</code>
+            <span class="skill-badge">规范沉淀</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/no-prose">复制命令</button>
+        </div>
+        <p class="skill-summary">盘点作用域内面向代理的非结构化 Markdown（AGENTS.md、CLAUDE.md、.cursor/rules/、.cursor/skills/ 与架构文档），按 principle-encode-lessons-in-structure 先把可校验规则转为代码/类型/Lint/测试并删死文档，再对剩余文本按 eval 跑三臂盲测消融并淘汰未达门槛内容。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>零剩余或仅剩简短运维与策略护栏时直接收尾，不做冗余消融；绝不凭猜测删除运行或安全护栏；重复失败模式须编码成检查而非补写散文。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-no-prose">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="reflect" data-cat="standards" data-trigger="explicit" data-search="/reflect 规范沉淀 通读当前完整会话记录，提取半年后依然成立的经验教训（如用户纠偏、隐藏命令习惯、遗漏的真机核验），分别路由到“接受/拒绝/待办检查项”清单，经你批准后修改对应 skill。 严禁直接修改插件缓存目录（plugins/cache/）里的只读源码，只能复制到项目或个人 skill 目录修改；也不会私自提交 pr。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/reflect">/reflect</code>
+            <span class="skill-badge">规范沉淀</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/reflect">复制命令</button>
+        </div>
+        <p class="skill-summary">通读当前完整会话记录，提取半年后依然成立的经验教训（如用户纠偏、隐藏命令习惯、遗漏的真机核验），分别路由到“接受/拒绝/待办检查项”清单，经你批准后修改对应 Skill。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>严禁直接修改插件缓存目录（plugins/cache/）里的只读源码，只能复制到项目或个人 Skill 目录修改；也不会私自提交 PR。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-reflect">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="automate-me" data-cat="standards" data-trigger="explicit" data-search="/automate-me 规范沉淀 扫描当前工作区的近期历史会话，结合结构化多选问答提炼你的个人协作偏好，通过宿主内置 /create-skill 与 /unslop 生成或更新专属的个人 -mode skill。 只在当前工作区历史记录里挖掘，绝不跨项目读取私密聊天记录；适合沉淀跨任务通用的工作风格，如果是单一窄流程（如怎么写提交信息），直接用普通 skill 即可。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="/automate-me">/automate-me</code>
+            <span class="skill-badge">规范沉淀</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="/automate-me">复制命令</button>
+        </div>
+        <p class="skill-summary">扫描当前工作区的近期历史会话，结合结构化多选问答提炼你的个人协作偏好，通过宿主内置 /create-skill 与 /unslop 生成或更新专属的个人 -mode Skill。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只在当前工作区历史记录里挖掘，绝不跨项目读取私密聊天记录；适合沉淀跨任务通用的工作风格，如果是单一窄流程（如怎么写提交信息），直接用普通 Skill 即可。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-automate-me">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/13-team-standards-and-custom-skills.html">团队规范与自定义 Skill</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="poteto-agent" data-cat="agents" data-trigger="agent" data-search="poteto-agent 内置子代理 承担 /poteto-mode 下的代码编写、排查与验证委派任务。开工前必须先完整读取 poteto-mode/skill.md（含内联 principles 索引）和对应的宿主适配说明（如 antigravity 下的 docs/harness/antigravity.md），并在应用某条原则时打开对应的 principle-* 叶子文件。 不能作为 /poteto-mode 本身的主控调度器（待办清单和子代理调度权归主会话）。默认每次新任务或修复轮次派发全新实例，只有本地未提交改动或运行中进程搬迁成本过高时才复用旧实例；仅当角色配置为 auto 或 inherit-parent 时，才改用 generalpurpose 且省略 model。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="poteto-agent">poteto-agent</code>
+            <span class="skill-badge">内置子代理</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="poteto-agent">复制命令</button>
+        </div>
+        <p class="skill-summary">承担 /poteto-mode 下的代码编写、排查与验证委派任务。开工前必须先完整读取 poteto-mode/SKILL.md（含内联 Principles 索引）和对应的宿主适配说明（如 Antigravity 下的 docs/harness/antigravity.md），并在应用某条原则时打开对应的 principle-* 叶子文件。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>不能作为 /poteto-mode 本身的主控调度器（待办清单和子代理调度权归主会话）。默认每次新任务或修复轮次派发全新实例，只有本地未提交改动或运行中进程搬迁成本过高时才复用旧实例；仅当角色配置为 auto 或 inherit-parent 时，才改用 generalPurpose 且省略 model。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-poteto-agent">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../explanation/02-architecture-and-safe-automation.html">底层架构与按需路由</a></span>
+        </div>
+      </article><article class="skill-card" data-skill-id="comment-sicko" data-cat="agents" data-trigger="agent" data-search="comment-sicko 内置子代理 专职清理冗余注释与排查绕过型代码的审查子代理，开场固定输出 yes... ha ha ha... yes!。读取指定作用域或相对 main 的改动，删除叙事注释、分隔横幅、注释掉的废代码、长篇绕过辩解以及包庇错误逻辑的 lint/typescript 抑制注释；仅保留 5 类白名单注释（版权许可、经 /why 或源码追踪确认的外部依赖/协议限制、确有缺陷或纯风格的 prettier-ignore/lint 抑制、公开 api 文档注释、issue/rfc 链接）。 只删注释和标记需要重构的问题符号（must kill），绝不修改任何业务应用代码。对于怀疑合理的 important 或 do not remove 注释，必须先查附近源码或调用 /why 核实，最终仅输出改动文件列表、删除数量、must kill 清单和跳过项。">
+        <div class="skill-card-head">
+          <div class="skill-card-title-wrap">
+            <code class="skill-cmd" data-raw-cmd="comment-sicko">comment-sicko</code>
+            <span class="skill-badge">内置子代理</span>
+          </div>
+          <button type="button" class="mini-copy-btn" data-copy-cmd="comment-sicko">复制命令</button>
+        </div>
+        <p class="skill-summary">专职清理冗余注释与排查绕过型代码的审查子代理，开场固定输出 Yes... Ha ha ha... Yes!。读取指定作用域或相对 main 的改动，删除叙事注释、分隔横幅、注释掉的废代码、长篇绕过辩解以及包庇错误逻辑的 lint/TypeScript 抑制注释；仅保留 5 类白名单注释（版权许可、经 /why 或源码追踪确认的外部依赖/协议限制、确有缺陷或纯风格的 prettier-ignore/lint 抑制、公开 API 文档注释、Issue/RFC 链接）。</p>
+        <p class="skill-boundary"><strong>适用边界：</strong>只删注释和标记需要重构的问题符号（MUST KILL），绝不修改任何业务应用代码。对于怀疑合理的 IMPORTANT 或 do not remove 注释，必须先查附近源码或调用 /why 核实，最终仅输出改动文件列表、删除数量、MUST KILL 清单和跳过项。</p>
+        <div class="skill-card-foot">
+          <a href="../reference/02-skills-reference.html#skill-comment-sicko">详细说明</a>
+          <span class="skill-sep" aria-hidden="true">·</span><span class="skill-chapters"><a href="../how-to/09-parallel-work-and-code-review.html">并行开发与代码审查</a></span>
+        </div>
+      </article></div>
+<p class="tool-empty" id="explorer-empty" hidden>没有匹配的 Skill 或 Agent，试试清空搜索框或切换分类。</p>
+
+<h2 id="related-tools"><a class="anchor" href="#related-tools">#</a>更多实用工具与手册入口</h2>
+<ul>
+  <li><a href="../tools/config-generator.html">打开在线 pstack-models 配置生成器</a></li>
+  <li><a href="../guides/pstack-cheat-sheet.html">查看单页可打印速查卡</a></li>
+  <li><a href="../guides/pstack-tools.html">查看配套工具目录与适用边界</a></li>
+  <li><a href="../reference/02-skills-reference.html">返回 36 个 Skill 全量文字表</a></li>
+</ul>
+
+<script id="skills-explorer-data" type="application/json">{"lang":"zh","hosts":[{"id":"cursor","label":"Cursor","shortLabel":"Cursor","prefixType":"slash","installCmd":"/add-plugin pstack","configPath":"~/.cursor/rules/pstack-models.mdc","supportsHook":false},{"id":"claude","label":"Claude Code","shortLabel":"Claude Code","prefixType":"pstack-slash","installCmd":"npx pstack-all --only claude --yes","configPath":"~/.claude/rules/pstack-models.md","supportsHook":true},{"id":"antigravity","label":"Antigravity","shortLabel":"Antigravity","prefixType":"slash","installCmd":"npx pstack-all --only agy --yes","configPath":"~/.gemini/config/pstack-models.md","supportsHook":true},{"id":"codex","label":"Codex","shortLabel":"Codex","prefixType":"dollar","installCmd":"npx pstack-all --only codex --yes","configPath":"${CODEX_HOME:-~/.codex}/pstack-models.md","supportsHook":true},{"id":"copilot","label":"GitHub Copilot","shortLabel":"Copilot","prefixType":"pstack-slash","installCmd":"npx pstack-all --only copilot --yes","configPath":"${COPILOT_HOME:-~/.copilot}/pstack-models.md","supportsHook":true},{"id":"skills","label":"~/.agents/skills/ (Gemini CLI / DeepSeek)","shortLabel":"~/.agents/skills/","prefixType":"bare","installCmd":"npx pstack-all --only skills --yes","configPath":"AGENTS.md / GEMINI.md","supportsHook":false}],"categories":[{"id":"entry","label":"入口与配置"},{"id":"framing","label":"需求打磨"},{"id":"understanding","label":"代码理解"},{"id":"architecture","label":"架构与审查"},{"id":"parallel","label":"并行与长程"},{"id":"sync","label":"进度同步"},{"id":"verification","label":"运行与形式化验证"},{"id":"standards","label":"规范沉淀"},{"id":"agents","label":"内置子代理"}],"presets":[{"id":"first-install","label":"刚装好 pstack，不知道怎么开局","summary":"先按宿主配置模型预算，再拿一句不确定的问题先问 /poteto-help 选命令，或直接用 /poteto-mode 跑带验证的小任务。","skills":["setup-pstack","poteto-help","poteto-mode"],"playbooks":["feature","investigation"],"skipNote":"若只是改一行错别字或纯概念问答，跳过 /poteto-mode 直接普通对话。","promptTemplate":"{{cmd:poteto-help}} 我刚安装 pstack，准备重构用户登录接口并补充真实 curl 验证，应该按什么顺序调用哪些 Skill？请只给建议和可直接复制的提示词。"},{"id":"bug-fix","label":"定位线上或本地 Bug，避免乱打补丁","summary":"先用 /tdd 写出能稳定复现失败的测试，再用 /poteto-mode 匹配 bug-fix Playbook 溯源根因并在真实运行面证伪。","skills":["tdd","poteto-mode","recall"],"playbooks":["bug-fix","investigation","runtime-forensics"],"skipNote":"不要直接让 Agent “顺手加个判空”，必须要求先复现后修。","promptTemplate":"{{cmd:poteto-mode}} 复现订单提交时偶发 500 的根因。先用 {{cmd:tdd}} 写出必败测试锁住复现条件，修复根因后在本地启动服务并用 curl 贴出实测 HTTP 200 输出。"},{"id":"new-feature","label":"开发跨文件新功能或重写模块","summary":"先跑 /architect 定死数据结构与模块边界，再通过 /poteto-mode 走 feature Playbook，TypeScript 仓库顺带启用类型规范。","skills":["architect","poteto-mode","typescript-best-practices"],"playbooks":["feature","prototype","refactoring"],"skipNote":"产品行为还没拍板时先用 /sharpen 或 /grill-me 对齐需求。","promptTemplate":"{{cmd:poteto-mode}} 先调用 {{cmd:architect}} 对比两种数据模型并锁定边界，再实现任务导出接口并补充行为测试与真实导出结果核对。"},{"id":"unfamiliar-repo","label":"接手陌生仓库，搞清调用链和历史原因","summary":"保持只读探索，用 /how 追踪运行时调用路径，用 /why 查清当初为什么这么写，用 /teach 或 /recall 拉取上下文。","skills":["how","why","teach","recall"],"playbooks":["investigation"],"skipNote":"纯只读调查时要求不改业务代码、不开 PR。","promptTemplate":"{{cmd:how}} 只读梳理支付回调从入口网关到入库的完整调用链，并配合 {{cmd:why}} 说明重试队列为什么保留幂等键，不要修改任何代码。"},{"id":"pr-review","label":"提 PR 前自审或审阅同事 PR","summary":"用 /interrogate 发动多模型对抗挑错（只保留可复现缺陷），用 /blast-radius 查影响面，用 /no-comments 删掉多余补丁注释。","skills":["interrogate","blast-radius","no-comments","technical-writing"],"playbooks":["opening-a-pr","babysit","shipping"],"skipNote":"小改动无需跑多模型面板，用普通 diff 核对即可。","promptTemplate":"{{cmd:interrogate}} 审查当前分支相对 main 的改动，结合 {{cmd:blast-radius}} 核对下游调用方，仅保留能附带真实复现命令的缺陷。"},{"id":"design-arena","label":"架构方案拿不准，想多模型竞争择优","summary":"在同一份需求说明下运行 /arena，让多个模型在隔离工作区独立实现并交叉裁判，最后移植最优解。","skills":["arena","architect","interrogate"],"playbooks":["feature","prototype"],"skipNote":"Token 开销较高，只在多种合法实现路径差异明显时启用。","promptTemplate":"{{cmd:arena}} 针对缓存失效策略在隔离目录运行多种实现方案并交叉评审，比较吞吐与复杂度后给出采纳建议。"},{"id":"perf-concurrency","label":"性能优化与并发状态机防竞态","summary":"性能数字必须先过 /benchmark-checklist 排除测偏；涉及并发扣减或复杂状态流转，先用 /statechart 跑 TLA+ / Lean 4 模型检查。","skills":["benchmark-checklist","statechart","create-formal-verification-skill"],"playbooks":["perf-issue","hillclimb","trace-forensics"],"skipNote":"严禁未建立冻结基准脚本就开始“随手加缓存”。","promptTemplate":"{{cmd:poteto-mode}} 用 {{cmd:benchmark-checklist}} 先核查当前基准测试是否测到真实瓶颈，再优化批处理写入吞吐并贴出优化前后实测对比。"},{"id":"control-budget","label":"减少 Token 消耗与按任务分配推理预算","summary":"重跑 /setup-pstack 把预算从 large 调为 medium/small，缩减评审席位，或使用在线配置生成器写出各宿主配置文件。","skills":["setup-pstack","poteto-help","swarm"],"playbooks":["multi-phase-plan"],"skipNote":"日常单行改动直接退出或跳过 /poteto-mode，把预算留给复杂任务。","promptTemplate":"{{cmd:setup-pstack}} 将默认推理预算调整为 medium，把 swarm workers 设为快档模型并将 interrogate reviewers 精简为 2 席，保留我自定义的编码角色。"},{"id":"team-guardrails","label":"阻止 AI 反复犯同一个错，把经验固化进仓库","summary":"用 /correct 把重复踩坑转成类型、Lint 或测试拦截；用 /no-prose 裁减无效规则文案；用 /create-verification-skill 建本地验收脚本。","skills":["correct","no-prose","create-verification-skill","reflect"],"playbooks":["authoring-a-skill","eval"],"skipNote":"优先改代码检查器与测试，最后才往文档规则里加文字。","promptTemplate":"{{cmd:correct}} 检查最近两次 PR 里重复出现的边界校验遗漏，优先转化为静态检查或行为测试拦截，并附上验证输出。"},{"id":"cross-host","label":"在 Antigravity、Codex、Copilot 或 Gemini CLI 中使用","summary":"通过 qiwihui/pstack-all 一键分发 60 个 Skill 与 SessionStart Hook，规避 Antigravity 4 倍配额陷阱。","skills":["setup-pstack","poteto-mode","poteto-help"],"playbooks":["session-pickup"],"skipNote":"共享 ~/.agents/skills/ 目录无 SessionStart Hook，需在对话显式调用 poteto-mode。","promptTemplate":"npx pstack-all --list && npx pstack-all --yes"}],"skills":[{"id":"poteto-mode","name":"/poteto-mode","kind":"skill","trigger":"explicit","categoryId":"entry","categoryLabel":"入口与配置","invocation":"手动输入 /poteto-mode（单次或 Custom Mode 持久模式）","summary":"任务总调度入口。把需求匹配到 22 个内置 Playbook 之一，建立待办清单，按步调用相关 Skill、Principle（执行原则）和 poteto-agent 完成开发与真实运行验证。","boundaries":"适合有明确验证标准的工程任务；闲聊或简单问答不要挂载。不要在提示词里硬写一长串 Skill 调用顺序，交由 Playbook 决定即可。","refHref":"../reference/02-skills-reference.html#skill-poteto-mode","chapterLinks":[{"label":"首个带验证的任务","href":"../tutorials/01-first-verified-task.html"},{"label":"底层架构与按需路由","href":"../explanation/02-architecture-and-safe-automation.html"}]},{"id":"setup-pstack","name":"/setup-pstack","kind":"skill","trigger":"auto","categoryId":"entry","categoryLabel":"入口与配置","invocation":"自动触发（匹配配置/预算相关表述）或手动 /setup-pstack","summary":"检测当前可用的模型列表，让你选择推理预算（large、medium、small），生成按角色分配模型的规则文件，并按项目情况询问是否生成运行时或形式化验证 Skill。","boundaries":"修改后的配置仅对新开会话生效，当前对话不会即时切换。不会跳过模型可用性校验去写入未授权的模型标识。","refHref":"../reference/02-skills-reference.html#skill-setup-pstack","chapterLinks":[{"label":"首个带验证的任务","href":"../tutorials/01-first-verified-task.html"},{"label":"成本控制与排障指南","href":"../how-to/14-cost-boundaries-and-troubleshooting.html"}]},{"id":"poteto-help","name":"/poteto-help","kind":"skill","trigger":"explicit","categoryId":"entry","categoryLabel":"入口与配置","invocation":"手动输入 /poteto-help","summary":"向导与选型问答。帮你排查模型配置、成本消耗、运行跑偏等问题，并针对具体任务推荐对应的 Skill 或 Playbook，附带可直接复制使用的提示词示例。","boundaries":"仅用于提问和选型指导，不会直接动手改代码。若你的消息本身是在下达研发任务（如“用 pstack 修这个 Bug”），应直接走 /poteto-mode。","refHref":"../reference/02-skills-reference.html#skill-poteto-help","chapterLinks":[{"label":"写好提示词与中途纠偏","href":"../how-to/01-frame-prompts-and-steer.html"},{"label":"成本控制与排障指南","href":"../how-to/14-cost-boundaries-and-troubleshooting.html"}]},{"id":"in-your-own-words","name":"/in-your-own-words","kind":"skill","trigger":"explicit","categoryId":"framing","categoryLabel":"需求打磨","invocation":"手动输入 /in-your-own-words，或由 /interrogate 自动调用","summary":"让 AI 在动手前用自己的话复述你的目标与要解决的问题，帮你核对双方理解是否一致。","boundaries":"只做理解对齐，不写代码也不产方案。适合需求容易产生歧义时的前置确认。","refHref":"../reference/02-skills-reference.html#skill-in-your-own-words","chapterLinks":[{"label":"写好提示词与中途纠偏","href":"../how-to/01-frame-prompts-and-steer.html"}]},{"id":"sharpen","name":"/sharpen","kind":"skill","trigger":"explicit","categoryId":"framing","categoryLabel":"需求打磨","invocation":"手动输入 /sharpen","summary":"先诊断当前需求缺了什么（资深专家会补充什么、最原始的一手材料是什么、用什么工具、怎么客观验证），再把提示词重写得更深入而非更庞大。","boundaries":"只返回重写后的提示词，不会直接执行任务。产品偏好类选择留给你自己定，实验能测出的选项则要求后续 Agent 先做原型对比。","refHref":"../reference/02-skills-reference.html#skill-sharpen","chapterLinks":[{"label":"写好提示词与中途纠偏","href":"../how-to/01-frame-prompts-and-steer.html"}]},{"id":"reframe","name":"/reframe","kind":"skill","trigger":"explicit","categoryId":"framing","categoryLabel":"需求打磨","invocation":"手动输入 /reframe","summary":"根据你的代码和描述，提炼 8 至 12 个行业专业术语及邻近领域的同类解法，核验每条外部引用后，用更精准的术语重写你的需求描述。","boundaries":"当你隐约知道想做什么、但不确定业界标准叫法时使用。无法核实来源的链接与术语会被删掉，不硬凑内容。","refHref":"../reference/02-skills-reference.html#skill-reframe","chapterLinks":[{"label":"写好提示词与中途纠偏","href":"../how-to/01-frame-prompts-and-steer.html"}]},{"id":"bro","name":"/bro","kind":"skill","trigger":"explicit","categoryId":"framing","categoryLabel":"需求打磨","invocation":"手动输入 /bro","summary":"把 AI 刚刚发出的上一条回复，去掉行话和冗长修饰，用口语化的短句重新讲一遍。","boundaries":"仅改写上一条消息的表达，不重新查代码或推翻原结论。","refHref":"../reference/02-skills-reference.html#skill-bro","chapterLinks":[{"label":"写好提示词与中途纠偏","href":"../how-to/01-frame-prompts-and-steer.html"},{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"unslop","name":"/unslop","kind":"skill","trigger":"explicit","categoryId":"framing","categoryLabel":"需求打磨","invocation":"手动输入 /unslop，或由 /poteto-mode、/technical-writing 等流程路由调用","summary":"按固定规则编号清单清理文本中的“AI 腔”，删掉空洞副词、套话、破折号、装饰性 emoji、滥用比喻和多余总结。","boundaries":"适用于文档、PR 描述、回复正文和决策日志；不负责更改技术内容本身。","refHref":"../reference/02-skills-reference.html#skill-unslop","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"technical-writing","name":"/technical-writing","kind":"skill","trigger":"explicit","categoryId":"framing","categoryLabel":"需求打磨","invocation":"手动输入 /technical-writing，或由 /poteto-mode 在写文档/PR/提交信息时调用","summary":"按 Diátaxis 文档分类（教程、操作指南、参考、解释）、Google 开发者风格、简明技术英语（STE）和 /unslop 规范撰写或审查技术文档。","boundaries":"不用于产品界面里的终端用户文案（UI 文案应遵循产品自身规范）；写 PR 描述时要求一分钟可读完，长日志改用链接附在外部。","refHref":"../reference/02-skills-reference.html#skill-technical-writing","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"how","name":"/how","kind":"skill","trigger":"explicit","categoryId":"understanding","categoryLabel":"代码理解","invocation":"手动输入 /how，或由 /teach 调用","summary":"派发只读子代理（readonly: true）探索代码库，从架构视角讲清楚“某模块现在怎么运行”或“新代码该放在哪一层”。","boundaries":"只读不改代码，重点回答运行机制与归属分层；若想知道“当初为什么这么设计”，改用 /why。","refHref":"../reference/02-skills-reference.html#skill-how","chapterLinks":[{"label":"看懂陌生代码","href":"../how-to/02-understand-unfamiliar-code.html"}]},{"id":"why","name":"/why","kind":"skill","trigger":"explicit","categoryId":"understanding","categoryLabel":"代码理解","invocation":"手动输入 /why，或由 /teach、/no-comments、comment-sicko 调用","summary":"从提交记录、PR 讨论和历史变更（而非仅看当前源码）中查明某段代码、某个阈值或设计决策背后的原因，并给出明确引用与推断标注。","boundaries":"遇到记录缺失时会直接说明“记录未回答”，不编造原因；不负责讲解当前代码逐行如何运行。","refHref":"../reference/02-skills-reference.html#skill-why","chapterLinks":[{"label":"看懂陌生代码","href":"../how-to/02-understand-unfamiliar-code.html"},{"label":"评审他人 PR 与处理线程","href":"../how-to/10-review-others-prs-and-threads.html"}]},{"id":"teach","name":"/teach","kind":"skill","trigger":"explicit","categoryId":"understanding","categoryLabel":"代码理解","invocation":"手动输入 /teach","summary":"并行调度 /how 和 /why，再用逐层递增的短段落、白话例子和分步图示（如 Mermaid 流程图或架构草图）把一个模块或改动讲透。","boundaries":"目标是让你理解而非直接改代码；回答中会保留 /why 对历史结论确定性的严谨措辞，不把猜测说成事实。","refHref":"../reference/02-skills-reference.html#skill-teach","chapterLinks":[{"label":"看懂陌生代码","href":"../how-to/02-understand-unfamiliar-code.html"},{"label":"评审他人 PR 与处理线程","href":"../how-to/10-review-others-prs-and-threads.html"}]},{"id":"recall","name":"/recall","kind":"skill","trigger":"explicit","categoryId":"understanding","categoryLabel":"代码理解","invocation":"手动输入 /recall","summary":"跨历史会话（按文件修改时间检索，默认近 7 天）和共享记录（Git、Issue、PR、工单、报错追踪）重建你在某个主题上的工作上下文，输出简明现状简报。","boundaries":"适合换线程后找回进度或接手积压问题；若只是恢复某一个具体分支或单次会话用 session-pickup 清单，若只想看当前对话最后一条消息之后的进展用 /ketchup。","refHref":"../reference/02-skills-reference.html#skill-recall","chapterLinks":[{"label":"看懂陌生代码","href":"../how-to/02-understand-unfamiliar-code.html"},{"label":"长时无人值守与断点接管","href":"../how-to/12-overnight-and-handover.html"}]},{"id":"architect","name":"/architect","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /architect，或由 /poteto-mode、/no-comments、/figure-it-out 调用","summary":"写代码前先梳理受影响的系统，对比两种结构方案（类型定义、函数签名、模块边界），选出状态归属单一、调用方负担最小的方案并全程跟进落地。","boundaries":"适合跨函数边界或复杂状态改动；若单次尝试分歧很大或属于重大争议设计，会自动建议改走 /arena。简单单函数修改无需调用。","refHref":"../reference/02-skills-reference.html#skill-architect","chapterLinks":[{"label":"契约设计与原型试探","href":"../how-to/03-design-contracts-and-prototypes.html"},{"label":"开发新功能与重构","href":"../how-to/05-build-features-and-refactor.html"}]},{"id":"tdd","name":"/tdd","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /tdd，或由 bug-fix 清单路由调用","summary":"先写一个能稳定复现当前 Bug 的最小失败测试并运行确认失败，再写最小修复代码让测试通过，用执行结果证明修复有效。","boundaries":"仅在项目已有低成本本地测试路径时使用。若写单测需要大范围 Mock、搭建重型环境或测试本身极脆弱，应跳过它，改用真实接口/脚本复现验证。","refHref":"../reference/02-skills-reference.html#skill-tdd","chapterLinks":[{"label":"排查与修复 Bug","href":"../how-to/04-investigate-and-fix-bugs.html"}]},{"id":"typescript-best-practices","name":"/typescript-best-practices","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /typescript-best-practices，或配置路径匹配 */.ts 与 */.tsx","summary":"执行 TypeScript 16 条工程规范：用可辨识联合类型与构造约束消除非法状态、禁止无校验的 as 强转与 any、在系统边界用 Schema 解析外部数据、用 never 做分支穷尽检查。","boundaries":"仅面向 .ts 和 .tsx 代码阅读与编辑；鼓励在本地运行真实组件或框架原语，不滥用 Mock 或在交付代码里留 console.log。完整 16 条对照见 专项速查与术语表。","refHref":"../reference/02-skills-reference.html#skill-typescript-best-practices","chapterLinks":[{"label":"开发新功能与重构","href":"../how-to/05-build-features-and-refactor.html"},{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"}]},{"id":"no-comments","name":"/no-comments","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /no-comments，或由 /poteto-mode 在提审前调用","summary":"派发 comment-sicko 清理变更范围内的多余注释和坏代码掩饰注释，然后由主代理基于它的报告逐项修复根因、运行 /architect（若需重构）并把关键约束固化进类型或测试。","boundaries":"只在提交评审前针对指定文件或相对 main 的改动执行；若 comment-sicko 误删白名单注释或越界改代码，主代理会回滚重跑，二次失败则中止任务。","refHref":"../reference/02-skills-reference.html#skill-no-comments","chapterLinks":[{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"}]},{"id":"blast-radius","name":"/blast-radius","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /blast-radius","summary":"分析一个小改动在代码搜索（grep）之外可能破坏的下游行为，找出确保本次改动安全的“唯一关键事实”，并写出实际运行外部库或目标代码的脚本来证明它。","boundaries":"只写文字分析不算完成，必须用真实脚本或复现结果来证明或标明 unproven；大范围重构建议配合 /arena 多模型交叉排查。","refHref":"../reference/02-skills-reference.html#skill-blast-radius","chapterLinks":[{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"},{"label":"评审他人 PR 与处理线程","href":"../how-to/10-review-others-prs-and-threads.html"}]},{"id":"interrogate","name":"/interrogate","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /interrogate，或由 /poteto-mode 针对争议设计调用","summary":"派发多个不同模型的对抗审查者（默认 3 个），各自在独立 Worktree（Git 隔离工作树）里尝试攻破你的改动或方案，只保留有真实运行命令和报错输出的缺陷报告。","boundaries":"纯风格吐槽、命名建议或未实际运行的猜测会被直接剔除；只负责报告被证实的问题，不会替你修改代码。","refHref":"../reference/02-skills-reference.html#skill-interrogate","chapterLinks":[{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"},{"label":"评审他人 PR 与处理线程","href":"../how-to/10-review-others-prs-and-threads.html"}]},{"id":"benchmark-checklist","name":"/benchmark-checklist","kind":"skill","trigger":"explicit","categoryId":"architecture","categoryLabel":"架构与审查","invocation":"手动输入 /benchmark-checklist，或由 perf-issue、hillclimb 清单调用","summary":"对性能测试数字进行七项核查（是否找到瓶颈上限、配置是否对齐生产、是否突破硬件物理极限、是否统计错误请求、是否交替运行 5 次以上、端到端占比、工作是否真被执行）。","boundaries":"任何性能提升结论或工具选型前必过此表；缺少瓶颈定位、配置未调优或未确认错误率的跑分，结论只能标为 inconclusive（无定论）。","refHref":"../reference/02-skills-reference.html#skill-benchmark-checklist","chapterLinks":[{"label":"性能定位与持续调优","href":"../how-to/06-profile-and-optimize-perf.html"}]},{"id":"arena","name":"/arena","kind":"skill","trigger":"explicit","categoryId":"parallel","categoryLabel":"并行与长程","invocation":"手动输入 /arena，或由 /poteto-mode、/architect 调用","summary":"六阶段竞优流程（定标准、并发多模型、跨厂商裁判评分、选底座、手工嫁接优点、最终验证）。让多个子代理在各自隔离目录同时实现同一需求，取长补短合并出最佳方案。","boundaries":"跨厂商裁判必须避开主对话所用模型家族。适合探索关键结构方案；如果各候选方案彻底发散，说明题目没定义清楚，应重定标准再跑而非硬拼。","refHref":"../reference/02-skills-reference.html#skill-arena","chapterLinks":[{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"}]},{"id":"swarm","name":"/swarm","kind":"skill","trigger":"explicit","categoryId":"parallel","categoryLabel":"并行与长程","invocation":"手动输入 /swarm，或由 /poteto-mode 扇出任务时调用","summary":"把大任务拆成互不冲突的分片，或让多个 Worker 按同题竞速（支持 first pass、rank all、best-of 规则），默认在云端隔离环境并行执行并汇总为单份报告。","boundaries":"适合批量独立检查、多分支对比验证；不负责把多个版本揉合成一个代码文件（合优用 /arena）。只有需访问本地设备资源时才切回 local 环境。","refHref":"../reference/02-skills-reference.html#skill-swarm","chapterLinks":[{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"}]},{"id":"figure-it-out","name":"/figure-it-out","kind":"skill","trigger":"explicit","categoryId":"parallel","categoryLabel":"并行与长程","invocation":"手动输入 /figure-it-out，或由 /poteto-mode 在无合适现成 Playbook 时路由调用","summary":"为跨模块大迁移或无人值守长程任务现设计一套可审计流程：先明确可证伪的完成条件、风险等级与实验验证夹具，再逐单元做实验验证，并用 /show-me-your-work 记录决策轨迹。","boundaries":"适合耗时较长、需要事后向人交代清楚的复杂改造；简单常规任务直接由标准 Playbook 处理，不要过度设计。","refHref":"../reference/02-skills-reference.html#skill-figure-it-out","chapterLinks":[{"label":"长时无人值守与断点接管","href":"../how-to/12-overnight-and-handover.html"}]},{"id":"show-me-your-work","name":"/show-me-your-work","kind":"skill","trigger":"explicit","categoryId":"parallel","categoryLabel":"并行与长程","invocation":"手动输入 /show-me-your-work，或由 /poteto-mode、/figure-it-out 调用","summary":"维护一份只追加不修改的 TSV 决策日志（默认放在本地 decisions.tsv），记录每个关键决策的时间、阶段、原因、证据路径和结果，并在交差前对比对话记录自查及引入异厂商模型审计。","boundaries":"跳过琐碎操作，只记决策分叉、单元验收、回滚与阻塞点；常规小任务无需开启，避免额外维护成本。","refHref":"../reference/02-skills-reference.html#skill-show-me-your-work","chapterLinks":[{"label":"长时无人值守与断点接管","href":"../how-to/12-overnight-and-handover.html"}]},{"id":"make-bot-ui","name":"/make-bot-ui","kind":"skill","trigger":"explicit","categoryId":"parallel","categoryLabel":"并行与长程","invocation":"手动输入 /make-bot-ui","summary":"搭建一套点击页面按钮即可通过 Webhook 唤醒 Grok Bot 的本地网页控制台，包含创建 Webhook Routine、通过密钥请求卡安全收集 Sender Key、服务端转发以及可选的 Tailscale 内网穿透配置。","boundaries":"发送密钥严禁出现在前端页面、聊天文本或 Skill 文档中，必须保存在服务端配置目录；本地服务需监听 0.0.0.0:\u003cport> 才能被 Tailscale 节点访问。参数清单见 专项速查与术语表。","refHref":"../reference/02-skills-reference.html#skill-make-bot-ui","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"ketchup","name":"/ketchup","kind":"skill","trigger":"explicit","categoryId":"sync","categoryLabel":"进度同步","invocation":"手动输入 /ketchup","summary":"用 /bro 的大白话风格总结当前对话从你上一条消息之后发生的所有实质变化，先给配图/流程图，再按条目列出等待你拍板或操作的事项，并给出建议选项与风险。","boundaries":"严格只读，不改代码不启任务；总结字数尽量压在 100 词（英文口径）以内，但绝不为了凑短而省略待你决策的事项。若需跨多个历史会话找回上下文，用 /recall。","refHref":"../reference/02-skills-reference.html#skill-ketchup","chapterLinks":[{"label":"长时无人值守与断点接管","href":"../how-to/12-overnight-and-handover.html"}]},{"id":"ketchup-video","name":"/ketchup-video","kind":"skill","trigger":"explicit","categoryId":"sync","categoryLabel":"进度同步","invocation":"手动输入 /ketchup-video","summary":"在 /ketchup 的基础上，把“发生了什么”渲染成一段带底部字幕的无声横屏幻灯片视频（最多 10 页，按新增字数控制停留秒数），把待你拍板的事项放在视频下方文字区。","boundaries":"仅允许在仓库外渲染视频文件，其余过程保持只读；每页幻灯片只讲一件事，禁止塞入文字列表或未真实截取的假界面截图。","refHref":"../reference/02-skills-reference.html#skill-ketchup-video","chapterLinks":[{"label":"长时无人值守与断点接管","href":"../how-to/12-overnight-and-handover.html"}]},{"id":"create-verification-skill","name":"/create-verification-skill","kind":"skill","trigger":"explicit","categoryId":"verification","categoryLabel":"运行与形式化验证","invocation":"手动输入 /create-verification-skill，或由 /setup-pstack 引导创建","summary":"先调研你的项目启动方式、用户交互界面（Web、CLI、TUI、API 等）和可捕获证据，再生成项目本地的 /verify-\u003capp> Skill 与功能地图，并亲自跑通一遍才交付。","boundaries":"面向后续接手的 Agent 编写，禁止保留占位符，且清理环境时不得误删验证截图或日志；若仓库当前连构建启动都失败，需先修通或报错。","refHref":"../reference/02-skills-reference.html#skill-create-verification-skill","chapterLinks":[{"label":"建立运行时验证 Skill","href":"../how-to/07-build-runtime-verification.html"}]},{"id":"maintain-verification-skill","name":"/maintain-verification-skill","kind":"skill","trigger":"explicit","categoryId":"verification","categoryLabel":"运行与形式化验证","invocation":"手动输入 /maintain-verification-skill","summary":"定期巡检已有的 /verify-\u003capp> 技能和功能地图：并发核对源码实现、用单个会话实测每个功能点，只编辑验证技能目录自身，输出 clean、changed 或 blocked 结果。","boundaries":"绝不顺手修改业务产品代码；如果发现产品本身坏了，只记录为产品回归问题，禁止在文档里改写预期去迁就 Bug。","refHref":"../reference/02-skills-reference.html#skill-maintain-verification-skill","chapterLinks":[{"label":"建立运行时验证 Skill","href":"../how-to/07-build-runtime-verification.html"}]},{"id":"create-formal-verification-skill","name":"/create-formal-verification-skill","kind":"skill","trigger":"explicit","categoryId":"verification","categoryLabel":"运行与形式化验证","invocation":"手动输入 /create-formal-verification-skill，或由 /setup-pstack 引导创建","summary":"针对测试难以覆盖的并发竞态、状态机或关键不变量，选用最低成本的形式化验证工具（如 TLA+ 模型检测或代码级校验器）建立验证模型并生成项目本地校验 Skill，同时故意制造破坏验证它确实能抓出 Bug。","boundaries":"不替你修改业务代码（除非你明确要求）；生成时必须记录所覆盖的源码文件与最后同步的 Git Commit，如果是 TLA+ 模型则规定通过 /statechart 解读结果。","refHref":"../reference/02-skills-reference.html#skill-create-formal-verification-skill","chapterLinks":[{"label":"形式化验证与状态图","href":"../how-to/08-formal-verification-and-statecharts.html"}]},{"id":"maintain-formal-verification-skill","name":"/maintain-formal-verification-skill","kind":"skill","trigger":"explicit","categoryId":"verification","categoryLabel":"运行与形式化验证","invocation":"手动输入 /maintain-formal-verification-skill","summary":"当受保护的业务代码合并新提交或重构后，对照最后同步的 Commit 逐条审查变更，更新形式化模型或约束，重新运行并明确区分“验证模型过期（drift）”还是“代码真有 Bug”。","boundaries":"仅修改验证模型、测试夹具和验证 Skill 本身，不改产品代码，也不得为了跑通而削弱原有不变量属性。","refHref":"../reference/02-skills-reference.html#skill-maintain-formal-verification-skill","chapterLinks":[{"label":"形式化验证与状态图","href":"../how-to/08-formal-verification-and-statecharts.html"}]},{"id":"statechart","name":"/statechart","kind":"skill","trigger":"explicit","categoryId":"verification","categoryLabel":"运行与形式化验证","invocation":"手动输入 /statechart，或由形式化验证 Skill 在跑 TLA+ / Lean 4 时调用","summary":"支持两种模式：用 TLC 检查 TLA+ 模型并生成彩色 Mermaid 状态图（默认上限 500 状态、20 条箭头，超限仅画违例路径）；或直接编译 Lean 4（v4.34.1）定理文件生成引理依赖图 lemmas.mmd（上限 60 节点）、证明树 proof.mmd（上限 40 块）与审计报告 report.md。","boundaries":"--view 严禁隐藏 sorry、失败步骤、自定义公理或未检原生代码，也不能篡改可信分级；Lean 模式退出码 0 表示闭证明，1 表示含审计问题，2 表示参数或可靠性校验失败。详细参数见 专项速查与术语表。","refHref":"../reference/02-skills-reference.html#skill-statechart","chapterLinks":[{"label":"形式化验证与状态图","href":"../how-to/08-formal-verification-and-statecharts.html"}]},{"id":"correct","name":"/correct","kind":"skill","trigger":"explicit","categoryId":"standards","categoryLabel":"规范沉淀","invocation":"手动输入 /correct","summary":"梳理近期提交、回滚记录和评审意见，归纳 Agent 反复犯错的同类问题（出现 2 次以上才算一类），按“架构消除 > 类型限制 > 报错即指明修法的 Lint/CI 检查 > 行为测试 > 规则文档”的优先级落地防错机制。","boundaries":"每条新加的拦截检查都要用历史真实错误证明它能拦截失败；纯靠写自然语言规则而不配检查手段是最后保底方案。","refHref":"../reference/02-skills-reference.html#skill-correct","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"no-prose","name":"/no-prose","kind":"skill","trigger":"explicit","categoryId":"standards","categoryLabel":"规范沉淀","invocation":"手动输入 /no-prose（disable-model-invocation: true）","summary":"盘点作用域内面向代理的非结构化 Markdown（AGENTS.md、CLAUDE.md、.cursor/rules/、.cursor/skills/ 与架构文档），按 principle-encode-lessons-in-structure 先把可校验规则转为代码/类型/Lint/测试并删死文档，再对剩余文本按 eval 跑三臂盲测消融并淘汰未达门槛内容。","boundaries":"零剩余或仅剩简短运维与策略护栏时直接收尾，不做冗余消融；绝不凭猜测删除运行或安全护栏；重复失败模式须编码成检查而非补写散文。","refHref":"../reference/02-skills-reference.html#skill-no-prose","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"reflect","name":"/reflect","kind":"skill","trigger":"explicit","categoryId":"standards","categoryLabel":"规范沉淀","invocation":"手动输入 /reflect","summary":"通读当前完整会话记录，提取半年后依然成立的经验教训（如用户纠偏、隐藏命令习惯、遗漏的真机核验），分别路由到“接受/拒绝/待办检查项”清单，经你批准后修改对应 Skill。","boundaries":"严禁直接修改插件缓存目录（plugins/cache/）里的只读源码，只能复制到项目或个人 Skill 目录修改；也不会私自提交 PR。","refHref":"../reference/02-skills-reference.html#skill-reflect","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"automate-me","name":"/automate-me","kind":"skill","trigger":"explicit","categoryId":"standards","categoryLabel":"规范沉淀","invocation":"手动输入 /automate-me","summary":"扫描当前工作区的近期历史会话，结合结构化多选问答提炼你的个人协作偏好，通过宿主内置 /create-skill 与 /unslop 生成或更新专属的个人 -mode Skill。","boundaries":"只在当前工作区历史记录里挖掘，绝不跨项目读取私密聊天记录；适合沉淀跨任务通用的工作风格，如果是单一窄流程（如怎么写提交信息），直接用普通 Skill 即可。","refHref":"../reference/02-skills-reference.html#skill-automate-me","chapterLinks":[{"label":"团队规范与自定义 Skill","href":"../how-to/13-team-standards-and-custom-skills.html"}]},{"id":"poteto-agent","name":"poteto-agent","kind":"agent","trigger":"agent","categoryId":"agents","categoryLabel":"内置子代理","invocation":"由 /poteto-mode 在执行 Playbook 步骤时以 subagent_type: \"poteto-agent\" 派发；model: inherit（受 /setup-pstack 生成的按角色模型配置覆盖）","summary":"承担 /poteto-mode 下的代码编写、排查与验证委派任务。开工前必须先完整读取 poteto-mode/SKILL.md（含内联 Principles 索引）和对应的宿主适配说明（如 Antigravity 下的 docs/harness/antigravity.md），并在应用某条原则时打开对应的 principle-* 叶子文件。","boundaries":"不能作为 /poteto-mode 本身的主控调度器（待办清单和子代理调度权归主会话）。默认每次新任务或修复轮次派发全新实例，只有本地未提交改动或运行中进程搬迁成本过高时才复用旧实例；仅当角色配置为 auto 或 inherit-parent 时，才改用 generalPurpose 且省略 model。","refHref":"../reference/02-skills-reference.html#skill-poteto-agent","chapterLinks":[{"label":"底层架构与按需路由","href":"../explanation/02-architecture-and-safe-automation.html"}]},{"id":"comment-sicko","name":"comment-sicko","kind":"agent","trigger":"agent","categoryId":"agents","categoryLabel":"内置子代理","invocation":"由 /no-comments 以 subagent_type: \"comment-sicko\" 派发；model: inherit","summary":"专职清理冗余注释与排查绕过型代码的审查子代理，开场固定输出 Yes... Ha ha ha... Yes!。读取指定作用域或相对 main 的改动，删除叙事注释、分隔横幅、注释掉的废代码、长篇绕过辩解以及包庇错误逻辑的 lint/TypeScript 抑制注释；仅保留 5 类白名单注释（版权许可、经 /why 或源码追踪确认的外部依赖/协议限制、确有缺陷或纯风格的 prettier-ignore/lint 抑制、公开 API 文档注释、Issue/RFC 链接）。","boundaries":"只删注释和标记需要重构的问题符号（MUST KILL），绝不修改任何业务应用代码。对于怀疑合理的 IMPORTANT 或 do not remove 注释，必须先查附近源码或调用 /why 核实，最终仅输出改动文件列表、删除数量、MUST KILL 清单和跳过项。","refHref":"../reference/02-skills-reference.html#skill-comment-sicko","chapterLinks":[{"label":"并行开发与代码审查","href":"../how-to/09-parallel-work-and-code-review.html"}]}]}</script>
+<script>
+(function () {
+  var dataEl = document.getElementById('skills-explorer-data');
+  if (!dataEl) return;
+  var DATA = JSON.parse(dataEl.textContent || '{}');
+  var hostMap = {};
+  (DATA.hosts || []).forEach(function (h) { hostMap[h.id] = h; });
+  var presetMap = {};
+  (DATA.presets || []).forEach(function (p) { presetMap[p.id] = p; });
+
+  var state = { host: 'cursor', preset: (DATA.presets[0] && DATA.presets[0].id) || '', cat: 'all', trigger: 'all', q: '' };
+  var COPY_TXT = "复制命令";
+  var PROMPT_COPY_TXT = "复制提示词";
+  var COPIED_TXT = "已复制";
+  var COUNT_TPL = "共 {n} / 38 项";
+
+  function fmtCmd(hostId, rawCmd) {
+    var bare = String(rawCmd || '').replace(/^\/(?:pstack:)?/, '').replace(/^\$pstack:/, '').trim();
+    var clean = bare.replace(/^\//, '');
+    if (clean === 'poteto-agent' || clean === 'comment-sicko') return clean;
+    var spec = hostMap[hostId] || hostMap.cursor;
+    if (spec.prefixType === 'pstack-slash') return '/pstack:' + clean;
+    if (spec.prefixType === 'dollar') return '$pstack:' + clean;
+    if (spec.prefixType === 'bare') return clean;
+    return '/' + clean;
+  }
+
+  function flashCopy(btn, text, resetLabel) {
+    var done = function () {
+      btn.textContent = COPIED_TXT;
+      setTimeout(function () { btn.textContent = resetLabel; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  function renderHost() {
+    var spec = hostMap[state.host] || hostMap.cursor;
+    document.querySelectorAll('[data-host-btn]').forEach(function (btn) {
+      var on = btn.getAttribute('data-host-btn') === state.host;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var instEl = document.getElementById('explorer-install-cmd');
+    var cfgEl = document.getElementById('explorer-config-path');
+    if (instEl) instEl.textContent = spec.installCmd;
+    if (cfgEl) cfgEl.textContent = spec.configPath;
+
+    document.querySelectorAll('.skill-cmd[data-raw-cmd]').forEach(function (el) {
+      el.textContent = fmtCmd(state.host, el.getAttribute('data-raw-cmd'));
+    });
+    renderPreset();
+  }
+
+  function renderPreset() {
+    var p = presetMap[state.preset] || DATA.presets[0];
+    if (!p) return;
+    document.querySelectorAll('[data-preset-btn]').forEach(function (btn) {
+      var on = btn.getAttribute('data-preset-btn') === p.id;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.getElementById('finder-res-title').textContent = p.label;
+    document.getElementById('finder-res-summary').textContent = p.summary;
+    document.getElementById('finder-res-skip').textContent = p.skipNote;
+
+    var skillsBox = document.getElementById('finder-res-skills');
+    skillsBox.innerHTML = '';
+    p.skills.forEach(function (s) {
+      var c = document.createElement('code');
+      c.textContent = fmtCmd(state.host, s);
+      skillsBox.appendChild(c);
+    });
+
+    var pbBox = document.getElementById('finder-res-playbooks');
+    pbBox.innerHTML = '';
+    p.playbooks.forEach(function (pb) {
+      var c = document.createElement('code');
+      c.textContent = pb;
+      pbBox.appendChild(c);
+    });
+
+    var promptText = p.promptTemplate.replace(/\{\{cmd:([^}]+)\}\}/g, function (_, cmd) {
+      return fmtCmd(state.host, cmd);
+    });
+    document.getElementById('finder-res-prompt').textContent = promptText;
+  }
+
+  function renderFilter() {
+    var q = state.q.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll('.skill-card').forEach(function (card) {
+      var catOk = state.cat === 'all' || card.getAttribute('data-cat') === state.cat;
+      var trigOk = state.trigger === 'all' || card.getAttribute('data-trigger') === state.trigger;
+      var qOk = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+      var visible = catOk && trigOk && qOk;
+      card.hidden = !visible;
+      if (visible) shown++;
+    });
+    document.getElementById('explorer-count').textContent = COUNT_TPL.replace('{n}', String(shown));
+    document.getElementById('explorer-empty').hidden = shown !== 0;
+  }
+
+  document.querySelectorAll('[data-host-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.host = btn.getAttribute('data-host-btn');
+      renderHost();
+    });
+  });
+
+  document.querySelectorAll('[data-preset-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.preset = btn.getAttribute('data-preset-btn');
+      renderPreset();
+    });
+  });
+
+  document.querySelectorAll('[data-cat-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.cat = btn.getAttribute('data-cat-btn');
+      document.querySelectorAll('[data-cat-btn]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderFilter();
+    });
+  });
+
+  var searchInput = document.getElementById('explorer-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      state.q = searchInput.value || '';
+      renderFilter();
+    });
+  }
+
+  var triggerSel = document.getElementById('explorer-trigger');
+  if (triggerSel) {
+    triggerSel.addEventListener('change', function () {
+      state.trigger = triggerSel.value || 'all';
+      renderFilter();
+    });
+  }
+
+  var resetBtn = document.getElementById('explorer-reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.cat = 'all';
+      state.trigger = 'all';
+      state.q = '';
+      if (searchInput) searchInput.value = '';
+      if (triggerSel) triggerSel.value = 'all';
+      document.querySelectorAll('[data-cat-btn]').forEach(function (b) {
+        var on = b.getAttribute('data-cat-btn') === 'all';
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderFilter();
+    });
+  }
+
+  document.querySelectorAll('[data-copy-cmd]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cmd = fmtCmd(state.host, btn.getAttribute('data-copy-cmd'));
+      flashCopy(btn, cmd, COPY_TXT);
+    });
+  });
+
+  var promptCopyBtn = document.getElementById('finder-copy-prompt');
+  if (promptCopyBtn) {
+    promptCopyBtn.addEventListener('click', function () {
+      var text = document.getElementById('finder-res-prompt').textContent || '';
+      flashCopy(promptCopyBtn, text, PROMPT_COPY_TXT);
+    });
+  }
+})();
+</script><section class="home-faq" id="faq">
+        <h2>常见问题（FAQ）</h2>
+        <div class="faq-list"><div class="faq-item"><h3>怎么知道某个任务该用哪个 pstack Skill？</h3><p>可以直接在本页点选最接近的开发场景，或者在对话中运行 /poteto-help（不启动编辑，只返回推荐 Skill 和提示词）；涉及代码改动或验证闭环时直接用总入口 /poteto-mode 自动路由 Playbook。</p></div><div class="faq-item"><h3>不同宿主的斜杠命令写法有什么区别？</h3><p>Cursor 与 Antigravity 直接输入 /poteto-mode；Claude Code 与 GitHub Copilot CLI 需要加插件命名空间 /pstack:poteto-mode；Codex 通过 pstack-all 安装后使用 $pstack:poteto-mode 或 /skills；共享 ~/.agents/skills/ 目录直接提及 poteto-mode。</p></div></div>
+      </section><section class="advisory-card" aria-label="团队落地">
+    <div class="advisory-card-body">
+      <span class="focus-link-badge">团队落地</span>
+      <h2>需要团队级 AI 工程流落地支持？</h2>
+      <p>提供面向一线研发团队的验证闭环搭建、多代理工作流设计与定制培训，直接通过个人主站联系。</p>
+    </div>
+    <a class="advisory-card-btn" href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">前往 qiwihui.com 联系 →</a>
+  </section></article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作者与维护：</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/qiwihui/pstack-all" target="_blank" rel="noopener noreferrer">pstack-all (GitHub)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">团队落地咨询</a>
+    </div>
+  </footer>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#skill-finder">2. 按开发任务推荐 Skill（Skill Finder）</a><a class="lvl-2" href="#skills-directory">3. 浏览与筛选全部 36 个 Skill + 2 个 Agent</a><a class="lvl-2" href="#related-tools">更多实用工具与手册入口</a><a class="lvl-2" href="#faq">常见问题（FAQ）</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

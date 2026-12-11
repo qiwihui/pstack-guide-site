@@ -16,6 +16,19 @@
 - **24 Principles**: Lazy-loaded guardrails with copy-ready steering prompts
 - **6+ Supported Hosts**: Cursor & Claude Code native; Antigravity, Codex, Copilot & ~/.agents/skills/ via pstack-all
 
+## Interactive Tools & Companion Directory
+
+- [pstack Skills Explorer and Task Finder (36 Skills + 2 Agents)](https://pstack.qiwihui.com/en/tools/skills-explorer.html): Interactive pstack skills explorer and task-based finder. Browse all 36 functional Skills and 2 Agents, match scenarios to copy-ready prompts, and switch prefixes for Cursor, Claude Code, Antigravity, Codex, and Copilot.
+- [Online pstack-models Config Generator (Cursor, Claude Code, Antigravity, Codex, Copilot)](https://pstack.qiwihui.com/en/tools/config-generator.html): Generate ready-to-save pstack-models configuration files for Cursor, Claude Code, Antigravity, Codex, and GitHub Copilot with valid frontmatter, panel seat controls, and SessionStart hook toggles.
+- [pstack-all Multi-Agent CLI](https://github.com/qiwihui/pstack-all): Install pstack skills and SessionStart hooks across Antigravity, Codex, GitHub Copilot, Claude Code, Cursor, and ~/.agents/skills/ (`npx pstack-all`).
+
+## Common Engineering Problems Solved by pstack
+
+- **How to keep Claude Code, Cursor, Codex, or Antigravity disciplined on complex edits**: Route tasks through `/poteto-mode` (or `/pstack:poteto-mode`) to enforce data-structure design, behavioral tests, and live runtime proof ([Quickstart](https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html)).
+- **How to pick the right pstack Skill out of 36 options**: Use the [Interactive Skills Explorer & Task Finder](https://pstack.qiwihui.com/en/tools/skills-explorer.html) or [One-Page Cheat Sheet](https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html), or ask `/poteto-help` in chat.
+- **How to assign AI reasoning budgets per role and reduce unnecessary token spend**: Generate `pstack-models` configs with the [Online Config Generator](https://pstack.qiwihui.com/en/tools/config-generator.html) and skip `/poteto-mode` on trivial single-line edits ([Cost & Troubleshooting FAQ](https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html)).
+- **Where to find pstack tools, ports, and alternatives**: Read the [Companion Tools Directory & Worth-It Matrix](https://pstack.qiwihui.com/en/guides/pstack-tools.html) and [Workflow Comparison](https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html).
+
 ## Key Commands
 
 - `/poteto-mode`: Main task router that picks 1 of 22 Playbooks and enforces verification gates.
@@ -67,8 +80,10 @@
 - [22. 24 engineering principles reference](https://pstack.qiwihui.com/en/reference/03-principles-reference.md) ([HTML](https://pstack.qiwihui.com/en/reference/03-principles-reference.html)): In pstack (v0.15.51), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads…
 - [23. Specialized reference, cross-host setup, and glossary](https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.md) ([HTML](https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html)): This page brings together five frequently consulted references: all 16 TypeScript engineering rules from /typescript-best-practices, the /statechart TLA+…
 
-## Host Setup Guides
+## Host & Ecosystem Guides
 
+- [pstack Companion Tools, Ecosystem Directory, and When to Use It (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-tools.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-tools.html)): pstack centers on one router, /poteto-mode, backed by 22 Playbooks, 36 functional Skills, 2 built-in Agents, and 24 Principles. Around that core plugin…
+- [pstack Cheat Sheet: Commands, Playbooks, Principles, and Host Prefixes (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-cheat-sheet.html)): This one-page reference packs core slash commands, all 22 Playbooks by stage, the top 10 principle steering prompts, and prefix differences across all 6…
 - [pstack for Cursor: Install, Custom Mode, Model Rules, and Skills (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-cursor.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-cursor.html)): pstack was originally built inside Cursor (v0.15.51) to turn single-agent chats into a structured engineering workflow backed by 22 Playbooks, 36 pstack…
 - [pstack for Claude Code: Install, /pstack:* Commands, and Setup (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-claude-code.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-claude-code.html)): pstack (v0.15.51) runs inside Anthropic Claude Code through the official cursor/plugins marketplace and the docs/harness/claude-code.md adapter tree…
 - [pstack-all: Install pstack Skills on Antigravity, Codex, Copilot, and Other Agents (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-all.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-all.html)): pstack-all mirrors upstream cursor/plugins/pstack (v0.15.51, 60 Skills and 2 Agents) with zero source modifications, and generates multi-harness plugin…

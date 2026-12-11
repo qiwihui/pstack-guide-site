@@ -2,7 +2,7 @@
 title: "pstack for Claude Code: Install, /pstack:* Commands, and Setup (v0.15.51)"
 lang: "en"
 version: "pstack v0.15.51"
-part: "Host Setup Guides"
+part: "Host & Ecosystem Guides"
 canonical_html: "https://pstack.qiwihui.com/en/guides/pstack-claude-code.html"
 markdown_url: "https://pstack.qiwihui.com/en/guides/pstack-claude-code.md"
 updated: "2026-12-11"

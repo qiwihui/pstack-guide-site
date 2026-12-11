@@ -224,8 +224,24 @@
     "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
   },
   {
+    "title": "Companion Tools Directory",
+    "section": "Host & Ecosystem Guides",
+    "url": "guides/pstack-tools.html",
+    "isArticle": false,
+    "headings": "Official core and companion plugins Multi-agent installer and cross-host ports Interactive web tools and guides on this site Match your problem to the right tool Is pstack worth using? (Decision matrix) Where to go next Frequently Asked Questions",
+    "excerpt": "pstack Companion Tools, Ecosystem Directory, and When to Use It (v0.15.51) pstack centers on one router, /poteto-mode, backed by 22 Playbooks, 36 functional Skills, 2 built-in Agents, and 24 Principles. Around that core "
+  },
+  {
+    "title": "One-Page Cheat Sheet",
+    "section": "Host & Ecosystem Guides",
+    "url": "guides/pstack-cheat-sheet.html",
+    "isArticle": false,
+    "headings": "Host install and prefix quick table Core skills by engineering stage All 22 Playbooks grouped by stage Top 10 copy-ready principle steering lines When to skip /poteto-mode Where to go next Frequently Asked Questions",
+    "excerpt": "pstack Cheat Sheet: Commands, Playbooks, Principles, and Host Prefixes (v0.15.51) This one-page reference packs core slash commands, all 22 Playbooks by stage, the top 10 principle steering prompts, and prefix difference"
+  },
+  {
     "title": "pstack for Cursor",
-    "section": "Host Setup Guides",
+    "section": "Host & Ecosystem Guides",
     "url": "guides/pstack-cursor.html",
     "isArticle": false,
     "headings": "Step 1: install pstack in Cursor Step 2: configure models and budgets with /setup-pstack Step 3: single-turn vs persistent Custom Mode in Cursor Step 4: Cursor-native capabilities in pstack Step 5: core pstack skills to use in Cursor Common Cursor setup issues Where to go next Frequently Asked Questions",
@@ -233,7 +249,7 @@
   },
   {
     "title": "pstack for Claude Code",
-    "section": "Host Setup Guides",
+    "section": "Host & Ecosystem Guides",
     "url": "guides/pstack-claude-code.html",
     "isArticle": false,
     "headings": "Step 1: add the marketplace and install pstack Step 2: enable automatic updates for third-party marketplaces Step 3: use /pstack:* commands and configure ~/.claude/rules/pstack-models.md Step 4: Claude Code vs Cursor feature parity Step 5: run your first verified task with /pstack:poteto-mode Common Claude Code setup issues Where to go next Frequently Asked Questions",
@@ -241,10 +257,26 @@
   },
   {
     "title": "pstack-all (Multi-Agent)",
-    "section": "Host Setup Guides",
+    "section": "Host & Ecosystem Guides",
     "url": "guides/pstack-all.html",
     "isArticle": false,
     "headings": "Step 1: install across detected agents with npx pstack-all Step 2: per-agent installation and invocation Step 3: SessionStart routing hook and model sheets Step 4: runtime verification status Where to go next Frequently Asked Questions",
     "excerpt": "pstack-all: Install pstack Skills on Antigravity, Codex, Copilot, and Other Agents (v0.15.51) pstack-all mirrors upstream cursor/plugins/pstack (v0.15.51, 60 Skills and 2 Agents) with zero source modifications, and gener"
+  },
+  {
+    "title": "Skills Explorer & Finder",
+    "section": "Interactive Tools",
+    "url": "tools/skills-explorer.html",
+    "isArticle": false,
+    "headings": "2. Skill Finder by engineering task 3. Browse and filter all 36 Skills and 2 Agents Related tools and guides Frequently Asked Questions",
+    "excerpt": "Interactive pstack skills explorer and task-based finder. Browse all 36 functional Skills and 2 Agents, match scenarios to copy-ready prompts, and switch prefixes for Cursor, Claude Code, Antigravity, Codex, and Copilot."
+  },
+  {
+    "title": "Config Generator",
+    "section": "Interactive Tools",
+    "url": "tools/config-generator.html",
+    "isArticle": false,
+    "headings": "1. Configure host and budget options 2. Generated configuration and destination path Next steps and related tools Frequently Asked Questions",
+    "excerpt": "Generate ready-to-save pstack-models configuration files for Cursor, Claude Code, Antigravity, Codex, and GitHub Copilot with valid frontmatter, panel seat controls, and SessionStart hook toggles."
   }
 ]

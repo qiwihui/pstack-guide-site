@@ -2,7 +2,7 @@
 title: "pstack for Cursor: Install, Custom Mode, Model Rules, and Skills (v0.15.51)"
 lang: "en"
 version: "pstack v0.15.51"
-part: "Host Setup Guides"
+part: "Host & Ecosystem Guides"
 canonical_html: "https://pstack.qiwihui.com/en/guides/pstack-cursor.html"
 markdown_url: "https://pstack.qiwihui.com/en/guides/pstack-cursor.md"
 updated: "2026-12-11"

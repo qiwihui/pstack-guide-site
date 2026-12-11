@@ -222,5 +222,37 @@
     "isArticle": true,
     "headings": "深度第 5 篇",
     "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
+  },
+  {
+    "title": "配套工具与适用边界",
+    "section": "生态指南与速查",
+    "url": "guides/pstack-tools.html",
+    "isArticle": false,
+    "headings": "官方核心与随行插件 多端分发与跨宿主安装工具 本站在线工具与速查资源 按需求快速匹配工具 pstack 值得用吗（适用边界决策表） 下一步读什么 常见问题（FAQ）",
+    "excerpt": "pstack 配套工具、生态项目与适用边界（v0.15.51） pstack 本身围绕单一路由器 /poteto-mode 提供 22 个 Playbook、36 个 Skill、2 个内置 Agent 与 24 条工程原则。围绕这套核心工作流，官方仓库、多端分发工具与本站交互页面构成了一套可直接落地的配套生态，用来解决跨宿主安装、按任务选技能、生成模型配置以及判断是否值得启用这四个实际问题。 官方核心与随行插件 项目或工具 来源与属性"
+  },
+  {
+    "title": "单页速查卡（可打印）",
+    "section": "生态指南与速查",
+    "url": "guides/pstack-cheat-sheet.html",
+    "isArticle": false,
+    "headings": "宿主安装与调用前缀速查 按开发阶段选核心 Skill 22 个 Playbook 分组总览 最常用的 10 条原则纠偏短句 什么时候直接跳过 /poteto-mode 下一步读什么 常见问题（FAQ）",
+    "excerpt": "pstack 单页速查卡：命令、Playbook、原则与宿主前缀（v0.15.51） 这一页把高频斜杠命令、22 个 Playbook 阶段入口、最常用的 10 条纠偏短句与 6 类宿主前缀压缩在一屏内，方便开发时直接对照或打印成 PDF。如需按任务自动筛选技能，请打开 Skills Explorer 与 Skill Finder；如需生成模型配置，请打开 pstack-models 配置生成器。 宿主安装与调用前缀速查 宿主环境 安装"
+  },
+  {
+    "title": "Skills 浏览器与推荐器",
+    "section": "交互工具",
+    "url": "tools/skills-explorer.html",
+    "isArticle": false,
+    "headings": "2. 按开发任务推荐 Skill（Skill Finder） 3. 浏览与筛选全部 36 个 Skill + 2 个 Agent 更多实用工具与手册入口 常见问题（FAQ）",
+    "excerpt": "交互式筛选全部 36 个 pstack Skill 与 2 个内置 Agent，按真实开发场景推荐命令与提示词，支持一键切换 Cursor、Claude Code、Antigravity、Codex 与 GitHub Copilot 前缀。"
+  },
+  {
+    "title": "在线配置生成器",
+    "section": "交互工具",
+    "url": "tools/config-generator.html",
+    "isArticle": false,
+    "headings": "1. 配置参数选择 2. 生成结果与文件写入路径 下一步与相关工具 常见问题（FAQ）",
+    "excerpt": "在线生成 pstack 各宿主模型与推理预算配置文件，支持 Cursor alwaysApply、Antigravity trigger: always_on 四档枚举、Codex/Copilot 路径与 SessionStart Hook 开关。"
   }
 ]

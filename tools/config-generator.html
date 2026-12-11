@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）</title>
+  <meta name="description" content="在线生成 pstack 各宿主模型与推理预算配置文件，支持 Cursor alwaysApply、Antigravity trigger: always_on 四档枚举、Codex/Copilot 路径与 SessionStart Hook 开关。" />
+  <meta name="keywords" content="pstack 配置生成器, pstack-models.mdc, pstack-models.md, Antigravity trigger always_on, SessionStart Hook, 推理预算" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="qiwihui" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/tools/config-generator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tools/config-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tools/config-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/tools/config-generator.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (简体中文)" href="https://pstack.qiwihui.com/llms-zh.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (English)" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="pstack 工程实战手册" />
+  <meta property="og:title" content="pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）" />
+  <meta property="og:description" content="在线生成 pstack 各宿主模型与推理预算配置文件，支持 Cursor alwaysApply、Antigravity trigger: always_on 四档枚举、Codex/Copilot 路径与 SessionStart Hook 开关。" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/tools/config-generator.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta property="og:locale:alternate" content="vi_VN" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1264" />
+  <meta property="og:image:height" content="848" />
+  <meta property="og:image:alt" content="pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@qiwihuix" />
+  <meta name="twitter:creator" content="@qiwihuix" />
+  <meta name="twitter:title" content="pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）" />
+  <meta name="twitter:description" content="在线生成 pstack 各宿主模型与推理预算配置文件，支持 Cursor alwaysApply、Antigravity trigger: always_on 四档枚举、Codex/Copilot 路径与 SessionStart Hook 开关。" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <meta name="twitter:image:alt" content="pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://pstack.qiwihui.com/#author","name":"qiwihui","alternateName":"Chris","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris","https://buymeacoffee.com/qiwihui"]},{"@type":"SoftwareApplication","@id":"https://pstack.qiwihui.com/#pstack","name":"pstack","softwareVersion":"0.15.51","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","downloadUrl":"https://github.com/qiwihui/pstack-all","sameAs":["https://github.com/cursor/plugins/tree/main/pstack","https://github.com/qiwihui/pstack-all"],"description":"面向 Cursor、Claude Code、Antigravity、Codex、GitHub Copilot 与共享 ~/.agents/skills/（经 pstack-all 分发）的 AI 工程工作流插件，提供 22 个 Playbook、36 个 Skill、2 个内置 Agent 与 24 条工程原则。"},{"@type":"WebApplication","@id":"https://pstack.qiwihui.com/tools/config-generator.html#app","name":"pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）","description":"在线生成 pstack 各宿主模型与推理预算配置文件，支持 Cursor alwaysApply、Antigravity trigger: always_on 四档枚举、Codex/Copilot 路径与 SessionStart Hook 开关。","url":"https://pstack.qiwihui.com/tools/config-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser)","inLanguage":"zh-Hans","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","author":{"@id":"https://pstack.qiwihui.com/#author"},"about":{"@id":"https://pstack.qiwihui.com/#pstack"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"在线配置生成器","item":"https://pstack.qiwihui.com/tools/config-generator.html"}]},{"@type":"FAQPage","@id":"https://pstack.qiwihui.com/tools/config-generator.html#faq","mainEntity":[{"@type":"Question","name":"为什么 Antigravity 配置文件不能填 claude-opus 或 gemini-4 等名称？","acceptedAnswer":{"@type":"Answer","text":"Antigravity 的 invoke_subagent 只接受 inherit、pro、flash、flash_lite 四个层级枚举，写入 Cursor slug 会导致校验失败或调用报错；如果写在 rules/pstack-models.md 下，还必须保留 trigger: always_on YAML 头信息。"}},{"@type":"Question","name":"如何快速把 Token 消耗降下来但保留代码质量？","acceptedAnswer":{"@type":"Answer","text":"将预算选为 medium 或 small，勾选 swarm workers 快档模型，并把评审面板从 3 席降为 2 席；同时保留核心 coding 角色在 inherit 或较高档位。"}}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.51</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="topbar-coffee" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer" aria-label="请作者喝杯咖啡" title="请作者喝杯咖啡"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切换语言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>简中</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option active" href="../tools/config-generator.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../zh-tw/"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../en/tools/config-generator.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../ja/"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../ko/"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../de/"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../fr/"><span class="lang-opt-code">FR</span><span>Français</span></a><a class="lang-option" href="../nl/"><span class="lang-opt-code">NL</span><span>Nederlands</span></a><a class="lang-option" href="../vi/"><span class="lang-opt-code">VI</span><span>Tiếng Việt</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 与主流 AI 工程工作流对比</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">21</span><span>36 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title"><span>交互工具</span></div><a href="../tools/skills-explorer.html"><span class="nav-num">T1</span><span>Skills 浏览器与推荐器</span></a><a class="active" href="../tools/config-generator.html"><span class="nav-num">T2</span><span>在线配置生成器</span></a></div><div class="nav-group"><div class="nav-group-title"><span>生态指南与速查</span></div><a href="../guides/pstack-tools.html"><span class="nav-num">G1</span><span>配套工具与适用边界</span></a><a href="../guides/pstack-cheat-sheet.html"><span class="nav-num">G2</span><span>单页速查卡（可打印）</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><nav class="breadcrumb" aria-label="面包屑导航"><a href="../">pstack 工程实战手册</a><span aria-hidden="true">/</span><span>交互工具</span><span aria-hidden="true">/</span><span aria-current="page">在线配置生成器</span></nav><div class="chapter-meta"><span class="chapter-pill">交互工具 · Config Generator</span><span>交互工具</span><span>·</span><time datetime="2026-12-11">更新于 2026-12-11</time></div><h1>pstack-models 在线配置生成器（覆盖 Cursor、Claude Code、Antigravity、Codex、Copilot）</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#config-options">1. 配置参数选择</a><a class="lvl-2" href="#config-output">2. 生成结果与文件写入路径</a><a class="lvl-2" href="#related-tools">下一步与相关工具</a><a class="lvl-2" href="#faq">常见问题（FAQ）</a></div></details>
+<p class="tool-lead">选择你的 AI 编程宿主、推理预算档位和评审面板人数，下方会生成可直接保存的配置文件、准确写入路径、子代理并发结构说明与配套安装命令。</p>
+
+<h2 id="config-options"><a class="anchor" href="#config-options">#</a>1. 配置参数选择</h2>
+<section class="cfg-grid">
+  <div class="cfg-field">
+    <label for="cfg-host">宿主平台</label>
+    <select id="cfg-host">
+      <option value="cursor">Cursor (~/.cursor/rules/pstack-models.mdc)</option><option value="claude">Claude Code (~/.claude/rules/pstack-models.md)</option><option value="antigravity">Antigravity (~/.gemini/config/pstack-models.md)</option><option value="codex">Codex (${CODEX_HOME:-~/.codex}/pstack-models.md)</option><option value="copilot">GitHub Copilot (${COPILOT_HOME:-~/.copilot}/pstack-models.md)</option>
+    </select>
+  </div>
+  <div class="cfg-field">
+    <label for="cfg-budget">推理预算档位</label>
+    <select id="cfg-budget">
+      <option value="large">large (xhigh)</option>
+      <option value="medium" selected>medium (high)</option>
+      <option value="small">small (medium)</option>
+    </select>
+  </div>
+  <div class="cfg-field">
+    <label for="cfg-panel">多模型评审面板人数（arena / interrogate）</label>
+    <select id="cfg-panel">
+      <option value="3" selected>3 席（默认完整评审面板）</option>
+      <option value="2">2 席（降低三分之一面板子代理数）</option>
+    </select>
+  </div>
+  <div class="cfg-field" id="cfg-hook-wrap">
+    <label for="cfg-hook">SessionStart 自动路由 Hook（pstack-all 支持端）</label>
+    <select id="cfg-hook">
+      <option value="on" selected>开启（SessionStart 自动提示路由）</option>
+      <option value="off">关闭（写入 session hook: off）</option>
+    </select>
+  </div>
+  <div class="cfg-field cfg-field-full" id="cfg-agy-wrap" hidden>
+    <label for="cfg-agy-path">Antigravity 写入位置</label>
+    <select id="cfg-agy-path">
+      <option value="pstack-all" selected>~/.gemini/config/pstack-models.md（pstack-all 优先读取）</option>
+      <option value="rules">~/.gemini/config/rules/pstack-models.md（带 trigger: always_on 头）</option>
+    </select>
+  </div>
+  <label class="cfg-check cfg-field-full">
+    <input type="checkbox" id="cfg-fast-swarm" checked />
+    <span>swarm workers 使用快档模型以降低批量扫描成本</span>
+  </label>
+</section>
+
+<h2 id="config-output"><a class="anchor" href="#config-output">#</a>2. 生成结果与文件写入路径</h2>
+<section class="cfg-output-box">
+  <div class="cfg-facts">
+    <div class="cfg-fact"><span class="cfg-fact-k">目标保存路径</span><code id="cfg-out-path">~/.cursor/rules/pstack-models.mdc</code></div>
+    <div class="cfg-fact"><span class="cfg-fact-k">对应安装命令</span><code id="cfg-out-install">/add-plugin pstack</code></div>
+    <div class="cfg-fact"><span class="cfg-fact-k">当前预算上限</span><strong id="cfg-out-cap">high</strong></div>
+    <div class="cfg-fact"><span class="cfg-fact-k">单次 /arena 或 /interrogate 面板并发数</span><strong id="cfg-out-panels">3 + 1 judge</strong></div>
+  </div>
+  <p class="cfg-note" id="cfg-agy-note" hidden>提示：Antigravity 只接受 inherit / pro / flash / flash_lite 四档枚举；经 pstack-all 安装时移除顶层 agents/，避免触发 4 倍配额计费。</p>
+  <p class="cfg-note">也可在终端导出 PSTACK_SESSION_HOOK=off 来关闭自动路由提示，同时保留已校验的角色配置。 保存后请新开一个会话，规则只在会话启动时读取。</p>
+  <div class="cfg-actions">
+    <button type="button" class="primary-btn" id="cfg-copy-btn">复制配置文件</button>
+    <button type="button" class="secondary-btn" id="cfg-download-btn">下载配置文件</button>
+    <button type="button" class="secondary-btn" id="cfg-copy-install-btn">复制安装命令</button>
+  </div>
+  <pre><code id="cfg-out-content">---
+alwaysApply: true
+description: pstack per-role model configuration
+---
+# pstack model configuration for Cursor. One line per role.
+# defaults: 3
+# budget: medium (high)
+feature, refactoring: claude-opus-5-5-high-fast
+bug-fix: claude-opus-5-5-high-fast
+perf-issue: claude-opus-5-5-high-fast
+hillclimb: claude-opus-5-5-high-fast
+judgment and prose: claude-opus-5-5-medium-fast
+arena runners: claude-fable-5-2-medium, claude-opus-5-5-medium-fast, gemini-4-neon-high
+arena cross-judge pool: gemini-4-neon-high
+swarm workers: claude-opus-5-5-low-fast
+interrogate reviewers: claude-fable-5-2-medium, claude-opus-5-5-medium-fast, gemini-4-neon-high
+</code></pre>
+</section>
+
+<h2 id="related-tools"><a class="anchor" href="#related-tools">#</a>下一步与相关工具</h2>
+<ul>
+  <li><a href="../tools/skills-explorer.html">打开 Skills Explorer 按任务挑命令</a></li>
+  <li><a href="../guides/pstack-cheat-sheet.html">查看单页可打印速查卡</a></li>
+  <li><a href="../how-to/14-cost-boundaries-and-troubleshooting.html">阅读成本控制与故障排查 FAQ</a></li>
+  <li><a href="../reference/04-specialized-reference-and-glossary.html">查看 6 类宿主安装与规则路径表</a></li>
+</ul>
+
+<script>
+(function () {
+  var HOST_META = {"cursor":{"name":"Cursor","defaultPath":"~/.cursor/rules/pstack-models.mdc","installCmd":"/add-plugin pstack","supportsHook":false,"budgets":{"large":{"core":"claude-opus-5-5-xhigh-fast","prose":"claude-opus-5-5-high-fast","swarm":"claude-opus-5-5-high-fast","panels":["claude-fable-5-2-high","claude-opus-5-5-high-fast","gemini-4-neon-xhigh"],"judge":"gemini-4-neon-xhigh","cap":"xhigh"},"medium":{"core":"claude-opus-5-5-high-fast","prose":"claude-opus-5-5-medium-fast","swarm":"claude-opus-5-5-medium-fast","panels":["claude-fable-5-2-medium","claude-opus-5-5-medium-fast","gemini-4-neon-high"],"judge":"gemini-4-neon-high","cap":"high"},"small":{"core":"claude-opus-5-5-medium-fast","prose":"claude-opus-5-5-low-fast","swarm":"claude-opus-5-5-low-fast","panels":["claude-fable-5-2-low","claude-opus-5-5-low-fast","gemini-4-neon-medium"],"judge":"gemini-4-neon-medium","cap":"medium"}}},"claude":{"name":"Claude Code","defaultPath":"~/.claude/rules/pstack-models.md","pstackAllPaths":".claude/pstack-models.md (or ~/.claude/rules/pstack-models.md)","installCmd":"npx pstack-all --only claude --yes","supportsHook":true,"budgets":{"large":{"core":"inherit-parent","prose":"inherit-parent","swarm":"haiku","panels":["inherit-parent","sonnet","opus"],"judge":"opus","cap":"xhigh"},"medium":{"core":"inherit-parent","prose":"sonnet","swarm":"haiku","panels":["sonnet","haiku","inherit-parent"],"judge":"sonnet","cap":"high"},"small":{"core":"sonnet","prose":"haiku","swarm":"haiku","panels":["sonnet","haiku","haiku"],"judge":"haiku","cap":"medium"}}},"antigravity":{"name":"Antigravity","defaultPath":"~/.gemini/config/pstack-models.md","rulesPath":"~/.gemini/config/rules/pstack-models.md","installCmd":"npx pstack-all --only agy --yes","supportsHook":true,"budgets":{"large":{"core":"inherit","prose":"inherit","swarm":"inherit","panels":["pro","pro","pro"],"judge":"pro","cap":"xhigh (mapped to inherit / pro)"},"medium":{"core":"inherit","prose":"inherit","swarm":"flash","panels":["pro","flash","flash"],"judge":"pro","cap":"high (mapped to inherit / pro / flash)"},"small":{"core":"inherit","prose":"flash","swarm":"flash_lite","panels":["flash","flash","flash"],"judge":"flash","cap":"medium (mapped to flash / flash_lite)"}}},"codex":{"name":"Codex","defaultPath":"${CODEX_HOME:-~/.codex}/pstack-models.md","installCmd":"npx pstack-all --only codex --yes","supportsHook":true,"budgets":{"large":{"core":"inherit","prose":"inherit","swarm":"inherit","panels":["inherit","inherit","inherit"],"judge":"inherit","cap":"xhigh"},"medium":{"core":"inherit","prose":"inherit","swarm":"fast","panels":["inherit","fast","fast"],"judge":"inherit","cap":"high"},"small":{"core":"inherit","prose":"fast","swarm":"fast","panels":["fast","fast","fast"],"judge":"fast","cap":"medium"}}},"copilot":{"name":"GitHub Copilot","defaultPath":"${COPILOT_HOME:-~/.copilot}/pstack-models.md","installCmd":"npx pstack-all --only copilot --yes","supportsHook":true,"budgets":{"large":{"core":"inherit","prose":"inherit","swarm":"inherit","panels":["inherit","inherit","inherit"],"judge":"inherit","cap":"xhigh"},"medium":{"core":"inherit","prose":"inherit","swarm":"fast","panels":["inherit","fast","fast"],"judge":"inherit","cap":"high"},"small":{"core":"inherit","prose":"fast","swarm":"fast","panels":["fast","fast","fast"],"judge":"fast","cap":"medium"}}}};
+  var generateFn = function generateModelConfig(rawOpts, hostMeta = CONFIG_HOST_META) {
+  const host = hostMeta[rawOpts?.host] ? rawOpts.host : 'cursor';
+  const budget = ['large', 'medium', 'small'].includes(rawOpts?.budget) ? rawOpts.budget : 'medium';
+  const panelSize = Number(rawOpts?.panelSize) === 2 ? 2 : 3;
+  const fastSwarm = Boolean(rawOpts?.fastSwarm);
+  const sessionHook = rawOpts?.sessionHook === 'off' ? 'off' : 'on';
+  const agyPathMode = rawOpts?.agyPathMode === 'rules' ? 'rules' : 'pstack-all';
+
+  const meta = hostMeta[host];
+  const tier = meta.budgets[budget];
+  const budgetLabel =
+    budget === 'large' ? 'large (xhigh)' : budget === 'medium' ? 'medium (high)' : 'small (medium)';
+  const swarmVal = fastSwarm ? meta.budgets.small.swarm : tier.swarm;
+  const panelList = tier.panels.slice(0, panelSize).join(', ');
+
+  let filePath = meta.defaultPath;
+  const lines = [];
+
+  if (host === 'cursor') {
+    lines.push('---');
+    lines.push('alwaysApply: true');
+    lines.push('description: pstack per-role model configuration');
+    lines.push('---');
+  } else if (host === 'antigravity' && agyPathMode === 'rules') {
+    filePath = meta.rulesPath;
+    lines.push('---');
+    lines.push('trigger: always_on');
+    lines.push('description: pstack per-role model tier choices for Antigravity (overrides skill defaults)');
+    lines.push('---');
+  }
+
+  lines.push(`# pstack model configuration for ${meta.name}. One line per role.`);
+  lines.push('# defaults: 3');
+  lines.push(`# budget: ${budgetLabel}`);
+  if (meta.supportsHook && sessionHook === 'off') {
+    lines.push('session hook: off');
+  }
+  lines.push(`feature, refactoring: ${tier.core}`);
+  lines.push(`bug-fix: ${tier.core}`);
+  lines.push(`perf-issue: ${tier.core}`);
+  lines.push(`hillclimb: ${tier.core}`);
+  lines.push(`judgment and prose: ${tier.prose}`);
+  lines.push(`arena runners: ${panelList}`);
+  lines.push(`arena cross-judge pool: ${tier.judge}`);
+  lines.push(`swarm workers: ${swarmVal}`);
+  lines.push(`interrogate reviewers: ${panelList}`);
+
+  const filename = filePath.endsWith('.mdc') ? 'pstack-models.mdc' : 'pstack-models.md';
+  return {
+    host,
+    budget,
+    panelSize,
+    fastSwarm,
+    sessionHook: meta.supportsHook ? sessionHook : 'n/a',
+    filePath,
+    filename,
+    installCmd: meta.installCmd,
+    cap: tier.cap,
+    content: lines.join('\n') + '\n',
+  };
+};
+  var COPY_CFG = "复制配置文件";
+  var COPY_INST = "复制安装命令";
+  var COPIED = "已复制";
+
+  var hostEl = document.getElementById('cfg-host');
+  var budgetEl = document.getElementById('cfg-budget');
+  var panelEl = document.getElementById('cfg-panel');
+  var hookEl = document.getElementById('cfg-hook');
+  var hookWrap = document.getElementById('cfg-hook-wrap');
+  var agyEl = document.getElementById('cfg-agy-path');
+  var agyWrap = document.getElementById('cfg-agy-wrap');
+  var agyNote = document.getElementById('cfg-agy-note');
+  var swarmEl = document.getElementById('cfg-fast-swarm');
+
+  var currentResult = null;
+
+  function flashBtn(btn, text, orig) {
+    var done = function () {
+      btn.textContent = COPIED;
+      setTimeout(function () { btn.textContent = orig; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      done();
+    }
+  }
+
+  function update() {
+    var host = hostEl.value;
+    var meta = HOST_META[host] || HOST_META.cursor;
+    hookWrap.hidden = !meta.supportsHook;
+    agyWrap.hidden = host !== 'antigravity';
+    agyNote.hidden = host !== 'antigravity';
+
+    currentResult = generateFn({
+      host: host,
+      budget: budgetEl.value,
+      panelSize: Number(panelEl.value),
+      fastSwarm: swarmEl.checked,
+      sessionHook: hookEl.value,
+      agyPathMode: agyEl.value
+    }, HOST_META);
+
+    document.getElementById('cfg-out-path').textContent = currentResult.filePath;
+    document.getElementById('cfg-out-install').textContent = currentResult.installCmd;
+    document.getElementById('cfg-out-cap').textContent = currentResult.cap;
+    document.getElementById('cfg-out-panels').textContent = currentResult.panelSize + ' + 1 judge';
+    document.getElementById('cfg-out-content').textContent = currentResult.content;
+  }
+
+  [hostEl, budgetEl, panelEl, hookEl, agyEl, swarmEl].forEach(function (el) {
+    el.addEventListener('change', update);
+  });
+
+  document.getElementById('cfg-copy-btn').addEventListener('click', function () {
+    if (currentResult) flashBtn(this, currentResult.content, COPY_CFG);
+  });
+  document.getElementById('cfg-copy-install-btn').addEventListener('click', function () {
+    if (currentResult) flashBtn(this, currentResult.installCmd, COPY_INST);
+  });
+  document.getElementById('cfg-download-btn').addEventListener('click', function () {
+    if (!currentResult) return;
+    var blob = new Blob([currentResult.content], { type: 'text/markdown;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = currentResult.filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  update();
+})();
+</script><section class="home-faq" id="faq">
+        <h2>常见问题（FAQ）</h2>
+        <div class="faq-list"><div class="faq-item"><h3>为什么 Antigravity 配置文件不能填 claude-opus 或 gemini-4 等名称？</h3><p>Antigravity 的 invoke_subagent 只接受 inherit、pro、flash、flash_lite 四个层级枚举，写入 Cursor slug 会导致校验失败或调用报错；如果写在 rules/pstack-models.md 下，还必须保留 trigger: always_on YAML 头信息。</p></div><div class="faq-item"><h3>如何快速把 Token 消耗降下来但保留代码质量？</h3><p>将预算选为 medium 或 small，勾选 swarm workers 快档模型，并把评审面板从 3 席降为 2 席；同时保留核心 coding 角色在 inherit 或较高档位。</p></div></div>
+      </section><section class="advisory-card" aria-label="团队落地">
+    <div class="advisory-card-body">
+      <span class="focus-link-badge">团队落地</span>
+      <h2>需要团队级 AI 工程流落地支持？</h2>
+      <p>提供面向一线研发团队的验证闭环搭建、多代理工作流设计与定制培训，直接通过个人主站联系。</p>
+    </div>
+    <a class="advisory-card-btn" href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">前往 qiwihui.com 联系 →</a>
+  </section></article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作者与维护：</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/qiwihui/pstack-all" target="_blank" rel="noopener noreferrer">pstack-all (GitHub)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">团队落地咨询</a>
+    </div>
+  </footer>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#config-options">1. 配置参数选择</a><a class="lvl-2" href="#config-output">2. 生成结果与文件写入路径</a><a class="lvl-2" href="#related-tools">下一步与相关工具</a><a class="lvl-2" href="#faq">常见问题（FAQ）</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
