@@ -50,7 +50,9 @@ handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 | 子代理与隔离 | `Task`、`poteto-agent`、`environment: "cloud"` | 按 Claude Code 适配映射 | `invoke_subagent`、`self`/`research`/`poteto-agent`、`Workspace: "branch"` 或 `"share"` |
 | 专属功能处理 | 原生支持 `/loop`、Bugbot、Automations | 遇专属步骤输出一行跳过说明后继续 | Automations 或无检查的 Bugbot 写 `Skipped in Antigravity:` 并继续；PR 改用 `gh` |
 
-这种显式降级策略保证一套工程流程能在三大宿主稳定复用：有原生等价能力的直接映射（如 Antigravity 用 `gh pr create` 替代内置 PR 工具、用独立角色提示词运行多代理审查），纯平台专属步骤则透明跳过而不中断主流程。
+这种显式降级策略保证一套工程流程能在多类宿主稳定复用：有原生等价能力的直接映射（如 Antigravity 用 `gh pr create` 替代内置 PR 工具、用独立角色提示词运行多代理审查），纯平台专属步骤则透明跳过而不中断主流程。
+
+为了把这套流程无改动地扩展到更多 Agent 运行端，配套项目 [`pstack-all`](https://github.com/qiwihui/pstack-all) 原样同步上游 `pstack/`（60 个 Skill 与 2 个 Agent），通过独立适配器生成 `claude-code`、`antigravity`、`codex`、`copilot` 与共享 `~/.agents/skills/`（`skills`）五套分发树，并在支持 Hook 的端捆绑 `SessionStart` 自动路由脚本与 POSIX `awk` 模型表校验。针对 Antigravity 对插件 `agents/` 目录按 4 倍配额计费的行为，其 Antigravity 产物移除了顶层 `agents/`，把代理提示词迁至 `references/agents/` 并改由内置 `self` 与 `research` 路由执行。
 
 ## 代码库作为持久记忆与安全自动化的四个阶段
 

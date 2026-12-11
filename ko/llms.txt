@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [커피 한 잔 후원](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 내장 Playbook**: 버그 수정, 리팩토링, 성능, PR 배포 체크리스트
 - **36 + 2 Skill 및 Agent**: /architect, /tdd, /arena, /interrogate 및 poteto-agent
 - **24 엔지니어링 원칙**: 필요 시점에 로드되는 규칙과 바로 쓰는 교정 문구
-- **3 지원 호스트**: Cursor, Claude Code, Antigravity 지원
+- **6+ 지원 런타임**: Cursor·Claude Code 및 pstack-all 기반 Antigravity·Codex·Copilot·~/.agents/skills/
 
 ## Key Commands
 
@@ -69,7 +70,7 @@
 ## 자주 묻는 질문 (FAQ)
 
 - **pstack은 무엇이며 어떤 문제를 해결하나요?** pstack(v0.15.51 기준)은 /poteto-mode 단일 진입점과 22개 Playbook, 36개 Skill, 2개 Agent, 24개 원칙을 갖춘 AI 엔지니어링 플러그인으로, 즉흥적인 프롬프트를 재현·최소 수정·실환경 검증 워크플로우로 바꿉니다.
-- **pstack은 어떤 AI 코딩 도구를 지원하나요?** Cursor(/add-plugin pstack, ~/.cursor/rules/pstack-models.mdc), Claude Code(/plugin install pstack@cursor-plugins, /pstack:* 접두사, ~/.claude/rules/pstack-models.md), Antigravity(~/.gemini/config/plugins/pstack, ~/.gemini/config/rules/pstack-models.md)를 지원합니다.
+- **pstack은 어떤 AI 코딩 도구를 지원하나요?** Cursor(/add-plugin pstack)와 Claude Code(/plugin install pstack@cursor-plugins)를 기본 지원하며, qiwihui/pstack-all(npx pstack-all)을 통해 Antigravity(4배 할당량 과금 회피), Codex, GitHub Copilot, 공유 ~/.agents/skills/(Gemini CLI 등)에도 SessionStart 훅과 함께 배포됩니다.
 - **/poteto-mode는 컨텍스트 창을 채우지 않고 어떻게 동작하나요?** /poteto-mode는 가벼운 라우터로 22개 Playbook 중 1개만 매칭하고 단계별 필요한 Skill과 원칙만 지연 로드하며, 무거운 탐색·편집 작업은 독립 컨텍스트의 poteto-agent에 위임합니다.
 - **/grill-me, Superpowers, gstack, Spec Kit과는 무엇이 다른가요?** pstack은 실행 시점 Playbook 라우팅, 동일 환경 실측 검증, /arena·/swarm·/interrogate 다중 모델 협업, 저장소 가드레일 정착에 집중하며 사전 명세 도구와도 함께 조합할 수 있습니다.
 - **토큰 사용량과 모델 예산은 어떻게 제어하나요?** /setup-pstack으로 large/medium/small 예산을 고르고, swarm workers에 빠른 모델을 배정하며, 리뷰 패널 인원을 줄이고, 단순 한 줄 수정에는 /poteto-mode를 생략해 비용을 절감합니다.

@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [Trakteer op koffie](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 Ingebouwde Playbooks**: Taakchecklists aangestuurd via /poteto-mode
 - **36 + 2 Skills & Agents**: /architect, /tdd, /arena, /interrogate en poteto-agent
 - **24 Principles**: On-demand vangrails met kant-en-klare bijstuurprompts
-- **3 Hostplatformen**: Ondersteunt Cursor, Claude Code en Antigravity
+- **6+ Hostplatformen**: Cursor & Claude Code native, plus Antigravity, Codex, Copilot & ~/.agents/skills/ via pstack-all
 
 ## Key Commands
 
@@ -69,7 +70,7 @@
 ## Veelgestelde vragen (FAQ)
 
 - **Wat is pstack en welk probleem lost het op?** pstack is een AI-engineeringplugin rond /poteto-mode (gedocumenteerd voor v0.15.51). Met 22 Playbooks, 36 Skills, 2 Agents en 24 Principles maakt het van losse prompts een reproduceerbare, runtime-geverifieerde workflow.
-- **Welke AI-codeertools ondersteunen pstack?** pstack werkt in Cursor (/add-plugin pstack met ~/.cursor/rules/pstack-models.mdc), Claude Code (/plugin install pstack@cursor-plugins met /pstack:*-prefix en ~/.claude/rules/pstack-models.md) en Antigravity (~/.gemini/config/plugins/pstack en ~/.gemini/config/rules/pstack-models.md).
+- **Welke AI-codeertools ondersteunen pstack?** Cursor (/add-plugin pstack) en Claude Code (/plugin install pstack@cursor-plugins) werken native; via qiwihui/pstack-all (npx pstack-all) draait pstack ook met SessionStart-hooks op Antigravity (zonder 4x-quota-toeslag), Codex, GitHub Copilot en gedeelde ~/.agents/skills/ (Gemini CLI, enz.).
 - **Hoe werkt /poteto-mode zonder het contextvenster te vullen?** /poteto-mode fungeert als lichte router: kiest 1 van de 22 Playbooks per taak, laadt alleen benodigde Skills en Principles per stap, en delegeert zware scans en edits naar geïsoleerde poteto-agent subagents.
 - **Waarin verschilt pstack van /grill-me, Superpowers, gstack of Spec Kit?** pstack richt zich op runtime-verificatie tijdens uitvoering, Playbook-routing, /arena-/swarm-/interrogate-reviews en in de repo vastgelegde vangrails. Het combineert goed met specificatietools zoals /grill-me of Spec Kit.
 - **Hoe beheers ik tokengebruik en modelbudgetten in pstack?** Draai /setup-pstack om een large-, medium- of small-budget te kiezen, wijs snelle modellen toe aan swarm workers, beperk het aantal reviewers in arena/interrogate en sla /poteto-mode over bij simpele eenregelige aanpassingen.

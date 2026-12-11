@@ -13,7 +13,7 @@ handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 
 # 專項速查、跨宿主安裝與全書術語表
 
-本頁彙總五個在實戰中高頻翻查的參考模組：`/typescript-best-practices` 的 16 條 TypeScript 工程規則對照、`/statechart` 的 TLA+ / Pele / Lean 4 參數與退出碼速查、`/make-bot-ui` 的 Webhook 與 Tailscale 接線速查、全書核心術語表，以及 Cursor、Claude Code、Antigravity 三大宿主的安裝與升級速查表。
+本頁彙總五個在實戰中高頻翻查的參考模組：`/typescript-best-practices` 的 16 條 TypeScript 工程規則對照、`/statechart` 的 TLA+ / Pele / Lean 4 參數與退出碼速查、`/make-bot-ui` 的 Webhook 與 Tailscale 接線速查、全書核心術語表，以及覆蓋 Cursor、Claude Code、Antigravity、Codex、GitHub Copilot 與共享 `~/.agents/skills/` 的跨宿主安裝與升級速查表。
 
 ## TypeScript 16 條工程實踐規則對照
 
@@ -97,13 +97,16 @@ handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 
 ## 跨宿主安裝與升級速查表
 
-`pstack`（`v0.15.51`）官方支援 Cursor、Claude Code 與 Antigravity 三種宿主環境，下表列出安裝命令、斜線前綴、模型規則路徑與升級要點。
+`pstack`（`v0.15.51`）原生支援 Cursor 與 Claude Code；透過跨端分發器 [`pstack-all`](https://github.com/qiwihui/pstack-all)（`npx pstack-all`、`--list`、`--yes`、`--only agy,claude,codex,copilot,skills`、`--workspace <dir>`、`--dry-run`），可將 60 個 Skill 與適配器同步部署到 Antigravity、Codex、GitHub Copilot 與共享 `~/.agents/skills/`（`--yes` 預設跳過 `skills` 以免 Codex 重複載入）。在支援 `SessionStart` Hook 的端如需關閉自動路由提示，可在模型表加入 `session hook: off` 或設定 `PSTACK_SESSION_HOOK=off`。
 
 | 宿主平台 | 安裝方式 | 斜線命令寫法 | 模型規則檔案路徑 | 專案與個人 Skill 目錄 | 升級與重新整理要點（`v0.15.51`） |
 | --- | --- | --- | --- | --- | --- |
-| Cursor | 在對話中輸入 `/add-plugin pstack` | `/poteto-mode`（`Option+Enter` / `Alt+Enter` 可切為 Custom Mode 持久模式） | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`、`~/.cursor/skills/` | 透過外掛程式系統更新；更新後若預設模型變更，重跑 `/setup-pstack` 重新整理舊預設值並保留自訂覆蓋。 |
-| Claude Code | 執行 `/plugin marketplace add cursor/plugins`，再執行 `/plugin install pstack@cursor-plugins` | 帶命名空間前綴 `/pstack:<name>`（如 `/pstack:poteto-mode`、`/pstack:setup-pstack`） | `~/.claude/rules/pstack-models.md` | 遵循 Claude Code 外掛程式與規則目錄（參見 `docs/harness/claude-code.md`） | 第三方市集預設關閉自動更新；可在 `/plugin` 的 Marketplaces 分頁為 `cursor-plugins` 開啟 **enable auto-update**，或手動執行 `claude plugin update pstack@cursor-plugins`。 |
-| Antigravity | 將外掛程式放入 `~/.gemini/config/plugins/pstack`（全域）或 `<workspace>/.agents/plugins/pstack`（工作區） | `/poteto-mode`（無外掛程式前綴） | `~/.gemini/config/rules/pstack-models.md`（必須包含 `trigger: always_on` YAML Frontmatter，否則會被靜默忽略） | `.agents/skills/`（工作區）、`~/.gemini/config/skills/`（全域） | 同步最新 `v0.15.51` 外掛程式目錄後，重跑 `/setup-pstack` 產生 `inherit`/`pro`/`flash`/`flash_lite` 角色檔位並開啟新工作階段生效；Cursor 專屬步驟依 `docs/harness/antigravity.md` 對應或單行跳過。 |
+| Cursor | 在對話中輸入 `/add-plugin pstack`，或將 `qiwihui/pstack-all` 設為外掛市集 | `/poteto-mode`（`Option+Enter` / `Alt+Enter` 可切為 Custom Mode 持久模式） | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`、`~/.cursor/skills/` | 透過外掛程式系統更新；更新後若預設模型變更，重跑 `/setup-pstack` 重新整理舊預設值並保留自訂覆蓋。 |
+| Claude Code | 執行 `/plugin marketplace add cursor/plugins` 與 `/plugin install pstack@cursor-plugins`（或改用 `qiwihui/pstack-all` / `npx pstack-all --only claude --yes`） | 帶命名空間前綴 `/pstack:<name>`（如 `/pstack:poteto-mode`、`/pstack:setup-pstack`） | `~/.claude/rules/pstack-models.md`（`pstack-all` 亦讀 `.claude/pstack-models.md`） | 遵循 Claude Code 外掛程式與規則目錄（參見 `docs/harness/claude-code.md`） | 第三方市集預設關閉自動更新；可在 `/plugin` 的 Marketplaces 分頁開啟 **enable auto-update**，或執行 `claude plugin update pstack@cursor-plugins`（或 `npx pstack-all --only claude --yes`）。 |
+| Antigravity | 執行 `npx pstack-all --only agy --yes`（或 `agy plugin install ./harness/pstack/antigravity` / `./scripts/install-antigravity.sh`），目錄位於 `~/.gemini/config/plugins/pstack` 或 `.agents/plugins/pstack` | `/poteto-mode`（無外掛程式前綴） | `~/.gemini/config/pstack-models.md`（向下相容 `~/.gemini/config/rules/pstack-models.md`，須含 `trigger: always_on`） | `.agents/skills/`（工作區）、`~/.gemini/config/skills/`（全域） | `pstack-all` 打包已移除頂層 `agents/` 並經 `self`/`research` 路由以避開 4 倍配額計費，且自帶 `SessionStart` Hook；同步後重跑 `/setup-pstack` 確認 `inherit`/`pro`/`flash`/`flash_lite` 檔位並開新工作階段。 |
+| Codex | 執行 `codex plugin marketplace add qiwihui/pstack-all` 與 `codex plugin add pstack@pstack-all`（或 `npx pstack-all --only codex --yes`） | `$pstack:<name>` 或 `/skills` | `${CODEX_HOME:-~/.codex}/pstack-models.md` | 使用 `.agents/plugins/marketplace.json` 與 `harness/pstack/codex/` | 重跑 `npx pstack-all --only codex --yes` 或 Codex 外掛更新命令重新整理；內建 `SessionStart` 自動路由 Hook。 |
+| GitHub Copilot（CLI 與 App） | 執行 `copilot plugin marketplace add qiwihui/pstack-all` 與 `copilot plugin install pstack@pstack-all`（或 `npx pstack-all --only copilot --yes`） | 裸名呼叫或 CLI 輸入 `/pstack:<name>` | `${COPILOT_HOME:-~/.copilot}/pstack-models.md` | 使用 `.github/plugin/marketplace.json` 與 `harness/pstack/copilot/` | 重跑 `npx pstack-all --only copilot --yes` 或 Copilot 外掛更新重新整理；內建 `SessionStart` 自動路由 Hook。 |
+| 共享 `~/.agents/skills/`（Gemini CLI / DeepSeek Harness / Prime Agent） | 執行 `npx pstack-all --only skills --yes`（加 `--workspace <dir>` 可裝入工作區） | 顯式請求 `poteto-mode` 或各技能名 | 無獨立規則檔案，在 `AGENTS.md` / `GEMINI.md` 寫明常駐指引 | `~/.agents/skills/`（全域）或 `<workspace>/.agents/skills/` | 符號連結各技能目錄且不含 `SessionStart` Hook；更新儲存庫後重跑 `npx pstack-all --only skills --yes` 即可重新整理。 |
 
 ## 下一步讀什麼
 

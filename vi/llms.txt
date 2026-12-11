@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [Mời tác giả ly cà phê](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 Playbook tích hợp**: Danh sách kiểm tra tác vụ định tuyến qua /poteto-mode
 - **36 + 2 Skill & Agent**: /architect, /tdd, /arena, /interrogate và poteto-agent
 - **24 Nguyên tắc (Principle)**: Rào chắn nạp theo nhu cầu kèm câu lệnh chỉnh hướng
-- **3 Nền tảng hỗ trợ**: Chạy trên Cursor, Claude Code và Antigravity
+- **6+ Nền tảng hỗ trợ**: Cursor & Claude Code gốc, cùng Antigravity, Codex, Copilot & ~/.agents/skills/ qua pstack-all
 
 ## Key Commands
 
@@ -69,7 +70,7 @@
 ## Câu hỏi thường gặp (FAQ)
 
 - **pstack là gì và giải quyết vấn đề nào?** pstack là plugin kỹ thuật AI xoay quanh điểm vào /poteto-mode (tài liệu theo bản v0.15.51). Với 22 Playbook, 36 Skill, 2 Agent và 24 Principle, nó biến cách prompt ngẫu hứng thành quy trình tái hiện lỗi trước, sửa tối thiểu và xác minh thực tế.
-- **Những công cụ lập trình AI nào hỗ trợ pstack?** pstack chạy trên Cursor (/add-plugin pstack với ~/.cursor/rules/pstack-models.mdc), Claude Code (/plugin install pstack@cursor-plugins dùng tiền tố /pstack:* và ~/.claude/rules/pstack-models.md) và Antigravity (~/.gemini/config/plugins/pstack cùng ~/.gemini/config/rules/pstack-models.md).
+- **Những công cụ lập trình AI nào hỗ trợ pstack?** Hỗ trợ gốc Cursor (/add-plugin pstack) và Claude Code (/plugin install pstack@cursor-plugins); thông qua qiwihui/pstack-all (npx pstack-all), pstack còn cài kèm hook SessionStart lên Antigravity (tránh tính phí quota 4x), Codex, GitHub Copilot và ~/.agents/skills/ dùng chung (Gemini CLI, v.v.).
 - **/poteto-mode hoạt động thế nào mà không làm đầy cửa sổ ngữ cảnh?** /poteto-mode đóng vai trò bộ định tuyến gọn nhẹ: chỉ khớp 1 trong 22 Playbook cho mỗi tác vụ, nạp Skill và Principle đúng bước cần dùng, và giao các thao tác quét mã hoặc chỉnh sửa nặng cho subagent poteto-agent tách biệt.
 - **pstack khác gì với /grill-me, Superpowers, gstack hay Spec Kit?** pstack tập trung vào định tuyến Playbook lúc thực thi, xác minh trên bề mặt chạy thật, review đa mô hình qua /arena /swarm /interrogate và rào chắn lưu trong repo. Có thể kết hợp mượt với các công cụ đặc tả đầu vào như /grill-me hoặc Spec Kit.
 - **Làm sao kiểm soát lượng token và ngân sách mô hình trong pstack?** Chạy /setup-pstack để chọn ngân sách large, medium hoặc small, gán mô hình nhanh cho swarm workers, rút gọn số reviewer trong arena/interrogate và bỏ qua /poteto-mode khi sửa nhanh một dòng.

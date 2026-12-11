@@ -50,7 +50,9 @@ Vì các skill của `pstack` được viết theo tên công cụ của Cursor,
 | Subagent và cô lập | `Task`, `poteto-agent`, `environment: "cloud"` | Ánh xạ qua adapter của Claude Code | `invoke_subagent`, `self`/`research`/`poteto-agent`, `Workspace: "branch"` hoặc `"share"` |
 | Tính năng riêng từng host | `/loop`, Bugbot, Automations tích hợp sẵn | In ghi chú bỏ qua một dòng rồi đi tiếp | In `Skipped in Antigravity:` cho Automations hoặc kiểm tra Bugbot không có sẵn; dùng `gh` cho PR |
 
-Việc hạ cấp có chủ đích giúp cùng một quy trình kỹ thuật vận hành xuyên suốt cả ba công cụ chủ. Các năng lực có cơ chế tương đương được ánh xạ gọn gàng (như `gh pr create` trong Antigravity và các agent review độc lập được cấp prompt theo vai trò), còn các bước gắn chặt với một nền tảng riêng biệt sẽ bỏ qua minh bạch mà không làm kẹt workflow.
+Việc hạ cấp có chủ đích giúp cùng một quy trình kỹ thuật vận hành xuyên suốt trên nhiều nền tảng host. Các năng lực có cơ chế tương đương được ánh xạ gọn gàng (như `gh pr create` trong Antigravity và các agent review độc lập được cấp prompt theo vai trò), còn các bước gắn chặt với một nền tảng riêng biệt sẽ bỏ qua minh bạch mà không làm kẹt workflow.
+
+Để phân phối workflow này sang thêm nhiều runtime agent khác mà không sửa file gốc, [`pstack-all`](https://github.com/qiwihui/pstack-all) sao chép nguyên bản `cursor/plugins/pstack` (60 Skill và 2 Agent) và dựng năm gói đích từ các adapter độc lập: `claude-code`, `antigravity`, `codex`, `copilot` và thư mục dùng chung `~/.agents/skills/` (`skills`). Các harness hỗ trợ hook đều đóng gói kèm script `SessionStart` để chèn chỉ dẫn định tuyến `poteto-mode` và kiểm tra hợp lệ các override trong bảng model bằng POSIX `awk`. Vì Antigravity tính quota ở mức 4x đối với custom agent nằm dưới `agents/` của plugin, gói Antigravity bỏ thư mục `agents/` ở cấp cao nhất, chuyển prompt của agent sang `references/agents/` và điều tuyến subagent qua `self` và `research` tích hợp sẵn.
 
 ## Codebase như bộ nhớ bền vững và bốn giai đoạn tới tự động hóa an toàn
 

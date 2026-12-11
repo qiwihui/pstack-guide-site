@@ -181,7 +181,7 @@
     "url": "reference/04-specialized-reference-and-glossary.html",
     "isArticle": false,
     "headings": "16가지 TypeScript 엔지니어링 규칙 /statechart 파라미터, Pele 및 Lean 4 빠른 레퍼런스 TLA+ 뷰 API, 예산 및 Pele 렌더링 Lean 4 (v4.34.1) 출력, 뷰 건전성 및 종료 코드 /make-bot-ui 제어 페이지 연결 빠른 레퍼런스 핸드북 용어집 크로스 호스트 설치 및 업그레이드 레퍼런스 다음 단계",
-    "excerpt": "전문 레퍼런스, 크로스 호스트 설정 및 용어집 이 문서는 자주 참고하는 다섯 가지 레퍼런스를 한곳에 모았습니다. /typescript-best-practices의 16가지 TypeScript 엔지니어링 규칙, /statechart의 TLA+, Pele, Lean 4 플래그와 종료 코드, /make-bot-ui 웹훅 및 Tailscale 연결 방식, 핸드북 용어집, 그리고 Cursor, Cla"
+    "excerpt": "전문 레퍼런스, 크로스 호스트 설정 및 용어집 이 문서는 자주 참고하는 다섯 가지 레퍼런스를 한곳에 모았습니다. /typescript-best-practices의 16가지 TypeScript 엔지니어링 규칙, /statechart의 TLA+, Pele, Lean 4 플래그와 종료 코드, /make-bot-ui 웹훅 및 Tailscale 연결 방식, 핸드북 용어집, 그리고 pstack-all을"
   },
   {
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",

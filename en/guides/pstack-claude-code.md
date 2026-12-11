@@ -23,7 +23,7 @@ In Claude Code, run these two commands in sequence to register the Cursor plugin
 /plugin install pstack@cursor-plugins
 ```
 
-Claude Code pulls a generated copy of `pstack` from `harness/pstack/` inside the repository, including the `claude-code.md` adapter that translates Cursor tool references into Claude Code native tools and subagents.
+Claude Code pulls a generated copy of `pstack` from `harness/pstack/` inside the repository, including the `claude-code.md` adapter that translates Cursor tool references into Claude Code native tools and subagents. If you also want `SessionStart` automatic routing hooks or one installer across Antigravity, Codex, GitHub Copilot, and Claude Code, install via [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all) (`/plugin marketplace add qiwihui/pstack-all` then `/plugin install pstack@pstack-all`, or `npx pstack-all --only claude --yes`).
 
 ## Step 2: enable automatic updates for third-party marketplaces
 
@@ -96,4 +96,5 @@ Unlike vanilla prompts that stop after editing files or running mocked unit test
 - Complete the full end-to-end onboarding tutorial in [Quickstart: install, configure, and run your first verified task](../tutorials/01-first-verified-task.md).
 - Inspect all 36 Skills and 2 Agents in [pstack skills: all 36 Skills and 2 built-in Agents](../reference/02-skills-reference.md).
 - Compare with Cursor installation and Custom Mode shortcuts in [pstack for Cursor](./pstack-cursor.md).
+- Installing across Antigravity, Codex, GitHub Copilot, or shared `~/.agents/skills/`? Read [pstack-all multi-agent setup](./pstack-all.md).
 - Review adapter internals and cross-host mappings in [Specialized reference, cross-host setup, and glossary](../reference/04-specialized-reference-and-glossary.md).

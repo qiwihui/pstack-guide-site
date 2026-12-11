@@ -40,10 +40,19 @@ When you first use AI to write code, it often edits a file and declares the job 
 
 ## Step 1: install the `pstack` plugin
 
-Choose the installation steps for your host tool. If you also want cleanup and terminal or UI control tools (`/deslop`, `control-cli`, `control-ui`), you can install the companion plugin `cursor-team-kit` after you finish.
+Choose the installation steps for your host tool. If you use Antigravity, Codex, GitHub Copilot, Gemini CLI, or want one installer across multiple agents, use the zero-dependency [`pstack-all`](https://github.com/qiwihui/pstack-all) CLI (Node >= 20; see [pstack-all multi-agent setup](../guides/pstack-all.md)). If you also want cleanup and terminal or UI control tools (`/deslop`, `control-cli`, `control-ui`), you can install the companion plugin `cursor-team-kit` after you finish.
 
-- **Cursor**: Type `/add-plugin pstack` in the chat input and press Enter to install. For full Custom Mode shortcuts, cloud agents, and troubleshooting, read [pstack for Cursor](../guides/pstack-cursor.md).
-- **Claude Code**: Run these two commands in order to add the marketplace and install the plugin (or see the dedicated walkthrough [pstack for Claude Code](../guides/pstack-claude-code.md)):
+- **One-step cross-agent install (recommended for multi-agent setups)**: Distribute all 60 upstream Skills and adapted `SessionStart` routing hooks with [`pstack-all`](https://github.com/qiwihui/pstack-all) on npm. By default, `--yes` excludes `skills` (`~/.agents/skills/`) so Codex does not load every Skill twice alongside its native plugin:
+
+```bash
+npx pstack-all                  # interactive picker for detected hosts
+npx pstack-all --list           # show supported harnesses and detected CLIs
+npx pstack-all --yes            # install into all detected host CLIs
+npx pstack-all --only agy --yes # install the Antigravity bundle only
+```
+
+- **Cursor**: Type `/add-plugin pstack` in the chat input and press Enter to install, or register `qiwihui/pstack-all` as a plugin marketplace. For full Custom Mode shortcuts, cloud agents, and troubleshooting, read [pstack for Cursor](../guides/pstack-cursor.md).
+- **Claude Code**: Install from the official marketplace below, or from [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all) (`/plugin marketplace add qiwihui/pstack-all` then `/plugin install pstack@pstack-all`) to include the `SessionStart` automatic routing hook. See the dedicated walkthrough [pstack for Claude Code](../guides/pstack-claude-code.md):
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -52,7 +61,10 @@ Choose the installation steps for your host tool. If you also want cleanup and t
 
 In Claude Code, plugin commands include a prefix. Write `/pstack:setup-pstack` instead of `/setup-pstack`, and write `/pstack:poteto-mode` instead of `/poteto-mode`. Claude Code also turns off automatic updates for third-party marketplaces by default. Run `/plugin`, open the **marketplaces** tab, select `cursor-plugins`, and turn on **enable auto-update**. You can also update manually with `claude plugin update pstack@cursor-plugins`.
 
-- **Antigravity**: The plugin lives in the global directory `~/.gemini/config/plugins/pstack` or the workspace directory `.agents/plugins/pstack`. You do not need a prefix after installation. Type `/setup-pstack` or `/poteto-mode` directly in the chat.
+- **Antigravity**: Install via `npx pstack-all --only agy --yes` (or `agy plugin install ./harness/pstack/antigravity` or `./scripts/install-antigravity.sh`). This bundle omits top-level `agents/` and routes subagents through built-in `self` and `research` to avoid Antigravity's 4x quota billing for plugin custom agents, and includes a `SessionStart` routing hook. The plugin directory lives at `~/.gemini/config/plugins/pstack` globally or `.agents/plugins/pstack` per workspace, and you invoke `/setup-pstack` or `/poteto-mode` directly without a prefix.
+- **Codex**: Run `codex plugin marketplace add qiwihui/pstack-all` then `codex plugin add pstack@pstack-all` (or `npx pstack-all --only codex --yes`). Invoke skills with `$pstack:<name>` or `/skills`.
+- **GitHub Copilot (CLI and App)**: Run `copilot plugin marketplace add qiwihui/pstack-all` then `copilot plugin install pstack@pstack-all` (or `npx pstack-all --only copilot --yes`). Load skills by bare name or `/pstack:<name>`.
+- **Shared `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent)**: Run `npx pstack-all --only skills --yes` (pass `--workspace <dir>` for `<dir>/.agents/skills/`). This target has no `SessionStart` hook, so invoke `poteto-mode` explicitly or add a standing note in `AGENTS.md` or `GEMINI.md`.
 
 ## Step 2: run `/setup-pstack` to configure models and reasoning budgets
 
@@ -63,7 +75,7 @@ Setup centers on two concepts, **reasoning budgets** and **role assignments**:
 - **Reasoning budget**: This sets how many reasoning steps a model takes before it outputs code or conclusions. Higher budgets produce steadier decisions, but they take longer and use more tokens. `/setup-pstack` offers three tiers: `large` (maps to `xhigh` reasoning, matching the built-in default), `medium` (drops one tier to `high`), and `small` (drops two tiers to `medium`). Start with `large` or `medium` for your first run.
 - **Role assignments**: `pstack` does not use one setting for every task. It splits work into four role groups: execution roles that write code and fix defects (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`), `judgment and prose` for explanations and decisions, `swarm workers` for batch mechanical edits or checks, and review panels where multiple models compare or audit outputs (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`).
 
-Config paths and syntax vary by host tool. Cursor writes `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, using either explicit model names or `inherit-parent` or `auto` to follow your active chat model. Claude Code writes `~/.claude/rules/pstack-models.md`. Antigravity writes `~/.gemini/config/rules/pstack-models.md` with a `trigger: always_on` header, and uses four tier values: `inherit`, `pro`, `flash`, and `flash_lite`.
+Config paths and syntax vary by host tool. Cursor writes `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, using either explicit model names or `inherit-parent` or `auto` to follow your active chat model. Claude Code writes `~/.claude/rules/pstack-models.md` (`pstack-all` also reads `.claude/pstack-models.md` and `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md`). Antigravity writes `~/.gemini/config/rules/pstack-models.md` with a `trigger: always_on` header (`pstack-all` reads `~/.gemini/config/pstack-models.md` first and falls back to that rules path), using four tier values: `inherit`, `pro`, `flash`, and `flash_lite`. Under `pstack-all`, Codex reads `${CODEX_HOME:-~/.codex}/pstack-models.md` and GitHub Copilot reads `${COPILOT_HOME:-~/.copilot}/pstack-models.md`.
 
 **What you will see next**:
 
@@ -1588,7 +1600,9 @@ Because `pstack` skills are written with Cursor tool names, a host adapter (harn
 | Subagents and isolation | `Task`, `poteto-agent`, `environment: "cloud"` | Mapped via Claude Code adapter | `invoke_subagent`, `self`/`research`/`poteto-agent`, `Workspace: "branch"` or `"share"` |
 | Host-only features | Native `/loop`, Bugbot, Automations | Prints a one-line skip note and continues | Prints `Skipped in Antigravity:` for Automations or absent Bugbot checks; uses `gh` for PRs |
 
-Explicit degradation keeps one engineering process working across all three hosts. Capabilities with native equivalents map cleanly (such as `gh pr create` in Antigravity and independent role-prompted review agents), while strictly host-specific steps skip transparently without stalling the workflow.
+Explicit degradation keeps one engineering process working across multiple hosts. Capabilities with native equivalents map cleanly (such as `gh pr create` in Antigravity and independent role-prompted review agents), while strictly host-specific steps skip transparently without stalling the workflow.
+
+To distribute this workflow to additional agent runtimes without modifying upstream files, [`pstack-all`](https://github.com/qiwihui/pstack-all) mirrors `cursor/plugins/pstack` verbatim (60 Skills and 2 Agents) and builds five target bundles from standalone adapters: `claude-code`, `antigravity`, `codex`, `copilot`, and shared `~/.agents/skills/` (`skills`). Harnesses with hook support bundle a `SessionStart` script that injects the `poteto-mode` routing instruction and validates model-sheet overrides with POSIX `awk`. Because Antigravity bills plugin custom agents under `agents/` at 4x the standard quota rate, the Antigravity bundle omits top-level `agents/`, moves agent prompts into `references/agents/`, and routes subagents through built-in `self` and `research`.
 
 ## Codebase as durable memory and the four stages to safe automation
 
@@ -1755,14 +1769,16 @@ When a run goes wrong or a host setup misbehaves, match the symptom in this FAQ:
 | An overnight run stayed busy but finished nothing | `/loop` was given a duration instead of a pass/fail check | Replace the timer goal with a command-checkable finish predicate (such as green tests and zero legacy callers). |
 | The reply claimed success from a green build alone | Violated the `prove-it-works` principle | Reply: `Apply prove-it-works and show me the real command output, live flow, or stored state.` |
 | Subagent timeout or quota exhaustion | Oversized shards or exhausted top-tier model quota | Split `/swarm` into smaller shards, rerun `/setup-pstack` on a lower tier, or check remaining quota before retrying the single step. |
+| Antigravity consumes quota at a 4x rate | Top-level `agents/` in a plugin triggers 4x custom-agent quota billing | Install via [`pstack-all`](https://github.com/qiwihui/pstack-all) (`npx pstack-all --only agy --yes`), which omits top-level `agents/` and routes subagents through built-in `self` and `research`. |
+| Want to disable `pstack-all` `SessionStart` routing injection | Hook-enabled bundles inject routing instructions on session start by default | Add `session hook: off` to your model sheet or set `PSTACK_SESSION_HOOK=off` (validated role overrides still apply). |
 
 ## Upgrade and migration notes
 
 After updating the plugin, run four quick checks to confirm your local configuration matches the current release:
 
-1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.51`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab.
+1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.51`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab. For multi-agent installs managed by [`pstack-all`](https://github.com/qiwihui/pstack-all), rerun `npx pstack-all --yes` (or `--only <ids>`) to sync updates.
 2. **Rerun `/setup-pstack` to migrate legacy rules**: Legacy `# budget: unlimited` lines migrate automatically to `large` (no role runs above `xhigh`). Pre-`# defaults: 3` default entries and retired role lines are cleaned up while your intentional overrides stay intact.
-3. **Verify host adapter rule paths**: Cursor reads `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code reads `~/.claude/rules/pstack-models.md`, and Antigravity reads `~/.gemini/config/rules/pstack-models.md` (with `trigger: always_on` and only the four tier enums `inherit`, `pro`, `flash`, `flash_lite`, never Cursor slugs).
+3. **Verify host adapter rule paths**: Cursor reads `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code reads `~/.claude/rules/pstack-models.md` (`pstack-all` also checks `.claude/pstack-models.md`), and Antigravity reads `~/.gemini/config/rules/pstack-models.md` (with `trigger: always_on` and only `inherit`, `pro`, `flash`, `flash_lite`, never Cursor slugs; `pstack-all` checks `~/.gemini/config/pstack-models.md` first). Codex and GitHub Copilot under `pstack-all` read `${CODEX_HOME:-~/.codex}/pstack-models.md` and `${COPILOT_HOME:-~/.copilot}/pstack-models.md`.
 4. **Open a fresh session to verify**: Start a new chat after rewriting the rule and send one `/poteto-help` check before launching real work.
 
 ## Where to go next
@@ -2098,7 +2114,7 @@ When you spot a common drift pattern during `/poteto-mode` and cannot recall the
 
 # Specialized reference, cross-host setup, and glossary
 
-This page brings together five frequently consulted references: all 16 TypeScript engineering rules from `/typescript-best-practices`, the `/statechart` TLA+, Pele, and Lean 4 flags and exit codes, `/make-bot-ui` webhook and Tailscale wiring, the handbook glossary, and a cross-host install and upgrade table for Cursor, Claude Code, and Antigravity.
+This page brings together five frequently consulted references: all 16 TypeScript engineering rules from `/typescript-best-practices`, the `/statechart` TLA+, Pele, and Lean 4 flags and exit codes, `/make-bot-ui` webhook and Tailscale wiring, the handbook glossary, and a cross-host install and upgrade table across Cursor, Claude Code, Antigravity, Codex, GitHub Copilot, and shared `~/.agents/skills/` via `pstack-all`.
 
 ## The 16 TypeScript engineering rules
 
@@ -2182,13 +2198,16 @@ This page brings together five frequently consulted references: all 16 TypeScrip
 
 ## Cross-host installation and upgrade reference
 
-`pstack` (`v0.15.51`) supports Cursor, Claude Code, and Antigravity. Use this table to check install commands, slash prefixes, model rule paths, and upgrade steps.
+`pstack` (`v0.15.51`) natively supports Cursor and Claude Code. With [`pstack-all`](https://github.com/qiwihui/pstack-all) (`npx pstack-all`, `--list`, `--yes`, `--only agy,claude,codex,copilot,skills`, `--workspace <dir>`, `--dry-run`; see [pstack-all multi-agent setup](../guides/pstack-all.md)), you can also deploy all 60 Skills and harness adapters to Antigravity, Codex, GitHub Copilot, and shared `~/.agents/skills/` (`--yes` excludes `skills` by default so Codex does not load every Skill twice). To turn off automatic `SessionStart` routing injection while keeping validated model overrides, add `session hook: off` to your model sheet or set `PSTACK_SESSION_HOOK=off`.
 
 | Host platform | Installation | Slash command format | Model rule file path | Project and personal skill directories | Upgrade and refresh notes (`v0.15.51`) |
 | --- | --- | --- | --- | --- | --- |
-| Cursor | Run `/add-plugin pstack` in chat | `/poteto-mode` (`Option+Enter` or `Alt+Enter` enables persistent Custom Mode) | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`, `~/.cursor/skills/` | Update through the plugin manager; rerun `/setup-pstack` whenever default model assignments change to refresh old defaults while keeping custom overrides. |
-| Claude Code | Run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins` | Namespaced `/pstack:<name>` (such as `/pstack:poteto-mode`, `/pstack:setup-pstack`) | `~/.claude/rules/pstack-models.md` | Follows Claude Code plugin and rule paths (see `docs/harness/claude-code.md`) | Third-party marketplaces leave auto-update off by default. Open `/plugin`, select `cursor-plugins` under **Marketplaces**, and choose **enable auto-update**, or run `claude plugin update pstack@cursor-plugins`. |
-| Antigravity | Place the plugin at `~/.gemini/config/plugins/pstack` (global) or `<workspace>/.agents/plugins/pstack` (workspace) | `/poteto-mode` (no plugin prefix) | `~/.gemini/config/rules/pstack-models.md` (must include `trigger: always_on` YAML frontmatter or it is silently ignored) | `.agents/skills/` (workspace), `~/.gemini/config/skills/` (global) | After syncing `v0.15.51`, rerun `/setup-pstack` to map roles to `inherit`, `pro`, `flash`, or `flash_lite` and start a new session. Cursor-only steps map or emit one-line skips per `docs/harness/antigravity.md`. |
+| Cursor | Run `/add-plugin pstack` in chat, or add `qiwihui/pstack-all` as a plugin marketplace | `/poteto-mode` (`Option+Enter` or `Alt+Enter` enables persistent Custom Mode) | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`, `~/.cursor/skills/` | Update through the plugin manager; rerun `/setup-pstack` whenever default model assignments change to refresh old defaults while keeping custom overrides. |
+| Claude Code | Run `/plugin marketplace add cursor/plugins` and `/plugin install pstack@cursor-plugins` (or use `qiwihui/pstack-all` / `npx pstack-all --only claude --yes`) | Namespaced `/pstack:<name>` (such as `/pstack:poteto-mode`, `/pstack:setup-pstack`) | `~/.claude/rules/pstack-models.md` (`pstack-all` also reads `.claude/pstack-models.md`) | Follows Claude Code plugin and rule paths (see `docs/harness/claude-code.md`) | Third-party marketplaces leave auto-update off by default. Open `/plugin`, select `cursor-plugins` under **Marketplaces**, and choose **enable auto-update**, or run `claude plugin update pstack@cursor-plugins` (or `npx pstack-all --only claude --yes`). |
+| Antigravity | Run `npx pstack-all --only agy --yes` (or `agy plugin install ./harness/pstack/antigravity` or `./scripts/install-antigravity.sh`); installs to `~/.gemini/config/plugins/pstack` or `.agents/plugins/pstack` | `/poteto-mode` (no plugin prefix) | `~/.gemini/config/pstack-models.md` (falls back to `~/.gemini/config/rules/pstack-models.md`, requires `trigger: always_on`) | `.agents/skills/` (workspace), `~/.gemini/config/skills/` (global) | The `pstack-all` bundle removes top-level `agents/` and routes via `self` and `research` to avoid 4x custom-agent quota billing, and ships a `SessionStart` hook. Rerun `/setup-pstack` to verify `inherit`, `pro`, `flash`, or `flash_lite` tiers and start a new session. |
+| Codex | Run `codex plugin marketplace add qiwihui/pstack-all` and `codex plugin add pstack@pstack-all` (or `npx pstack-all --only codex --yes`) | `$pstack:<name>` or `/skills` | `${CODEX_HOME:-~/.codex}/pstack-models.md` | Uses `.agents/plugins/marketplace.json` and `harness/pstack/codex/` | Rerun `npx pstack-all --only codex --yes` or the Codex plugin updater; ships a `SessionStart` routing hook. |
+| GitHub Copilot (CLI and App) | Run `copilot plugin marketplace add qiwihui/pstack-all` and `copilot plugin install pstack@pstack-all` (or `npx pstack-all --only copilot --yes`) | Bare skill name or `/pstack:<name>` in CLI | `${COPILOT_HOME:-~/.copilot}/pstack-models.md` | Uses `.github/plugin/marketplace.json` and `harness/pstack/copilot/` | Rerun `npx pstack-all --only copilot --yes` or the Copilot plugin updater; ships a `SessionStart` routing hook. |
+| Shared `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent) | Run `npx pstack-all --only skills --yes` (add `--workspace <dir>` for repo-local install) | Invoke `poteto-mode` or individual skill names explicitly | No standalone rule file; add standing instructions in `AGENTS.md` or `GEMINI.md` | `~/.agents/skills/` (global) or `<workspace>/.agents/skills/` | Symlinks each skill directory with no `SessionStart` hook; rerun `npx pstack-all --only skills --yes` to refresh. |
 
 ## Where to go next
 

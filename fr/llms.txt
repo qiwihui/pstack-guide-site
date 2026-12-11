@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [Offrir un café](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 Playbooks intégrés**: Listes de contrôle pour correctifs, refactorisation et PR
 - **36 + 2 Skills & Agents**: /architect, /tdd, /arena, /interrogate et poteto-agent
 - **24 Principes**: Garde-fous chargés à la demande avec phrases de recadrage
-- **3 Plateformes hôtes**: Compatible Cursor, Claude Code et Antigravity
+- **6+ Plateformes hôtes**: Cursor & Claude Code natifs, plus Antigravity, Codex, Copilot & ~/.agents/skills/ via pstack-all
 
 ## Key Commands
 
@@ -69,7 +70,7 @@
 ## Questions fréquentes (FAQ)
 
 - **Qu’est-ce que pstack et quel problème résout-il ?** pstack (documenté ici pour la v0.15.51) est un plugin d’ingénierie IA centré sur /poteto-mode avec 22 Playbooks, 36 Skills, 2 Agents et 24 Principes, transformant le prompt ad hoc en flux reproductible et vérifié.
-- **Quels outils de développement IA prennent en charge pstack ?** Il fonctionne dans Cursor (/add-plugin pstack, ~/.cursor/rules/pstack-models.mdc), Claude Code (/plugin install pstack@cursor-plugins avec préfixe /pstack:*, ~/.claude/rules/pstack-models.md) et Antigravity (~/.gemini/config/plugins/pstack, ~/.gemini/config/rules/pstack-models.md).
+- **Quels outils de développement IA prennent en charge pstack ?** Cursor (/add-plugin pstack) et Claude Code (/plugin install pstack@cursor-plugins) nativement, ainsi qu’Antigravity (sans facturation 4x), Codex, GitHub Copilot et ~/.agents/skills/ (Gemini CLI, etc.) avec hooks SessionStart via qiwihui/pstack-all (npx pstack-all).
 - **Comment /poteto-mode évite-t-il de saturer la fenêtre de contexte ?** /poteto-mode agit comme un routeur léger : il sélectionne 1 des 22 Playbooks, charge les Skills et Principes à la demande et délègue analyses lourdes et éditions aux sous-agents isolés poteto-agent.
 - **En quoi pstack diffère-t-il de /grill-me, Superpowers, gstack ou Spec Kit ?** pstack se concentre sur le routage par Playbook, la vérification sur environnement réel, les revues /arena, /swarm et /interrogate, et les garde-fous inscrits dans le dépôt, en complément d’outils de spécification.
 - **Comment maîtriser les coûts en tokens et les budgets de modèles ?** Exécutez /setup-pstack pour choisir un budget large, medium ou small, attribuez des modèles rapides aux swarm workers, réduisez les panels et évitez /poteto-mode sur les micro-retouches.

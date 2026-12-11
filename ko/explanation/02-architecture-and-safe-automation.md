@@ -50,7 +50,9 @@ handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
 | 서브에이전트 및 격리 | `Task`, `poteto-agent`, `environment: "cloud"` | Claude Code 어댑터로 매핑 | `invoke_subagent`, `self`/`research`/`poteto-agent`, `Workspace: "branch"` 또는 `"share"` |
 | 호스트 전용 기능 | 네이티브 `/loop`, Bugbot, Automations | 한 줄 건너뜀 안내 출력 후 계속 진행 | Automations 또는 부재한 Bugbot 점검에 대해 `Skipped in Antigravity:` 출력, PR에는 `gh` 사용 |
 
-명시적 성능 저하(graceful degradation) 덕분에 하나의 엔지니어링 프로세스가 세 호스트 모두에서 작동합니다. 네이티브 대응 기능이 있는 항목(예: Antigravity의 `gh pr create`와 독립 역할 프롬프트 기반 리뷰 에이전트)은 깔끔하게 매핑되고, 엄격히 호스트 종속적인 단계는 워크플로를 멈추지 않고 투명하게 건너뜁니다.
+명시적 성능 저하(graceful degradation) 덕분에 하나의 엔지니어링 프로세스가 여러 호스트에서 안정적으로 작동합니다. 네이티브 대응 기능이 있는 항목(예: Antigravity의 `gh pr create`와 독립 역할 프롬프트 기반 리뷰 에이전트)은 깔끔하게 매핑되고, 엄격히 호스트 종속적인 단계는 워크플로를 멈추지 않고 투명하게 건너뜁니다.
+
+이 워크플로를 수정 없이 더 많은 에이전트 런타임으로 확장하기 위해, 보조 프로젝트 [`pstack-all`](https://github.com/qiwihui/pstack-all)은 업스트림 `pstack/`(60개 스킬과 2개 에이전트)을 그대로 미러링하고 독립 어댑터로 `claude-code`, `antigravity`, `codex`, `copilot`, 공유 `~/.agents/skills/`(`skills`) 다섯 가지 배포 번들을 생성합니다. 훅을 지원하는 하네스에는 `poteto-mode` 라우팅 지침을 주입하고 POSIX `awk`로 모델 테이블 오버라이드를 검증하는 `SessionStart` 스크립트가 번들됩니다. Antigravity는 플러그인 `agents/` 디렉터리에 대해 일반 할당량의 4배 비율로 과금하므로, Antigravity 번들은 최상위 `agents/`를 제거하고 에이전트 프롬프트를 `references/agents/`로 옮겨 내장 `self`와 `research`를 통해 라우팅합니다.
 
 ## 지속 가능한 기억으로서의 코드베이스와 안전한 자동화 4단계
 

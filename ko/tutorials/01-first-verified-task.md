@@ -17,10 +17,19 @@ AI를 사용해 처음 코드를 작성할 때, 에이전트가 파일만 수정
 
 ## 1단계: `pstack` 플러그인 설치하기
 
-사용 중인 호스트 도구에 맞는 설치 절차를 선택하세요. 코드 정리 도구나 터미널 및 UI 제어 도구(`/deslop`, `control-cli`, `control-ui`)도 함께 사용하려면, 설치를 마친 뒤 보조 플러그인인 `cursor-team-kit`을 추가로 설치할 수 있습니다.
+사용 중인 호스트 도구에 맞는 설치 절차를 선택하세요. Antigravity, Codex, GitHub Copilot, Gemini CLI를 사용하거나 여러 에이전트에 한 번에 배포하려면 의존성 없는 크로스 호스트 설치 도구인 [`pstack-all`](https://github.com/qiwihui/pstack-all)(Node >= 20)을 사용할 수 있습니다. 코드 정리 도구나 터미널 및 UI 제어 도구(`/deslop`, `control-cli`, `control-ui`)도 함께 사용하려면, 설치를 마친 뒤 보조 플러그인인 `cursor-team-kit`을 추가로 설치할 수 있습니다.
 
-- **Cursor**: 채팅 입력창에 `/add-plugin pstack`을 입력하고 Enter 키를 눌러 설치합니다.
-- **Claude Code**: 다음 두 명령을 순서대로 실행해 마켓플레이스를 추가하고 플러그인을 설치합니다.
+- **원스텝 크로스 에이전트 설치(멀티 에이전트 환경 권장)**: npm의 [`pstack-all`](https://github.com/qiwihui/pstack-all)을 통해 업스트림 60개 스킬과 어댑팅된 `SessionStart` 자동 라우팅 훅을 각 런타임에 배포합니다. Codex가 네이티브 플러그인과 공유 디렉터리 버전을 중복 로드하지 않도록 `--yes`는 기본적으로 `skills`(`~/.agents/skills/`)를 제외합니다:
+
+```bash
+npx pstack-all                  # 감지된 호스트용 대화형 선택기
+npx pstack-all --list           # 지원 하네스 및 로컬 CLI 감지 상태 표시
+npx pstack-all --yes            # 감지된 모든 호스트 CLI에 자동 설치
+npx pstack-all --only agy --yes # Antigravity 번들만 설치
+```
+
+- **Cursor**: 채팅 입력창에 `/add-plugin pstack`을 입력하고 Enter 키를 눌러 설치하거나, `qiwihui/pstack-all`을 플러그인 마켓플레이스로 등록합니다.
+- **Claude Code**: 아래 공식 마켓플레이스로 설치하거나, `SessionStart` 자동 라우팅 훅을 포함하려면 [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all)(`/plugin marketplace add qiwihui/pstack-all` 후 `/plugin install pstack@pstack-all`)로 설치할 수 있습니다:
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -29,7 +38,10 @@ AI를 사용해 처음 코드를 작성할 때, 에이전트가 파일만 수정
 
 Claude Code에서는 플러그인 명령에 접두사가 붙습니다. `/setup-pstack` 대신 `/pstack:setup-pstack`을, `/poteto-mode` 대신 `/pstack:poteto-mode`를 입력하세요. 또한 Claude Code는 기본적으로 서드파티 마켓플레이스의 자동 업데이트가 꺼져 있습니다. `/plugin`을 실행해 **marketplaces** 탭을 열고 `cursor-plugins`를 선택한 뒤 **enable auto-update**를 켜세요. `claude plugin update pstack@cursor-plugins` 명령으로 수동 업데이트할 수도 있습니다.
 
-- **Antigravity**: 플러그인은 전역 디렉터리 `~/.gemini/config/plugins/pstack` 또는 워크스페이스 디렉터리 `.agents/plugins/pstack`에 위치합니다. 설치 후 별도 접두사 없이 채팅창에 `/setup-pstack`이나 `/poteto-mode`를 바로 입력하면 됩니다.
+- **Antigravity**: `npx pstack-all --only agy --yes`(또는 `agy plugin install ./harness/pstack/antigravity`, `./scripts/install-antigravity.sh`)로 설치하는 것을 권장합니다. 이 번들은 Antigravity의 커스텀 에이전트 4배 할당량 과금을 피하기 위해 최상위 `agents/`를 제거하고 내장 `self`와 `research`로 서브에이전트를 라우팅하며, `SessionStart` 라우팅 훅을 포함합니다. 플러그인 디렉터리는 전역 `~/.gemini/config/plugins/pstack` 또는 워크스페이스 `.agents/plugins/pstack`에 위치하며, 설치 후 별도 접두사 없이 `/setup-pstack`이나 `/poteto-mode`를 바로 입력하면 됩니다.
+- **Codex**: `codex plugin marketplace add qiwihui/pstack-all` 후 `codex plugin add pstack@pstack-all`을 실행하거나 `npx pstack-all --only codex --yes`로 설치합니다. 세션에서 `$pstack:<name>` 또는 `/skills`로 스킬을 호출합니다.
+- **GitHub Copilot (CLI 및 App)**: `copilot plugin marketplace add qiwihui/pstack-all` 후 `copilot plugin install pstack@pstack-all`을 실행하거나 `npx pstack-all --only copilot --yes`로 설치합니다. 스킬 이름 그대로 또는 CLI에서 `/pstack:<name>`으로 호출합니다.
+- **공유 `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent 등)**: `npx pstack-all --only skills --yes`를 실행합니다(저장소 로컬 설치는 `--workspace <dir>` 추가). 이 대상에는 `SessionStart` 훅이 없으므로 `poteto-mode`를 명시적으로 호출하거나 `AGENTS.md` 또는 `GEMINI.md`에 상시 지침을 추가하세요.
 
 ## 2단계: `/setup-pstack` 실행으로 모델 및 추론 예산 설정하기
 
@@ -40,7 +52,7 @@ Claude Code에서는 플러그인 명령에 접두사가 붙습니다. `/setup-p
 - **추론 예산**: 모델이 코드나 결론을 출력하기 전에 거치는 추론 단계 수를 정합니다. 예산이 높을수록 판단이 안정적이지만 시간이 더 오래 걸리고 토큰을 더 많이 소모합니다. `/setup-pstack`은 `large`(내장 기본값과 같은 `xhigh` 추론에 매핑), `medium`(한 단계 낮춘 `high`), `small`(두 단계 낮춘 `medium`)의 세 가지 티어를 제공합니다. 처음 실행할 때는 `large` 또는 `medium`으로 시작하는 것이 좋습니다.
 - **역할 할당**: `pstack`은 모든 작업에 동일한 설정을 쓰지 않습니다. 작업을 네 개의 역할 그룹으로 나눕니다: 코드를 작성하고 결함을 수정하는 실행 역할(`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`), 설명과 의사결정을 맡는 `judgment and prose`, 반복적인 기계적 수정이나 점검을 수행하는 `swarm workers`, 그리고 여러 모델이 결과를 비교하거나 감사하는 리뷰 패널(`arena runners`, `arena cross-judge pool`, `interrogate reviewers`)입니다.
 
-설정 파일 경로와 문법은 호스트 도구마다 다릅니다. Cursor는 `~/.cursor/rules/pstack-models.mdc`에 `alwaysApply: true`를 포함해 작성하며, 명시적 모델 이름이나 현재 채팅 모델을 따르는 `inherit-parent` 또는 `auto`를 사용합니다. Claude Code는 `~/.claude/rules/pstack-models.md`를 작성합니다. Antigravity는 `~/.gemini/config/rules/pstack-models.md`에 `trigger: always_on` 헤더를 포함해 작성하며, `inherit`, `pro`, `flash`, `flash_lite`의 네 가지 티어 값을 사용합니다.
+설정 파일 경로와 문법은 호스트 도구마다 다릅니다. Cursor는 `~/.cursor/rules/pstack-models.mdc`에 `alwaysApply: true`를 포함해 작성하며, 명시적 모델 이름이나 현재 채팅 모델을 따르는 `inherit-parent` 또는 `auto`를 사용합니다. Claude Code는 `~/.claude/rules/pstack-models.md`를 작성합니다(`pstack-all`은 `.claude/pstack-models.md` 및 `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md`도 함께 지원합니다). Antigravity는 `~/.gemini/config/rules/pstack-models.md`에 `trigger: always_on` 헤더를 포함해 작성하며(`pstack-all`은 `~/.gemini/config/pstack-models.md`를 우선 읽고 해당 규칙 경로로 폴백), `inherit`, `pro`, `flash`, `flash_lite`의 네 가지 티어 값만 사용합니다. `pstack-all` 환경에서 Codex는 `${CODEX_HOME:-~/.codex}/pstack-models.md`를, GitHub Copilot은 `${COPILOT_HOME:-~/.copilot}/pstack-models.md`를 읽습니다.
 
 **실행 후 진행되는 과정**:
 

@@ -67,14 +67,16 @@ handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 | 夜間実行が動き続けたのに何も完了しなかった | `/loop` に合否チェックではなく時間長を指定していた | タイマー目標を、コマンドで検証可能な完了述語（テスト全通過かつレガシー呼び出し元ゼロなど）に置き換えます。 |
 | ビルドが通っただけで成功を主張した | `prove-it-works` 原則に違反している | `prove-it-works を適用し、実際のコマンド出力、ライブフロー、または保存された状態を見せてください。` と返信します。 |
 | サブエージェントのタイムアウトやクォータ枯渇 | 大きすぎるシャード分割、または最上位モデル枠の枯渇 | `/swarm` をより小さなシャードに分割するか、下位ティアで `/setup-pstack` を再実行するか、単一ステップを再試行する前に残クォータを確認します。 |
+| Antigravity のクォータが 4 倍で消費される | プラグイン最上位の `agents/` が 4 倍のカスタムエージェント課金を発火させている | [`pstack-all`](https://github.com/qiwihui/pstack-all)（`npx pstack-all --only agy --yes`）経由で導入してください。最上位の `agents/` を除き、組み込みの `self` と `research` でルーティングします。 |
+| `pstack-all` の `SessionStart` ルーティング注入を無効にしたい | Hook 対応バンドルはセッション開始時にデフォルトでルーティング指示を注入する | モデル表に `session hook: off` を追記するか、環境変数 `PSTACK_SESSION_HOOK=off` を設定します（検証済みのロール上書きは維持されます）。 |
 
 ## アップグレードと移行時の確認事項
 
 プラグインを更新した後は、次の4つの簡易チェックを実行してローカル設定が最新リリースと一致していることを確認してください。
 
-1. **インストール済みバージョンの確認**: `plugin.json`（Antigravity では `.antigravity-plugin/plugin.json`）を確認し、`v0.15.51` であることを確かめます。Claude Code ではサードパーティマーケットプレイスの自動更新がデフォルトで無効になっているため、自動更新を有効にするか `/plugin` マーケットプレイスタブから更新を実行します。
+1. **インストール済みバージョンの確認**: `plugin.json`（Antigravity では `.antigravity-plugin/plugin.json`）を確認し、`v0.15.51` であることを確かめます。Claude Code ではサードパーティマーケットプレイスの自動更新がデフォルトで無効になっているため、自動更新を有効にするか `/plugin` マーケットプレイスタブから更新を実行します。[`pstack-all`](https://github.com/qiwihui/pstack-all) で管理しているマルチエージェント環境は、`npx pstack-all --yes`（または `--only <ids>`）を再実行して更新を同期できます。
 2. **レガシールール移行のため `/setup-pstack` を再実行する**: 旧来の `# budget: unlimited` 行は自動的に `large` へ移行されます（どのロールも `xhigh` を超えて実行されません）。`# defaults: 3` 以前のデフォルト記述や廃止されたロール行は整理され、意図的な上書き設定はそのまま保持されます。
-3. **ホストアダプターのルールパスを確認する**: Cursor は `~/.cursor/rules/pstack-models.mdc`（`alwaysApply: true`）、Claude Code は `~/.claude/rules/pstack-models.md`、Antigravity は `~/.gemini/config/rules/pstack-models.md`（`trigger: always_on` と、Cursor スラッグではない4つのティア列挙値 `inherit`、`pro`、`flash`、`flash_lite` のみを使用）を読み込みます。
+3. **ホストアダプターのルールパスを確認する**: Cursor は `~/.cursor/rules/pstack-models.mdc`（`alwaysApply: true`）、Claude Code は `~/.claude/rules/pstack-models.md`（`pstack-all` は `.claude/pstack-models.md` も参照）、Antigravity は `~/.gemini/config/rules/pstack-models.md`（`trigger: always_on` と、Cursor スラッグではない `inherit`、`pro`、`flash`、`flash_lite` のみを使用、`pstack-all` は `~/.gemini/config/pstack-models.md` を優先参照）を読み込みます。`pstack-all` 経由の Codex と GitHub Copilot は、それぞれ `${CODEX_HOME:-~/.codex}/pstack-models.md` と `${COPILOT_HOME:-~/.copilot}/pstack-models.md` を参照します。
 4. **新しいセッションを開いて検証する**: ルールを書き換えた後に新しいチャットを開始し、実作業を始める前に `/poteto-help` で1回動作確認を行います。
 
 ## 次のステップ

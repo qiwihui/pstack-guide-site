@@ -67,14 +67,16 @@ When a run goes wrong or a host setup misbehaves, match the symptom in this FAQ:
 | An overnight run stayed busy but finished nothing | `/loop` was given a duration instead of a pass/fail check | Replace the timer goal with a command-checkable finish predicate (such as green tests and zero legacy callers). |
 | The reply claimed success from a green build alone | Violated the `prove-it-works` principle | Reply: `Apply prove-it-works and show me the real command output, live flow, or stored state.` |
 | Subagent timeout or quota exhaustion | Oversized shards or exhausted top-tier model quota | Split `/swarm` into smaller shards, rerun `/setup-pstack` on a lower tier, or check remaining quota before retrying the single step. |
+| Antigravity consumes quota at a 4x rate | Top-level `agents/` in a plugin triggers 4x custom-agent quota billing | Install via [`pstack-all`](https://github.com/qiwihui/pstack-all) (`npx pstack-all --only agy --yes`), which omits top-level `agents/` and routes subagents through built-in `self` and `research`. |
+| Want to disable `pstack-all` `SessionStart` routing injection | Hook-enabled bundles inject routing instructions on session start by default | Add `session hook: off` to your model sheet or set `PSTACK_SESSION_HOOK=off` (validated role overrides still apply). |
 
 ## Upgrade and migration notes
 
 After updating the plugin, run four quick checks to confirm your local configuration matches the current release:
 
-1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.51`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab.
+1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.51`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab. For multi-agent installs managed by [`pstack-all`](https://github.com/qiwihui/pstack-all), rerun `npx pstack-all --yes` (or `--only <ids>`) to sync updates.
 2. **Rerun `/setup-pstack` to migrate legacy rules**: Legacy `# budget: unlimited` lines migrate automatically to `large` (no role runs above `xhigh`). Pre-`# defaults: 3` default entries and retired role lines are cleaned up while your intentional overrides stay intact.
-3. **Verify host adapter rule paths**: Cursor reads `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code reads `~/.claude/rules/pstack-models.md`, and Antigravity reads `~/.gemini/config/rules/pstack-models.md` (with `trigger: always_on` and only the four tier enums `inherit`, `pro`, `flash`, `flash_lite`, never Cursor slugs).
+3. **Verify host adapter rule paths**: Cursor reads `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code reads `~/.claude/rules/pstack-models.md` (`pstack-all` also checks `.claude/pstack-models.md`), and Antigravity reads `~/.gemini/config/rules/pstack-models.md` (with `trigger: always_on` and only `inherit`, `pro`, `flash`, `flash_lite`, never Cursor slugs; `pstack-all` checks `~/.gemini/config/pstack-models.md` first). Codex and GitHub Copilot under `pstack-all` read `${CODEX_HOME:-~/.codex}/pstack-models.md` and `${COPILOT_HOME:-~/.copilot}/pstack-models.md`.
 4. **Open a fresh session to verify**: Start a new chat after rewriting the rule and send one `/poteto-help` check before launching real work.
 
 ## Where to go next

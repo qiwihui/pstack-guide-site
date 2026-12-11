@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [Buy me a coffee](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 Built-in Playbooks**: Task checklists routed by /poteto-mode
 - **36 + 2 Skills & Agents**: /architect, /tdd, /arena, /interrogate, poteto-agent
 - **24 Principles**: Lazy-loaded guardrails with copy-ready steering prompts
-- **3 Host Platforms**: Supports Cursor, Claude Code, and Antigravity
+- **6+ Supported Hosts**: Cursor & Claude Code native; Antigravity, Codex, Copilot & ~/.agents/skills/ via pstack-all
 
 ## Key Commands
 
@@ -70,11 +71,12 @@
 
 - [pstack for Cursor: Install, Custom Mode, Model Rules, and Skills (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-cursor.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-cursor.html)): pstack was originally built inside Cursor (v0.15.51) to turn single-agent chats into a structured engineering workflow backed by 22 Playbooks, 36 pstack…
 - [pstack for Claude Code: Install, /pstack:* Commands, and Setup (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-claude-code.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-claude-code.html)): pstack (v0.15.51) runs inside Anthropic Claude Code through the official cursor/plugins marketplace and the docs/harness/claude-code.md adapter tree…
+- [pstack-all: Install pstack Skills on Antigravity, Codex, Copilot, and Other Agents (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-all.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-all.html)): pstack-all mirrors upstream cursor/plugins/pstack (v0.15.51, 60 Skills and 2 Agents) with zero source modifications, and generates multi-harness plugin…
 
 ## Frequently Asked Questions
 
 - **What is pstack and what problem does it solve?** pstack is an AI engineering plugin anchored on /poteto-mode (documented here against v0.15.51). With 22 Playbooks, 36 Skills, 2 Agents, and 24 Principles, it turns ad-hoc prompting into a reproduce-first, runtime-verified workflow.
-- **Which AI coding tools support pstack?** pstack runs on Cursor (/add-plugin pstack with ~/.cursor/rules/pstack-models.mdc), Claude Code (/plugin install pstack@cursor-plugins with /pstack:* commands and ~/.claude/rules/pstack-models.md), and Antigravity (~/.gemini/config/plugins/pstack and ~/.gemini/config/rules/pstack-models.md).
+- **Which AI coding tools support pstack?** pstack runs natively on Cursor (/add-plugin pstack) and Claude Code (/plugin install pstack@cursor-plugins). Through qiwihui/pstack-all (npx pstack-all), it also deploys with SessionStart hooks to Antigravity (4x quota billing avoided), Codex, GitHub Copilot, and shared ~/.agents/skills/ (Gemini CLI, DeepSeek Harness, Prime Agent).
 - **How does /poteto-mode work without bloating the context window?** /poteto-mode acts as a thin router: it matches 1 of 22 Playbooks per task, lazy-loads only the Skills and Principles each step triggers, and isolates heavy scans, trace parsing, and edits inside poteto-agent subagents.
 - **How is pstack different from /grill-me, Superpowers, gstack, or Spec Kit?** pstack focuses on execution-time Playbook routing, same-surface runtime verification, /arena /swarm /interrogate multi-model panels, and repo-encoded guardrails. It pairs well with upfront spec tools such as /grill-me or Spec Kit.
 - **How do I control token usage and model budgets in pstack?** Run /setup-pstack to select large, medium, or small reasoning budgets, assign fast models to swarm workers, trim arena/interrogate reviewer lists, and skip /poteto-mode for trivial one-line edits or quick Q&A.

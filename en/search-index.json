@@ -238,5 +238,13 @@
     "isArticle": false,
     "headings": "Step 1: add the marketplace and install pstack Step 2: enable automatic updates for third-party marketplaces Step 3: use /pstack:* commands and configure ~/.claude/rules/pstack-models.md Step 4: Claude Code vs Cursor feature parity Step 5: run your first verified task with /pstack:poteto-mode Common Claude Code setup issues Where to go next Frequently Asked Questions",
     "excerpt": "pstack for Claude Code: Install, /pstack:* Commands, and Setup (v0.15.51) pstack (v0.15.51) runs inside Anthropic Claude Code through the official cursor/plugins marketplace and the docs/harness/claude-code.md adapter tr"
+  },
+  {
+    "title": "pstack-all (Multi-Agent)",
+    "section": "Host Setup Guides",
+    "url": "guides/pstack-all.html",
+    "isArticle": false,
+    "headings": "Step 1: install across detected agents with npx pstack-all Step 2: per-agent installation and invocation Step 3: SessionStart routing hook and model sheets Step 4: runtime verification status Where to go next Frequently Asked Questions",
+    "excerpt": "pstack-all: Install pstack Skills on Antigravity, Codex, Copilot, and Other Agents (v0.15.51) pstack-all mirrors upstream cursor/plugins/pstack (v0.15.51, 60 Skills and 2 Agents) with zero source modifications, and gener"
   }
 ]

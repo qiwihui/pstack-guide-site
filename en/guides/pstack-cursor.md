@@ -55,7 +55,7 @@ Unlike cross-host adapters, Cursor is the baseline platform for `pstack` and sup
 | `/loop` command | Paired with `/poteto-mode` `autonomous-run` Playbook | Re-runs verification and fix iterations toward explicit finish predicates for hours without manual nudges. |
 | Bugbot & Cursor Automations (`benny`) | Automated PR checks and Slack bug-triage webhook routines | Triage incoming reports, reproduce failures, and gate merges alongside the `babysit` and `shipping` Playbooks. |
 
-For cross-host differences when teammates run Claude Code or Antigravity on the same repo, see [Specialized reference, cross-host setup, and glossary](../reference/04-specialized-reference-and-glossary.md).
+For cross-host differences when teammates run Claude Code, Antigravity, Codex, GitHub Copilot, or shared `~/.agents/skills/` via [`pstack-all`](https://github.com/qiwihui/pstack-all) on the same repo, see [pstack-all multi-agent setup](./pstack-all.md) and [Specialized reference, cross-host setup, and glossary](../reference/04-specialized-reference-and-glossary.md).
 
 ## Step 5: core pstack skills to use in Cursor
 
@@ -86,4 +86,5 @@ Every Playbook pulls from the full catalog of [pstack skills](../reference/02-sk
 - Walk through a real `/setup-pstack` and `/poteto-mode` run step by step in [Quickstart: install, configure, and run your first verified task](../tutorials/01-first-verified-task.md).
 - Browse all 36 commands and 2 built-in subagents in [pstack skills: all 36 Skills and 2 built-in Agents](../reference/02-skills-reference.md).
 - Setting up Claude Code alongside Cursor? Read [pstack for Claude Code](./pstack-claude-code.md).
+- Installing across Antigravity, Codex, GitHub Copilot, or shared `~/.agents/skills/`? Read [pstack-all multi-agent setup](./pstack-all.md).
 - Tune token budgets and exit conditions in [Cost boundaries, upgrades, and troubleshooting FAQ](../how-to/14-cost-boundaries-and-troubleshooting.md).

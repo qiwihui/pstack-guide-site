@@ -17,10 +17,19 @@ handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 
 ## 第一步：安裝 `pstack` 外掛
 
-根據你使用的宿主工具選擇對應的安裝方式。如果你希望順手補齊去味清理和終端機與介面控制能力（`/deslop`、`control-cli`、`control-ui`），可以在裝好後按需求加裝配套外掛 `cursor-team-kit`。
+根據你使用的宿主工具選擇對應的安裝方式。如果你使用 Antigravity、Codex、GitHub Copilot、Gemini CLI 或需要在多個 Agent 之間一鍵分發，可以直接使用跨宿主零相依安裝器 [`pstack-all`](https://github.com/qiwihui/pstack-all)（Node >= 20）。如果你希望順手補齊去味清理和終端機與介面控制能力（`/deslop`、`control-cli`、`control-ui`），可以在裝好後按需求加裝配套外掛 `cursor-team-kit`。
 
-- **Cursor**：在對話框輸入 `/add-plugin pstack` 按下 Enter 即可完成安裝。
-- **Claude Code**：依序執行下面兩條命令新增市集並安裝外掛：
+- **一鍵跨宿主安裝（推薦多 Agent 使用者）**：透過 npm 上的 [`pstack-all`](https://github.com/qiwihui/pstack-all) 把上游 60 個 Skill 與適配好的 `SessionStart` 自動路由 Hook 分發到各執行端。`--yes` 預設跳過 `skills`（`~/.agents/skills/`），避免 Codex 同時載入外掛版與共享目錄版導致重複：
+
+```bash
+npx pstack-all                  # 互動式選擇已安裝的宿主工具
+npx pstack-all --list           # 查看支援的宿主與本機 CLI 偵測狀態
+npx pstack-all --yes            # 自動安裝到偵測到的各宿主 CLI
+npx pstack-all --only agy --yes # 僅安裝 Antigravity 適配包
+```
+
+- **Cursor**：在對話框輸入 `/add-plugin pstack` 按下 Enter 即可完成安裝，或將 `qiwihui/pstack-all` 新增為外掛市集。
+- **Claude Code**：可透過官方市集安裝，也可透過 [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all) 安裝以獲得 `SessionStart` 自動路由 Hook（支援 `/plugin marketplace add qiwihui/pstack-all` 與 `/plugin install pstack@pstack-all`）：
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -29,7 +38,10 @@ handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 
 在 Claude Code 中外掛命令會自動帶上前綴，例如 `/setup-pstack` 要寫成 `/pstack:setup-pstack`，`/poteto-mode` 要寫成 `/pstack:poteto-mode`。另外，Claude Code 預設關閉第三方外掛市集的自動更新，你可以執行 `/plugin` 開啟 **marketplaces** 分頁，選取 `cursor-plugins` 開啟 **enable auto-update**，或手動執行 `claude plugin update pstack@cursor-plugins` 升級。
 
-- **Antigravity**：外掛預設位於全域目錄 `~/.gemini/config/plugins/pstack` 或工作區目錄 `.agents/plugins/pstack`。安裝後無需加前綴，直接在對話裡輸入 `/setup-pstack` 或 `/poteto-mode` 即可呼叫。
+- **Antigravity**：推薦使用 `npx pstack-all --only agy --yes`（或直接安裝 `./harness/pstack/antigravity` / `./scripts/install-antigravity.sh`）。該適配包會移除頂層 `agents/` 並改由內建 `self` 與 `research` 路由，避開 Antigravity 對外掛自訂 Agent 的 4 倍配額計費，同時附帶 `SessionStart` 路由 Hook；外掛目錄仍位於全域 `~/.gemini/config/plugins/pstack` 或工作區 `.agents/plugins/pstack`，安裝後直接輸入 `/setup-pstack` 或 `/poteto-mode`（無需前綴）。
+- **Codex**：透過 `codex plugin marketplace add qiwihui/pstack-all` 與 `codex plugin add pstack@pstack-all`（或 `npx pstack-all --only codex --yes`）安裝，在工作階段中使用 `$pstack:<name>` 或 `/skills` 呼叫技能。
+- **GitHub Copilot（CLI 與 App）**：透過 `copilot plugin marketplace add qiwihui/pstack-all` 與 `copilot plugin install pstack@pstack-all`（或 `npx pstack-all --only copilot --yes`）安裝，使用裸名或 `/pstack:<name>` 呼叫技能。
+- **共享 `~/.agents/skills/`（Gemini CLI、DeepSeek Harness、Prime Agent 等）**：執行 `npx pstack-all --only skills --yes`（加 `--workspace <dir>` 可裝入工作區 `.agents/skills/`）。該目錄沒有 `SessionStart` Hook，需要顯式呼叫 `poteto-mode` 或在 `AGENTS.md` / `GEMINI.md` 中寫入固定引導。
 
 ## 第二步：執行 `/setup-pstack` 設定模型與推理預算
 
@@ -40,7 +52,7 @@ handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 - **推理預算（Reasoning Budget）**：指模型在輸出程式碼或結論前願意花多少深度思考步驟，預算越高通常判斷越穩，但耗時與消耗也相對增加。`/setup-pstack` 提供三檔選擇：`large`（對應 `xhigh` 深度推理，與內建預設一致）、`medium`（整體下調一檔至 `high`）、`small`（下調兩檔至 `medium`）。新手初次體驗可先選 `large` 或 `medium`。
 - **角色分工**：`pstack` 不會用同一套設定應付所有工作，而是按職責拆成四類角色：負責寫程式碼與修缺陷的執行角色（`feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb`）；負責寫說明與做判斷的 `judgment and prose`；負責批次機械改寫或驗證的 `swarm workers`；以及多模型同台對比或互審的評審面板（`arena runners`、`arena cross-judge pool`、`interrogate reviewers`）。
 
-不同宿主平台的設定檔路徑與寫法略有差異：Cursor 會寫入 `~/.cursor/rules/pstack-models.mdc`（開啟 `alwaysApply: true`，填寫具體模型名稱或使用 `inherit-parent` 與 `auto` 跟隨目前對話模型）；Claude Code 會寫入 `~/.claude/rules/pstack-models.md`；Antigravity 會寫入 `~/.gemini/config/rules/pstack-models.md`（必須帶 `trigger: always_on` 標頭資訊），並且使用 `inherit`、`pro`、`flash`、`flash_lite` 四檔層級列舉。
+不同宿主平台的設定檔路徑與寫法略有差異：Cursor 寫入 `~/.cursor/rules/pstack-models.mdc`（開啟 `alwaysApply: true`，填寫具體模型名稱或使用 `inherit-parent` 與 `auto` 跟隨目前對話模型）；Claude Code 寫入 `~/.claude/rules/pstack-models.md`（`pstack-all` 同時支援 `.claude/pstack-models.md` 與 `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md`）；Antigravity 寫入 `~/.gemini/config/rules/pstack-models.md`（必須帶 `trigger: always_on` 標頭資訊，`pstack-all` 優先讀取 `~/.gemini/config/pstack-models.md` 並向下相容該路徑），且只用 `inherit`、`pro`、`flash`、`flash_lite` 四檔列舉；Codex 與 GitHub Copilot 經 `pstack-all` 分別讀取 `${CODEX_HOME:-~/.codex}/pstack-models.md` 與 `${COPILOT_HOME:-~/.copilot}/pstack-models.md`。
 
 **送出後你會看到什麼**：
 

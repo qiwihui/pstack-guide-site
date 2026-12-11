@@ -1447,6 +1447,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-claude-code.html" />
   </url>
   <url>
+    <loc>https://pstack.qiwihui.com/en/guides/pstack-all.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack-all: Install pstack Skills on Antigravity, Codex, Copilot, and Other Agents (v0.15.51)</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/guides/pstack-all.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/guides/pstack-all.html" />
+  </url>
+  <url>
     <loc>https://pstack.qiwihui.com/en/</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>

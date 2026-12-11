@@ -67,14 +67,16 @@ handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 | 過夜任務忙活很久卻沒有交付物 | `/loop` 只給了時長，沒有可判定真假的完成條件 | 改為可執行指令判定的驗收斷言（如測試全綠且舊呼叫清零）。 |
 | 回覆只拿「建置通過」宣稱修好 | 違背 `prove-it-works` 原則 | 直接回覆：「按 prove-it-works 原則，貼出真實指令、流程或資料回讀輸出。」 |
 | 子代理逾時或觸發配額耗盡 | 單次切片過大或高檔位模型額度觸頂 | 拆小 `/swarm` 切片，重跑 `/setup-pstack` 降檔，或檢查目前工作階段剩餘額度後重啟單步任務。 |
+| Antigravity 配額按 4 倍消耗 | 外掛頂層 `agents/` 觸發 4 倍自訂代理配額計費 | 改用 [`pstack-all`](https://github.com/qiwihui/pstack-all)（`npx pstack-all --only agy --yes`）安裝，該打包移除頂層 `agents/` 並改由內建 `self` 與 `research` 路由。 |
+| 想關閉 `pstack-all` 的自動路由 Hook | 支援 Hook 的端預設在工作階段啟動時注入 `SessionStart` 路由提示 | 在對應模型表加入 `session hook: off`，或設定環境變數 `PSTACK_SESSION_HOOK=off`（仍保留已校驗的角色覆蓋）。 |
 
 ## 升級與遷移注意點
 
 升級外掛後，按下面四步確認環境與規則檔案同步到最新規範：
 
-1. **核對目前版本**：查看外掛目錄下的 `plugin.json`（Antigravity 為 `.antigravity-plugin/plugin.json`），確認已更新到 `v0.15.51`。Claude Code 中第三方市場預設關閉自動更新，可在 `/plugin` 的市場頁開啟或手動更新。
+1. **核對目前版本**：查看外掛目錄下的 `plugin.json`（Antigravity 為 `.antigravity-plugin/plugin.json`），確認已更新到 `v0.15.51`。Claude Code 中第三方市場預設關閉自動更新，可在 `/plugin` 的市場頁開啟或手動更新；透過 [`pstack-all`](https://github.com/qiwihui/pstack-all) 安裝的多端環境可直接重跑 `npx pstack-all --yes`（或加 `--only <ids>`）同步升級。
 2. **重跑 `/setup-pstack` 完成舊規則遷移**：舊組態中的 `# budget: unlimited` 會在重跑時自動遷為 `large`（目前所有角色均以 `xhigh` 為上限）；早於 `# defaults: 3` 的舊預設項與已退役角色行也會被自動清理，同時保留你手工改動過的角色選擇。
-3. **核對各宿主規則路徑**：Cursor 寫入 `~/.cursor/rules/pstack-models.mdc`（含 `alwaysApply: true`），Claude Code 寫入 `~/.claude/rules/pstack-models.md`，Antigravity 寫入 `~/.gemini/config/rules/pstack-models.md`（含 `trigger: always_on` 且只用 `inherit`/`pro`/`flash`/`flash_lite` 四檔列舉，不寫 Cursor slug）。
+3. **核對各宿主規則路徑**：Cursor 寫入 `~/.cursor/rules/pstack-models.mdc`（含 `alwaysApply: true`）；Claude Code 寫入 `~/.claude/rules/pstack-models.md`（`pstack-all` 亦支援 `.claude/pstack-models.md`）；Antigravity 寫入 `~/.gemini/config/rules/pstack-models.md`（含 `trigger: always_on` 且只用 `inherit`/`pro`/`flash`/`flash_lite`，`pstack-all` 優先讀取 `~/.gemini/config/pstack-models.md`）；Codex 與 GitHub Copilot 分別讀取 `${CODEX_HOME:-~/.codex}/pstack-models.md` 與 `${COPILOT_HOME:-~/.copilot}/pstack-models.md`。
 4. **新開工作階段驗證生效**：規則重寫完成後新開工作階段，先發一則 `/poteto-help` 檢查模型組態狀態再啟動正式任務。
 
 ## 下一步讀什麼

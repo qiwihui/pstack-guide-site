@@ -181,7 +181,7 @@
     "url": "reference/04-specialized-reference-and-glossary.html",
     "isArticle": false,
     "headings": "TypeScript 16 条工程实践规则对照 /statechart 工具参数、Pele 与 Lean 4 速查 TLA+ 视图 API、预算上限与 Pele 渲染参数 Lean 4（v4.34.1）编译产出、视图可靠性与退出码 /make-bot-ui 控制页接线速查 全书术语表（Glossary） 跨宿主安装与升级速查表 下一步读什么",
-    "excerpt": "专项速查、跨宿主安装与全书术语表 本页汇总五个在实战中高频翻查的参考模块：/typescript-best-practices 的 16 条 TypeScript 工程规则对照、/statechart 的 TLA+ / Pele / Lean 4 参数与退出码速查、/make-bot-ui 的 Webhook 与 Tailscale 接线速查、全书核心术语表，以及 Cursor、Claude Code、Antigravity 三大宿主的"
+    "excerpt": "专项速查、跨宿主安装与全书术语表 本页汇总五个在实战中高频翻查的参考模块：/typescript-best-practices 的 16 条 TypeScript 工程规则对照、/statechart 的 TLA+ / Pele / Lean 4 参数与退出码速查、/make-bot-ui 的 Webhook 与 Tailscale 接线速查、全书核心术语表，以及覆盖 Cursor、Claude Code、Antigravity、Cod"
   },
   {
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",

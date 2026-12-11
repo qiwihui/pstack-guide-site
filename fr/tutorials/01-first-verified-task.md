@@ -17,10 +17,19 @@ Lorsque l'on débute avec l'IA pour écrire du code, celle-ci modifie souvent un
 
 ## Étape 1 : installer le plugin `pstack`
 
-Suivez les étapes d'installation adaptées à votre outil hôte. Si vous souhaitez également disposer d'outils de nettoyage et de contrôle du terminal ou de l'interface (`/deslop`, `control-cli`, `control-ui`), vous pourrez installer le plugin compagnon `cursor-team-kit` une fois terminé.
+Suivez les étapes d'installation adaptées à votre outil hôte. Si vous utilisez Antigravity, Codex, GitHub Copilot, Gemini CLI ou souhaitez un installateur unique sur plusieurs agents, utilisez l'outil CLI sans dépendance [`pstack-all`](https://github.com/qiwihui/pstack-all) (Node >= 20). Si vous souhaitez également disposer d'outils de nettoyage et de contrôle du terminal ou de l'interface (`/deslop`, `control-cli`, `control-ui`), vous pourrez installer le plugin compagnon `cursor-team-kit` une fois terminé.
 
-- **Cursor** : saisissez `/add-plugin pstack` dans le champ de discussion et appuyez sur Entrée pour l'installer.
-- **Claude Code** : exécutez ces deux commandes dans l'ordre pour ajouter le marketplace et installer le plugin :
+- **Installation multi-hôtes en une étape (recommandée pour les configurations multi-agents)** : distribuez les 60 skills amont et les hooks de routage automatique `SessionStart` adaptés via [`pstack-all`](https://github.com/qiwihui/pstack-all) sur npm. Par défaut, `--yes` exclut `skills` (`~/.agents/skills/`) afin d'éviter que Codex ne charge deux fois chaque skill avec son plugin natif :
+
+```bash
+npx pstack-all                  # sélecteur interactif des hôtes détectés
+npx pstack-all --list           # afficher les harnais pris en charge et les CLI détectés
+npx pstack-all --yes            # installer automatiquement sur tous les CLI détectés
+npx pstack-all --only agy --yes # installer uniquement le pack Antigravity
+```
+
+- **Cursor** : saisissez `/add-plugin pstack` dans le champ de discussion et appuyez sur Entrée pour l'installer, ou ajoutez `qiwihui/pstack-all` comme marketplace de plugins.
+- **Claude Code** : installez depuis le marketplace officiel ci-dessous, ou via [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all) (`/plugin marketplace add qiwihui/pstack-all` puis `/plugin install pstack@pstack-all`) pour inclure le hook de routage automatique `SessionStart` :
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -29,7 +38,10 @@ Suivez les étapes d'installation adaptées à votre outil hôte. Si vous souhai
 
 Dans Claude Code, les commandes de plugin incluent un préfixe. Écrivez `/pstack:setup-pstack` au lieu de `/setup-pstack`, et `/pstack:poteto-mode` au lieu de `/poteto-mode`. Par défaut, Claude Code désactive aussi les mises à jour automatiques pour les marketplaces tiers. Exécutez `/plugin`, ouvrez l'onglet **marketplaces**, sélectionnez `cursor-plugins` et activez **enable auto-update**. Vous pouvez aussi mettre à jour manuellement avec `claude plugin update pstack@cursor-plugins`.
 
-- **Antigravity** : le plugin se trouve dans le répertoire global `~/.gemini/config/plugins/pstack` ou dans le répertoire d'espace de travail `.agents/plugins/pstack`. Aucun préfixe n'est nécessaire après l'installation. Saisissez directement `/setup-pstack` ou `/poteto-mode` dans la discussion.
+- **Antigravity** : installation recommandée via `npx pstack-all --only agy --yes` (ou `agy plugin install ./harness/pstack/antigravity` / `./scripts/install-antigravity.sh`). Ce pack supprime le dossier racine `agents/` et route les sous-agents via `self` et `research` intégrés afin d'éviter la facturation de quota 4x d'Antigravity pour les agents personnalisés de plugin, tout en incluant un hook de routage `SessionStart`. Le répertoire du plugin reste `~/.gemini/config/plugins/pstack` en global ou `.agents/plugins/pstack` par espace de travail ; après installation, saisissez directement `/setup-pstack` ou `/poteto-mode` sans préfixe.
+- **Codex** : exécutez `codex plugin marketplace add qiwihui/pstack-all` puis `codex plugin add pstack@pstack-all` (ou `npx pstack-all --only codex --yes`). Appelez les skills avec `$pstack:<name>` ou `/skills`.
+- **GitHub Copilot (CLI et App)** : exécutez `copilot plugin marketplace add qiwihui/pstack-all` puis `copilot plugin install pstack@pstack-all` (ou `npx pstack-all --only copilot --yes`). Chargez les skills par leur nom nu ou via `/pstack:<name>`.
+- **Répertoire partagé `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent)** : exécutez `npx pstack-all --only skills --yes` (passez `--workspace <dir>` pour `<dir>/.agents/skills/`). Cette cible ne dispose pas de hook `SessionStart` ; invoquez `poteto-mode` explicitement ou ajoutez une instruction permanente dans `AGENTS.md` ou `GEMINI.md`.
 
 ## Étape 2 : exécuter `/setup-pstack` pour configurer les modèles et budgets de raisonnement
 
@@ -40,7 +52,7 @@ La configuration repose sur deux concepts, les **budgets de raisonnement** et le
 - **Budget de raisonnement** : il détermine combien d'étapes de raisonnement un modèle effectue avant de produire du code ou des conclusions. Des budgets plus élevés donnent des décisions plus stables, mais prennent plus de temps et consomment davantage de jetons. `/setup-pstack` propose trois niveaux : `large` (correspond au raisonnement `xhigh`, identique au réglage intégré par défaut), `medium` (baisse d'un niveau vers `high`) et `small` (baisse de deux niveaux vers `medium`). Commencez par `large` ou `medium` pour votre première exécution.
 - **Affectations de rôles** : `pstack` n'applique pas un réglage unique à toutes les tâches. Il répartit le travail en quatre groupes de rôles : les rôles d'exécution qui écrivent le code et corrigent les défauts (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`), `judgment and prose` pour les explications et décisions, `swarm workers` pour les modifications ou vérifications mécaniques par lots, et les jurys de revue où plusieurs modèles comparent ou auditent les résultats (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`).
 
-Les chemins et la syntaxe de configuration varient selon l'outil hôte. Cursor écrit `~/.cursor/rules/pstack-models.mdc` avec `alwaysApply: true`, en utilisant soit des noms de modèles explicites, soit `inherit-parent` ou `auto` pour suivre votre modèle de discussion actif. Claude Code écrit `~/.claude/rules/pstack-models.md`. Antigravity écrit `~/.gemini/config/rules/pstack-models.md` avec un en-tête `trigger: always_on`, et utilise quatre valeurs de niveau : `inherit`, `pro`, `flash` et `flash_lite`.
+Les chemins et la syntaxe de configuration varient selon l'outil hôte. Cursor écrit `~/.cursor/rules/pstack-models.mdc` avec `alwaysApply: true`, en utilisant soit des noms de modèles explicites, soit `inherit-parent` ou `auto` pour suivre votre modèle de discussion actif. Claude Code écrit `~/.claude/rules/pstack-models.md` (`pstack-all` lit aussi `.claude/pstack-models.md` et `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md`). Antigravity écrit `~/.gemini/config/rules/pstack-models.md` avec un en-tête `trigger: always_on` (`pstack-all` lit d'abord `~/.gemini/config/pstack-models.md` puis se replie sur ce chemin de règles), et utilise quatre valeurs de niveau : `inherit`, `pro`, `flash` et `flash_lite`. Avec `pstack-all`, Codex lit `${CODEX_HOME:-~/.codex}/pstack-models.md` et GitHub Copilot lit `${COPILOT_HOME:-~/.copilot}/pstack-models.md`.
 
 **Ce que vous verrez ensuite** :
 

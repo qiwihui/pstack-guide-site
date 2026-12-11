@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [コーヒーで応援](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 内蔵 Playbook**: デバッグ・リファクタリング・性能改善・PR 出荷の手順書
 - **36 + 2 Skill と Agent**: /architect・/tdd・/arena・/interrogate と poteto-agent
 - **24 エンジニアリング原則**: 必要な局面で読み込む判断基準と軌道修正プロンプト
-- **3 対応ホスト**: Cursor・Claude Code・Antigravity に対応
+- **6+ 対応環境**: Cursor・Claude Code に加え pstack-all で Antigravity・Codex・Copilot・~/.agents/skills/ に対応
 
 ## Key Commands
 
@@ -69,7 +70,7 @@
 ## よくある質問（FAQ）
 
 - **pstack とは何ですか？どのような課題を解決しますか？** pstack（v0.15.51 準拠）は単一エントリ /poteto-mode を核に、22 の Playbook、36 の Skill、2 つの Agent、24 の原則を備えた AI 開発プラグインです。場当たり的な指示を、再現・最小修正・実環境検証の工程へ統一します。
-- **pstack はどの AI 開発ツールで使えますか？** Cursor（/add-plugin pstack、~/.cursor/rules/pstack-models.mdc）、Claude Code（/plugin install pstack@cursor-plugins、/pstack:* プレフィックス、~/.claude/rules/pstack-models.md）、Antigravity（~/.gemini/config/plugins/pstack、~/.gemini/config/rules/pstack-models.md）に対応しています。
+- **pstack はどの AI 開発ツールで使えますか？** Cursor（/add-plugin pstack）と Claude Code（/plugin install pstack@cursor-plugins）をネイティブサポートし、qiwihui/pstack-all（npx pstack-all）経由で Antigravity（4 倍課金回避構成）、Codex、GitHub Copilot、共有 ~/.agents/skills/（Gemini CLI など）へ SessionStart フック付きで展開できます。
 - **/poteto-mode はどのようにコンテキストウィンドウの肥大化を防ぎますか？** /poteto-mode は軽量ルーターとして 22 の Playbook から 1 つだけを選び、各手順で必要な Skill と原則のみを遅延読み込みし、重いコード走査や編集を独立した poteto-agent サブエージェントへ委譲します。
 - **/grill-me、Superpowers、gstack、Spec Kit との違いは何ですか？** pstack は実行時の Playbook ルーティング、実環境での再現・検証、/arena・/swarm・/interrogate による複数モデル検証、リポジトリへのルール定着に特化しており、事前の仕様設計ツールとも併用できます。
 - **トークン消費やモデル予算をどう管理しますか？** /setup-pstack で推論バジェット（large / medium / small）を切り替え、swarm workers に高速モデルを割り当て、審査パネル人数を絞り、軽微な 1 行修正では /poteto-mode を使わないことで抑えられます。

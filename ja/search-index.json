@@ -181,7 +181,7 @@
     "url": "reference/04-specialized-reference-and-glossary.html",
     "isArticle": false,
     "headings": "16の TypeScript エンジニアリングルール /statechart パラメータ・Pele・Lean 4 クイックリファレンス TLA+ ビュー API、バジェット、Pele レンダリング Lean 4（v4.34.1）の出力、ビューの健全性、終了コード /make-bot-ui コントロールページ配線クイックリファレンス ハンドブック用語集 クロスホスト導入・アップグレードリファレンス 次のステップ",
-    "excerpt": "専門リファレンス・クロスホスト設定・用語集 このページでは、参照頻度の高い5つのリファレンスをまとめています。/typescript-best-practices の16の TypeScript エンジニアリングルール、/statechart の TLA+・Pele・Lean 4 のフラグと終了コード、/make-bot-ui の Webhook と Tailscale 配線、ハンドブック用語集、そして Cursor・Claude Co"
+    "excerpt": "専門リファレンス・クロスホスト設定・用語集 このページでは、参照頻度の高い5つのリファレンスをまとめています。/typescript-best-practices の16の TypeScript エンジニアリングルール、/statechart の TLA+・Pele・Lean 4 のフラグと終了コード、/make-bot-ui の Webhook と Tailscale 配線、ハンドブック用語集、そして pstack-all を含む C"
   },
   {
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",

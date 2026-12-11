@@ -429,7 +429,7 @@ tr:last-child td { border-bottom: none; }
 .skills-glance-row[hidden] { display: none; }
 .focus-links-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 0 0 26px;
 }
@@ -455,6 +455,35 @@ tr:last-child td { border-bottom: none; }
 }
 .focus-link-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; }
 .focus-link-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.advisory-card {
+  margin: 28px 0 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+.advisory-card-body { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; }
+.advisory-card h2 { font-size: 17px; margin: 2px 0 0; padding: 0; border: none; }
+.advisory-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+.advisory-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.advisory-card-btn:hover { background: var(--accent-soft); text-decoration: none; }
 .ref-card[hidden] { display: none; }
 .ref-card-head {
   font-weight: 700;
@@ -545,6 +574,28 @@ blockquote p:last-child { margin-bottom: 0; }
   border: 1px solid transparent;
 }
 .primary-btn:hover { opacity: 0.92; text-decoration: none; }
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.secondary-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.secondary-btn .ui-icon { width: 16px; height: 16px; }
 .coffee-cta {
   display: inline-flex;
   align-items: center;
@@ -737,6 +788,8 @@ blockquote p:last-child { margin-bottom: 0; }
   .icon-btn { min-height: 38px; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
   .quick-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .focus-links-grid { grid-template-columns: 1fr; }
+  .advisory-card { padding: 14px 16px; align-items: flex-start; }
+  .advisory-card-btn { width: 100%; }
   .faq-list { grid-template-columns: 1fr; }
   .layout { grid-template-columns: 1fr; padding: 16px 16px 64px; }
   .content h1 { font-size: 24px; }

@@ -50,7 +50,9 @@ Because `pstack` skills are written with Cursor tool names, a host adapter (harn
 | Subagents and isolation | `Task`, `poteto-agent`, `environment: "cloud"` | Mapped via Claude Code adapter | `invoke_subagent`, `self`/`research`/`poteto-agent`, `Workspace: "branch"` or `"share"` |
 | Host-only features | Native `/loop`, Bugbot, Automations | Prints a one-line skip note and continues | Prints `Skipped in Antigravity:` for Automations or absent Bugbot checks; uses `gh` for PRs |
 
-Explicit degradation keeps one engineering process working across all three hosts. Capabilities with native equivalents map cleanly (such as `gh pr create` in Antigravity and independent role-prompted review agents), while strictly host-specific steps skip transparently without stalling the workflow.
+Explicit degradation keeps one engineering process working across multiple hosts. Capabilities with native equivalents map cleanly (such as `gh pr create` in Antigravity and independent role-prompted review agents), while strictly host-specific steps skip transparently without stalling the workflow.
+
+To distribute this workflow to additional agent runtimes without modifying upstream files, [`pstack-all`](https://github.com/qiwihui/pstack-all) mirrors `cursor/plugins/pstack` verbatim (60 Skills and 2 Agents) and builds five target bundles from standalone adapters: `claude-code`, `antigravity`, `codex`, `copilot`, and shared `~/.agents/skills/` (`skills`). Harnesses with hook support bundle a `SessionStart` script that injects the `poteto-mode` routing instruction and validates model-sheet overrides with POSIX `awk`. Because Antigravity bills plugin custom agents under `agents/` at 4x the standard quota rate, the Antigravity bundle omits top-level `agents/`, moves agent prompts into `references/agents/`, and routes subagents through built-in `self` and `research`.
 
 ## Codebase as durable memory and the four stages to safe automation
 

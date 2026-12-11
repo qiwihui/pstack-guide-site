@@ -50,7 +50,9 @@ Omdat `pstack`-skills zijn geschreven met toolnamen uit Cursor, vertaalt een hos
 | Subagents en isolatie | `Task`, `poteto-agent`, `environment: "cloud"` | Vertaald via Claude Code-adapter | `invoke_subagent`, `self`/`research`/`poteto-agent`, `Workspace: "branch"` of `"share"` |
 | Host-specifieke functies | Native `/loop`, Bugbot, Automations | Toont een melding van één regel over overslaan en gaat verder | Toont `Skipped in Antigravity:` voor Automations of ontbrekende Bugbot-checks; gebruikt `gh` voor PR's |
 
-Expliciete degradatie zorgt dat één engineeringproces blijft werken op alle drie de hosts. Mogelijkheden met native equivalenten worden netjes vertaald (zoals `gh pr create` in Antigravity en onafhankelijke review-agents met rolprompts), terwijl strikt host-specifieke stappen transparant worden overgeslagen zonder de workflow te blokkeren.
+Expliciete degradatie zorgt dat één engineeringproces blijft werken op meerdere hosts. Mogelijkheden met native equivalenten worden netjes vertaald (zoals `gh pr create` in Antigravity en onafhankelijke review-agents met rolprompts), terwijl strikt host-specifieke stappen transparant worden overgeslagen zonder de workflow te blokkeren.
+
+Om deze workflow zonder wijzigingen aan upstream-bestanden te distribueren naar extra agent-runtimes, spiegelt [`pstack-all`](https://github.com/qiwihui/pstack-all) `cursor/plugins/pstack` één-op-één (60 Skills en 2 Agents) en bouwt vijf doelbundels vanuit losse adapters: `claude-code`, `antigravity`, `codex`, `copilot` en gedeeld `~/.agents/skills/` (`skills`). Harnesses met hook-ondersteuning bundelen een `SessionStart`-script dat de `poteto-mode`-routeringsinstructie injecteert en overrides van de modeltabel valideert met POSIX `awk`. Omdat Antigravity custom plugin-agents onder `agents/` tegen het viervoudige quotumtarief afrekent, laat de Antigravity-bundel de top-level `agents/` weg, verplaatst agent-prompts naar `references/agents/` en routeert subagents via de ingebouwde `self` en `research`.
 
 ## De codebase als duurzaam geheugen en de vier fasen naar veilige automatisering
 

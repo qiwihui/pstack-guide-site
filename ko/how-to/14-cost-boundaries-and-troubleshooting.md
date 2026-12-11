@@ -67,14 +67,16 @@ handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
 | 야간 실행이 바쁘게 돌기만 하고 아무것도 완료하지 못했습니다 | `/loop`에 통과/실패 판정 대신 지속 시간만 주어졌습니다 | 타이머 목표를 명령으로 검사 가능한 완료 조건(예: 테스트 통과 및 레거시 호출자 0건)으로 바꾸십시오. |
 | 빌드 성공만 근거로 완료를 주장했습니다 | `prove-it-works` 원칙을 위반했습니다 | `prove-it-works를 적용해서 실제 명령 출력, 라이브 흐름 또는 저장된 상태를 보여 주세요.`라고 답하십시오. |
 | 서브에이전트 타임아웃 또는 할당량 고갈이 발생합니다 | 지나치게 큰 샤드 분할 또는 최상위 티어 모델 할당량 소진 때문입니다 | `/swarm`을 더 작은 샤드로 쪼개고, 더 낮은 티어로 `/setup-pstack`을 다시 실행하거나, 단일 단계 재시도 전 남은 할당량을 확인하십시오. |
+| Antigravity에서 할당량이 4배로 소모됩니다 | 플러그인 최상위 `agents/`가 4배 커스텀 에이전트 할당량 과금을 유발합니다 | [`pstack-all`](https://github.com/qiwihui/pstack-all)(`npx pstack-all --only agy --yes`)로 설치하세요. 이 번들은 최상위 `agents/`를 제거하고 내장 `self`와 `research`로 서브에이전트를 라우팅합니다. |
+| `pstack-all`의 자동 라우팅 훅을 끄고 싶습니다 | 훅 지원 번들은 기본적으로 세션 시작 시 `SessionStart` 라우팅 지침을 주입합니다 | 모델 테이블에 `session hook: off`를 추가하거나 환경 변수 `PSTACK_SESSION_HOOK=off`를 설정하세요(검증된 역할 오버라이드는 그대로 유지됩니다). |
 
 ## 업그레이드 및 마이그레이션 안내
 
 플러그인을 업데이트한 뒤 아래 네 가지 빠른 점검을 실행해 로컬 설정이 최신 릴리스와 일치하는지 확인하십시오:
 
-1. **설치된 버전 확인**: `plugin.json`(Antigravity에서는 `.antigravity-plugin/plugin.json`)을 열어 `v0.15.51`인지 확인하십시오. Claude Code에서는 서드파티 마켓플레이스의 자동 업데이트가 기본 비활성화되어 있으므로 자동 업데이트를 켜거나 `/plugin` 마켓플레이스 탭에서 업데이트를 실행하십시오.
+1. **설치된 버전 확인**: `plugin.json`(Antigravity에서는 `.antigravity-plugin/plugin.json`)을 열어 `v0.15.51`인지 확인하십시오. Claude Code에서는 서드파티 마켓플레이스의 자동 업데이트가 기본 비활성화되어 있으므로 자동 업데이트를 켜거나 `/plugin` 마켓플레이스 탭에서 업데이트를 실행하십시오. [`pstack-all`](https://github.com/qiwihui/pstack-all)로 설치한 멀티 에이전트 환경은 `npx pstack-all --yes`(또는 `--only <ids>`)를 다시 실행해 동기화할 수 있습니다.
 2. **`/setup-pstack`을 다시 실행해 레거시 규칙 마이그레이션**: 기존 `# budget: unlimited` 줄은 자동으로 `large`로 마이그레이션됩니다(`xhigh`를 초과해 실행되는 역할은 없습니다). `# defaults: 3` 이전의 기본 항목과 폐기된 역할 줄은 정리되면서 의도적으로 지정한 오버라이드는 그대로 유지됩니다.
-3. **호스트 어댑터 규칙 경로 확인**: Cursor는 `~/.cursor/rules/pstack-models.mdc`(`alwaysApply: true`), Claude Code는 `~/.claude/rules/pstack-models.md`, Antigravity는 `~/.gemini/config/rules/pstack-models.md`(`trigger: always_on`과 Cursor 슬러그가 아닌 네 가지 티어 열거형 `inherit`, `pro`, `flash`, `flash_lite`만 사용)를 읽습니다.
+3. **호스트 어댑터 규칙 경로 확인**: Cursor는 `~/.cursor/rules/pstack-models.mdc`(`alwaysApply: true`), Claude Code는 `~/.claude/rules/pstack-models.md`(`pstack-all`은 `.claude/pstack-models.md`도 확인), Antigravity는 `~/.gemini/config/rules/pstack-models.md`(`trigger: always_on`과 Cursor 슬러그가 아닌 `inherit`, `pro`, `flash`, `flash_lite`만 사용하며 `pstack-all`은 `~/.gemini/config/pstack-models.md`를 우선 확인)를 읽습니다. `pstack-all` 환경에서 Codex와 GitHub Copilot은 각각 `${CODEX_HOME:-~/.codex}/pstack-models.md`와 `${COPILOT_HOME:-~/.copilot}/pstack-models.md`를 읽습니다.
 4. **새 세션을 열어 검증**: 규칙을 다시 쓴 뒤 새 채팅을 시작하고 본 작업을 띄우기 전에 `/poteto-help`로 한 번 확인하십시오.
 
 ## 다음 단계

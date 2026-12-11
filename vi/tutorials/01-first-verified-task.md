@@ -17,10 +17,19 @@ Khi mới dùng AI để viết code, AI thường sửa xong một file rồi b
 
 ## Bước 1: cài đặt plugin `pstack`
 
-Chọn các bước cài đặt tương ứng với công cụ bạn đang dùng. Nếu bạn muốn thêm các công cụ dọn code và điều khiển terminal hoặc UI (`/deslop`, `control-cli`, `control-ui`), bạn có thể cài thêm plugin đi kèm `cursor-team-kit` sau khi hoàn tất.
+Chọn các bước cài đặt tương ứng với công cụ bạn đang dùng. Nếu bạn dùng Antigravity, Codex, GitHub Copilot, Gemini CLI hoặc muốn dùng một trình cài đặt duy nhất cho nhiều agent, hãy dùng CLI không phụ thuộc ngoài [`pstack-all`](https://github.com/qiwihui/pstack-all) (Node >= 20). Nếu bạn muốn thêm các công cụ dọn code và điều khiển terminal hoặc UI (`/deslop`, `control-cli`, `control-ui`), bạn có thể cài thêm plugin đi kèm `cursor-team-kit` sau khi hoàn tất.
 
-- **Cursor**: Gõ `/add-plugin pstack` vào ô chat rồi nhấn Enter để cài đặt.
-- **Claude Code**: Chạy lần lượt hai lệnh sau để thêm marketplace và cài plugin:
+- **Cài đặt đa nền tảng một bước (khuyên dùng cho môi trường nhiều agent)**: Phân phối toàn bộ 60 Skill gốc và các hook định tuyến tự động `SessionStart` đã chuyển đổi qua [`pstack-all`](https://github.com/qiwihui/pstack-all) trên npm. Mặc định `--yes` bỏ qua `skills` (`~/.agents/skills/`) để Codex không nạp trùng mỗi Skill hai lần cùng plugin gốc:
+
+```bash
+npx pstack-all                  # chọn tương tác các công cụ chủ đã phát hiện
+npx pstack-all --list           # hiển thị các harness hỗ trợ và CLI đã phát hiện
+npx pstack-all --yes            # cài đặt tự động vào tất cả CLI host đã phát hiện
+npx pstack-all --only agy --yes # chỉ cài gói chuyển đổi cho Antigravity
+```
+
+- **Cursor**: Gõ `/add-plugin pstack` vào ô chat rồi nhấn Enter để cài đặt, hoặc thêm `qiwihui/pstack-all` làm plugin marketplace.
+- **Claude Code**: Cài từ marketplace chính thức bên dưới, hoặc qua [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all) (`/plugin marketplace add qiwihui/pstack-all` rồi `/plugin install pstack@pstack-all`) để có sẵn hook tự động định tuyến `SessionStart`:
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -29,7 +38,10 @@ Chọn các bước cài đặt tương ứng với công cụ bạn đang dùng
 
 Trong Claude Code, lệnh của plugin có kèm prefix. Bạn cần gõ `/pstack:setup-pstack` thay cho `/setup-pstack`, và `/pstack:poteto-mode` thay cho `/poteto-mode`. Ngoài ra, Claude Code mặc định tắt tự động cập nhật cho marketplace bên thứ ba. Hãy chạy `/plugin`, mở tab **marketplaces**, chọn `cursor-plugins` và bật **enable auto-update**. Bạn cũng có thể cập nhật thủ công bằng lệnh `claude plugin update pstack@cursor-plugins`.
 
-- **Antigravity**: Plugin nằm trong thư mục global `~/.gemini/config/plugins/pstack` hoặc thư mục workspace `.agents/plugins/pstack`. Sau khi cài đặt, bạn không cần dùng prefix mà có thể gõ thẳng `/setup-pstack` hoặc `/poteto-mode` trong ô chat.
+- **Antigravity**: Khuyên dùng `npx pstack-all --only agy --yes` (hoặc `agy plugin install ./harness/pstack/antigravity` / `./scripts/install-antigravity.sh`). Gói này bỏ thư mục `agents/` ở cấp cao nhất và điều tuyến subagent qua `self` và `research` tích hợp sẵn để tránh cơ chế tính quota 4x của Antigravity đối với custom agent trong plugin, đồng thời kèm sẵn hook định tuyến `SessionStart`. Thư mục plugin nằm tại `~/.gemini/config/plugins/pstack` ở mức global hoặc `.agents/plugins/pstack` theo workspace; sau khi cài đặt, bạn gõ thẳng `/setup-pstack` hoặc `/poteto-mode` mà không cần prefix.
+- **Codex**: Chạy `codex plugin marketplace add qiwihui/pstack-all` rồi `codex plugin add pstack@pstack-all` (hoặc `npx pstack-all --only codex --yes`). Gọi skill bằng `$pstack:<name>` hoặc `/skills`.
+- **GitHub Copilot (CLI và App)**: Chạy `copilot plugin marketplace add qiwihui/pstack-all` rồi `copilot plugin install pstack@pstack-all` (hoặc `npx pstack-all --only copilot --yes`). Nạp skill bằng tên trần hoặc `/pstack:<name>`.
+- **Thư mục dùng chung `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent)**: Chạy `npx pstack-all --only skills --yes` (thêm `--workspace <dir>` cho `<dir>/.agents/skills/`). Đích này không có hook `SessionStart`, nên cần gọi `poteto-mode` tường minh hoặc ghi chỉ dẫn cố định trong `AGENTS.md` hoặc `GEMINI.md`.
 
 ## Bước 2: chạy `/setup-pstack` để cấu hình model và reasoning budget
 
@@ -40,7 +52,7 @@ Quá trình thiết lập xoay quanh hai khái niệm: **reasoning budget** và 
 - **Reasoning budget**: Thiết lập số bước suy luận mà model thực hiện trước khi xuất ra code hoặc kết luận. Budget càng cao thì quyết định càng ổn định, nhưng thời gian chờ lâu hơn và tốn nhiều token hơn. `/setup-pstack` cung cấp ba mức: `large` (tương ứng mức suy luận `xhigh`, khớp với mặc định tích hợp sẵn), `medium` (giảm một bậc xuống `high`), và `small` (giảm hai bậc xuống `medium`). Trong lần chạy đầu tiên, hãy bắt đầu với `large` hoặc `medium`.
 - **Phân bổ vai trò**: `pstack` không dùng chung một cấu hình cho mọi việc. Hệ thống chia công việc thành bốn nhóm vai trò: nhóm thực thi trực tiếp viết code và sửa lỗi (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`), nhóm `judgment and prose` phụ trách giải thích và ra quyết định, nhóm `swarm workers` xử lý các tác vụ chỉnh sửa hoặc kiểm tra hàng loạt có tính lặp lại, và các hội đồng review nơi nhiều model đối chiếu hoặc kiểm tra chéo đầu ra (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`).
 
-Đường dẫn cấu hình và cú pháp sẽ khác nhau tùy công cụ. Cursor ghi file `~/.cursor/rules/pstack-models.mdc` với `alwaysApply: true`, dùng tên model cụ thể hoặc `inherit-parent` hay `auto` để bám theo model đang mở trong chat. Claude Code ghi file `~/.claude/rules/pstack-models.md`. Antigravity ghi file `~/.gemini/config/rules/pstack-models.md` với header `trigger: always_on`, và dùng bốn giá trị tier: `inherit`, `pro`, `flash`, và `flash_lite`.
+Đường dẫn cấu hình và cú pháp sẽ khác nhau tùy công cụ. Cursor ghi file `~/.cursor/rules/pstack-models.mdc` với `alwaysApply: true`, dùng tên model cụ thể hoặc `inherit-parent` hay `auto` để bám theo model đang mở trong chat. Claude Code ghi file `~/.claude/rules/pstack-models.md` (`pstack-all` cũng đọc `.claude/pstack-models.md` và `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md`). Antigravity ghi file `~/.gemini/config/rules/pstack-models.md` với header `trigger: always_on` (`pstack-all` đọc `~/.gemini/config/pstack-models.md` trước rồi mới lùi về đường dẫn rules này), và dùng bốn giá trị tier: `inherit`, `pro`, `flash`, và `flash_lite`. Khi dùng `pstack-all`, Codex đọc `${CODEX_HOME:-~/.codex}/pstack-models.md` và GitHub Copilot đọc `${COPILOT_HOME:-~/.copilot}/pstack-models.md`.
 
 **Những gì sẽ diễn ra tiếp theo**:
 

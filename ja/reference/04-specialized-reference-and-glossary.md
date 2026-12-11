@@ -13,7 +13,7 @@ handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 
 # 専門リファレンス・クロスホスト設定・用語集
 
-このページでは、参照頻度の高い5つのリファレンスをまとめています。`/typescript-best-practices` の16の TypeScript エンジニアリングルール、`/statechart` の TLA+・Pele・Lean 4 のフラグと終了コード、`/make-bot-ui` の Webhook と Tailscale 配線、ハンドブック用語集、そして Cursor・Claude Code・Antigravity 向けのクロスホスト導入・アップグレード一覧表です。
+このページでは、参照頻度の高い5つのリファレンスをまとめています。`/typescript-best-practices` の16の TypeScript エンジニアリングルール、`/statechart` の TLA+・Pele・Lean 4 のフラグと終了コード、`/make-bot-ui` の Webhook と Tailscale 配線、ハンドブック用語集、そして `pstack-all` を含む Cursor・Claude Code・Antigravity・Codex・GitHub Copilot・共有 `~/.agents/skills/` 向けのクロスホスト導入・アップグレード一覧表です。
 
 ## 16の TypeScript エンジニアリングルール
 
@@ -97,13 +97,16 @@ handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 
 ## クロスホスト導入・アップグレードリファレンス
 
-`pstack`（`v0.15.51`）は Cursor、Claude Code、Antigravity をサポートします。インストールコマンド、スラッシュ接頭辞、モデルルールパス、アップグレード手順の確認にこの表をご利用ください。
+`pstack`（`v0.15.51`）は Cursor と Claude Code をネイティブにサポートします。さらに [`pstack-all`](https://github.com/qiwihui/pstack-all)（`npx pstack-all`、`--list`、`--yes`、`--only agy,claude,codex,copilot,skills`、`--workspace <dir>`、`--dry-run`）を使うことで、60個のスキルとハーネスアダプターを Antigravity、Codex、GitHub Copilot、および共有 `~/.agents/skills/` へも配備できます（Codex が各スキルを二重に読み込むのを防ぐため、`--yes` はデフォルトで `skills` を除外します）。検証済みのモデル上書きを維持したまま `SessionStart` の自動ルーティング注入だけを無効にするには、モデル表に `session hook: off` を追記するか `PSTACK_SESSION_HOOK=off` を設定してください。
 
 | ホストプラットフォーム | インストール | スラッシュコマンド形式 | モデルルールファイルパス | プロジェクトおよび個人用スキルディレクトリ | アップグレードと更新時の注意（`v0.15.51`） |
 | --- | --- | --- | --- | --- | --- |
-| Cursor | チャットで `/add-plugin pstack` を実行 | `/poteto-mode`（`Option+Enter` または `Alt+Enter` で永続的な Custom Mode を有効化） | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`、`~/.cursor/skills/` | プラグインマネージャから更新します。デフォルトのモデル割り当てが変わった場合は、カスタム上書きを保持しつつ古いデフォルトを更新するため `/setup-pstack` を再実行してください。 |
-| Claude Code | `/plugin marketplace add cursor/plugins` を実行し、続けて `/plugin install pstack@cursor-plugins` を実行 | 名前空間付きの `/pstack:<name>`（`/pstack:poteto-mode`、`/pstack:setup-pstack` など） | `~/.claude/rules/pstack-models.md` | Claude Code のプラグインおよびルールパスに従う（`docs/harness/claude-code.md` 参照） | サードパーティのマーケットプレイスでは自動更新がデフォルトでオフです。`/plugin` を開き、**Marketplaces** 配下の `cursor-plugins` を選んで **enable auto-update** を選択するか、`claude plugin update pstack@cursor-plugins` を実行してください。 |
-| Antigravity | プラグインを `~/.gemini/config/plugins/pstack`（グローバル）または `<workspace>/.agents/plugins/pstack`（ワークスペース）に配置 | `/poteto-mode`（プラグイン接頭辞なし） | `~/.gemini/config/rules/pstack-models.md`（`trigger: always_on` の YAML フロントマターが必須。ないと黙って無視される） | `.agents/skills/`（ワークスペース）、`~/.gemini/config/skills/`（グローバル） | `v0.15.51` の同期後、`/setup-pstack` を再実行してロールを `inherit`、`pro`、`flash`、`flash_lite` にマッピングし、新しいセッションを開始してください。Cursor 専用ステップは `docs/harness/antigravity.md` に従ってマッピングされるか、1行のスキップ出力を出します。 |
+| Cursor | チャットで `/add-plugin pstack` を実行するか、`qiwihui/pstack-all` をプラグインマーケットプレイスとして追加 | `/poteto-mode`（`Option+Enter` または `Alt+Enter` で永続的な Custom Mode を有効化） | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`、`~/.cursor/skills/` | プラグインマネージャから更新します。デフォルトのモデル割り当てが変わった場合は、カスタム上書きを保持しつつ古いデフォルトを更新するため `/setup-pstack` を再実行してください。 |
+| Claude Code | `/plugin marketplace add cursor/plugins` と `/plugin install pstack@cursor-plugins` を実行（または `qiwihui/pstack-all` / `npx pstack-all --only claude --yes` を利用） | 名前空間付きの `/pstack:<name>`（`/pstack:poteto-mode`、`/pstack:setup-pstack` など） | `~/.claude/rules/pstack-models.md`（`pstack-all` は `.claude/pstack-models.md` も読み込み） | Claude Code のプラグインおよびルールパスに従う（`docs/harness/claude-code.md` 参照） | サードパーティのマーケットプレイスでは自動更新がデフォルトでオフです。`/plugin` を開き、**Marketplaces** 配下で **enable auto-update** を選択するか、`claude plugin update pstack@cursor-plugins`（または `npx pstack-all --only claude --yes`）を実行してください。 |
+| Antigravity | `npx pstack-all --only agy --yes`（または `agy plugin install ./harness/pstack/antigravity` / `./scripts/install-antigravity.sh`）を実行。`~/.gemini/config/plugins/pstack` または `.agents/plugins/pstack` に配置 | `/poteto-mode`（プラグイン接頭辞なし） | `~/.gemini/config/pstack-models.md`（`~/.gemini/config/rules/pstack-models.md` へフォールバック、`trigger: always_on` が必須） | `.agents/skills/`（ワークスペース）、`~/.gemini/config/skills/`（グローバル） | `pstack-all` バンドルは4倍のカスタムエージェント課金を避けるため最上位 `agents/` を除外して `self` と `research` 経由でルーティングし、`SessionStart` Hook を同梱します。同期後は `/setup-pstack` を再実行して `inherit`/`pro`/`flash`/`flash_lite` を確認し、新しいセッションを開始してください。 |
+| Codex | `codex plugin marketplace add qiwihui/pstack-all` と `codex plugin add pstack@pstack-all`（または `npx pstack-all --only codex --yes`）を実行 | `$pstack:<name>` または `/skills` | `${CODEX_HOME:-~/.codex}/pstack-models.md` | `.agents/plugins/marketplace.json` と `harness/pstack/codex/` を使用 | `npx pstack-all --only codex --yes` または Codex のプラグイン更新コマンドで更新します。`SessionStart` ルーティング Hook を同梱します。 |
+| GitHub Copilot（CLI および App） | `copilot plugin marketplace add qiwihui/pstack-all` と `copilot plugin install pstack@pstack-all`（または `npx pstack-all --only copilot --yes`）を実行 | スキル名単体、または CLI で `/pstack:<name>` | `${COPILOT_HOME:-~/.copilot}/pstack-models.md` | `.github/plugin/marketplace.json` と `harness/pstack/copilot/` を使用 | `npx pstack-all --only copilot --yes` または Copilot のプラグイン更新で更新します。`SessionStart` ルーティング Hook を同梱します。 |
+| 共有 `~/.agents/skills/`（Gemini CLI / DeepSeek Harness / Prime Agent） | `npx pstack-all --only skills --yes` を実行（リポジトリローカル導入は `--workspace <dir>` を追加） | `poteto-mode` または個別スキル名を明示的に呼び出し | 独立したルールファイルなし。`AGENTS.md` または `GEMINI.md` に常駐指示を記載 | `~/.agents/skills/`（グローバル）または `<workspace>/.agents/skills/` | 各スキルディレクトリをシンボリックリンクし、`SessionStart` Hook は持ちません。リポジトリ更新後に `npx pstack-all --only skills --yes` を再実行して更新します。 |
 
 ## 次のステップ
 

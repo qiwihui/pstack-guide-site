@@ -6,6 +6,7 @@
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Multi-Agent Installer (pstack-all): [github.com/qiwihui/pstack-all](https://github.com/qiwihui/pstack-all) (`npx pstack-all`)
 - Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [请作者喝杯咖啡](https://buymeacoffee.com/qiwihui)
 
 ## Core Facts (pstack v0.15.51)
@@ -13,7 +14,7 @@
 - **22 内置 Playbook**: 覆盖排障、重构、性能与 PR 交付的标准清单
 - **36 + 2 Skill 与 Agent**: /architect、/tdd、/arena、/interrogate 与 poteto-agent
 - **24 工程原则**: 按需加载的决策约束与可复制纠偏指令
-- **3 宿主平台**: 支持 Cursor、Claude Code 与 Antigravity
+- **6+ 支持运行端**: 原生 Cursor / Claude Code，经 pstack-all 支持 Antigravity、Codex、Copilot 与 ~/.agents/skills/
 
 ## Key Commands
 
@@ -69,7 +70,7 @@
 ## 常见问题（FAQ）
 
 - **pstack 是什么，主要解决什么问题？** pstack 是基于单一入口 /poteto-mode 的 AI 工程化插件（当前基于 v0.15.51），内置 22 个 Playbook、36 个 Skill、2 个 Agent 与 24 条原则，把即兴对话改造成先复现、再改码、最后真实验证交付的可重复流程。
-- **pstack 支持哪些 AI 编程工具？** 支持 Cursor（/add-plugin pstack，规则文件 ~/.cursor/rules/pstack-models.mdc）、Claude Code（/plugin install pstack@cursor-plugins，命令带 /pstack: 前缀，规则 ~/.claude/rules/pstack-models.md）以及 Antigravity（~/.gemini/config/plugins/pstack 与 ~/.gemini/config/rules/pstack-models.md）。
+- **pstack 支持哪些 AI 编程工具？** 原生支持 Cursor（/add-plugin pstack）与 Claude Code（/plugin install pstack@cursor-plugins）。通过开源分发工具 qiwihui/pstack-all（npx pstack-all），还可一键部署到 Antigravity（移除顶层 agents/ 以规避 4 倍配额计费）、Codex、GitHub Copilot 及共享 ~/.agents/skills/（Gemini CLI 等）并附带 SessionStart 自动路由 Hook。
 - **/poteto-mode 如何调度而不会撑爆上下文窗口？** /poteto-mode 作为轻量路由器，每次只匹配 22 个 Playbook 中的 1 个，按步骤按需加载对应 Skill 与 24 条原则，并把源码扫描、长日志解析与编码委派给独立上下文的 poteto-agent 子代理。
 - **pstack 与 /grill-me、Superpowers、gstack 或 Spec Kit 有什么区别？** pstack 聚焦执行期的 Playbook 路由、同运行面实证验证、/arena /swarm /interrogate 多模型协作与仓库结构化护栏，可以与 /grill-me 或 Spec Kit 等前置规格工具配合使用。
 - **如何控制 pstack 的 Token 消耗与模型预算？** 运行 /setup-pstack 选择 large、medium 或 small 推理预算，将 swarm workers 分配给更快的模型，精简 arena/interrogate 评审席位，并在简单单行修改或纯问答时跳过 /poteto-mode。

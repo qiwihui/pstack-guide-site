@@ -50,7 +50,9 @@ handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 | サブエージェントと分離 | `Task`、`poteto-agent`、`environment: "cloud"` | Claude Code アダプター経由でマッピング | `invoke_subagent`、`self`/`research`/`poteto-agent`、`Workspace: "branch"` または `"share"` |
 | ホスト専用機能 | ネイティブ `/loop`、Bugbot、Automations | 1行のスキップ注記を出力して続行 | Automations や不在の Bugbot チェックでは `Skipped in Antigravity:` を出力、PR には `gh` を使用 |
 
-明示的な縮退設計により、3つのホストすべてで1つのエンジニアリングプロセスを機能させ続けられます。ネイティブの代替手段がある機能はクリーンにマッピングされ（Antigravity での `gh pr create` や独立したロールプロンプト付きレビューエージェントなど）、純粋にホスト固有のステップはワークフローを止めずに透過的にスキップされます。
+明示的な縮退設計により、複数のホスト間で1つのエンジニアリングプロセスを機能させ続けられます。ネイティブの代替手段がある機能はクリーンにマッピングされ（Antigravity での `gh pr create` や独立したロールプロンプト付きレビューエージェントなど）、純粋にホスト固有のステップはワークフローを止めずに透過的にスキップされます。
+
+上流ファイルを改変せずにこのワークフローを他のエージェントランタイムへ配布するため、[`pstack-all`](https://github.com/qiwihui/pstack-all) は `cursor/plugins/pstack`（60個のスキルと2つのエージェント）をそのままミラーリングし、独立したアダプターから `claude-code`、`antigravity`、`codex`、`copilot`、共有 `~/.agents/skills/`（`skills`）の5つのターゲットバンドルを生成します。Hook をサポートするハーネスには、`poteto-mode` のルーティング指示を注入し POSIX `awk` でモデル設定のオーバーライドを検証する `SessionStart` スクリプトが同梱されます。Antigravity では `agents/` 配下のプラグインカスタムエージェントに対して通常レートの4倍のクォータが課金されるため、Antigravity バンドルは最上位の `agents/` を省き、エージェントプロンプトを `references/agents/` へ移動したうえで組み込みの `self` と `research` 経由でサブエージェントをルーティングします。
 
 ## 永続記憶としてのコードベースと安全な自動化への4段階
 
