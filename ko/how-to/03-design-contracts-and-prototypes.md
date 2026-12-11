@@ -6,7 +6,7 @@ part: "2부 · 일상 개발과 검증 루프"
 chapter: "06"
 canonical_html: "https://pstack.qiwihui.com/ko/how-to/03-design-contracts-and-prototypes.html"
 markdown_url: "https://pstack.qiwihui.com/ko/how-to/03-design-contracts-and-prototypes.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
 ---

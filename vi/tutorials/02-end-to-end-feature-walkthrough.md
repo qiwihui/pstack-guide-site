@@ -6,7 +6,7 @@ part: "Phần I · Khởi đầu & Tư duy cốt lõi"
 chapter: "02"
 canonical_html: "https://pstack.qiwihui.com/vi/tutorials/02-end-to-end-feature-walkthrough.html"
 markdown_url: "https://pstack.qiwihui.com/vi/tutorials/02-end-to-end-feature-walkthrough.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/vi/llms.txt"
 ---

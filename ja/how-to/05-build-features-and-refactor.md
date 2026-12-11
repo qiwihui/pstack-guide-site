@@ -6,7 +6,7 @@ part: "第2部 · 日常開発と検証ループ"
 chapter: "08"
 canonical_html: "https://pstack.qiwihui.com/ja/how-to/05-build-features-and-refactor.html"
 markdown_url: "https://pstack.qiwihui.com/ja/how-to/05-build-features-and-refactor.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 ---

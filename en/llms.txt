@@ -1,6 +1,6 @@
 # pstack Engineering Handbook (pstack v0.15.51)
 
-> Build a verifiable, parallelizable, repo-backed AI engineering workflow. Grounded directly in local pstack v0.15.51 source, this 4-part, 23-chapter handbook guides engineers from first installation to formal verification, multi-agent reviews, workflow comparisons, stacked PR shipping, and full reference lookup.
+> What is pstack? A structured AI engineering workflow with 22 Playbooks, 36 pstack skills, 2 Agents, and 24 Principles. pstack is an open-source AI engineering plugin anchored on /poteto-mode for Cursor, Claude Code, and Antigravity. Grounded directly in local v0.15.51 source, this 4-part, 23-chapter handbook covers first install, TDD, statechart verification, multi-agent reviews, and full reference lookup.
 
 - Canonical HTML: https://pstack.qiwihui.com/en/
 - Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
@@ -62,9 +62,14 @@
 ### Part IV · Reference Appendices & Glossary
 
 - [20. Playbooks quick reference for all 22 checklists](https://pstack.qiwihui.com/en/reference/01-playbooks-reference.md) ([HTML](https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html)): /poteto-mode is the main task entry point in pstack. When you send a request, the agent matches it to one of 22 built-in checklists (playbooks), loads the…
-- [21. Complete reference for 36 skills and 2 built-in agents](https://pstack.qiwihui.com/en/reference/02-skills-reference.md) ([HTML](https://pstack.qiwihui.com/en/reference/02-skills-reference.html)): This reference is based on the local pstack plugin source code (v0.15.51). It covers all 36 functional Skills (on-demand task instruction packages) and 2…
+- [21. pstack skills: all 36 Skills and 2 built-in Agents (v0.15.51)](https://pstack.qiwihui.com/en/reference/02-skills-reference.md) ([HTML](https://pstack.qiwihui.com/en/reference/02-skills-reference.html)): **pstack skills** are the 36 on-demand workflow packages (plus 2 built-in subagents, poteto-agent and comment-sicko) shipped in pstack v0.15.51 for Cursor…
 - [22. 24 engineering principles reference](https://pstack.qiwihui.com/en/reference/03-principles-reference.md) ([HTML](https://pstack.qiwihui.com/en/reference/03-principles-reference.html)): In pstack (v0.15.51), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads…
 - [23. Specialized reference, cross-host setup, and glossary](https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.md) ([HTML](https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html)): This page brings together five frequently consulted references: all 16 TypeScript engineering rules from /typescript-best-practices, the /statechart TLA+…
+
+## Host Setup Guides
+
+- [pstack for Cursor: Install, Custom Mode, Model Rules, and Skills (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-cursor.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-cursor.html)): pstack was originally built inside Cursor (v0.15.51) to turn single-agent chats into a structured engineering workflow backed by 22 Playbooks, 36 pstack…
+- [pstack for Claude Code: Install, /pstack:* Commands, and Setup (v0.15.51)](https://pstack.qiwihui.com/en/guides/pstack-claude-code.md) ([HTML](https://pstack.qiwihui.com/en/guides/pstack-claude-code.html)): pstack (v0.15.51) runs inside Anthropic Claude Code through the official cursor/plugins marketplace and the docs/harness/claude-code.md adapter tree…
 
 ## Frequently Asked Questions
 

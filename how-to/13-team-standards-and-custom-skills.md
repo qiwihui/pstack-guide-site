@@ -6,7 +6,7 @@ part: "第三部分 · 并行协作、交付与团队落地"
 chapter: "16"
 canonical_html: "https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html"
 markdown_url: "https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---

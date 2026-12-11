@@ -6,7 +6,7 @@ part: "第3部 · 並列協働・出荷とチーム定着"
 chapter: "19"
 canonical_html: "https://pstack.qiwihui.com/ja/how-to/14-cost-boundaries-and-troubleshooting.html"
 markdown_url: "https://pstack.qiwihui.com/ja/how-to/14-cost-boundaries-and-troubleshooting.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
 ---

@@ -1,19 +1,19 @@
 ---
-title: "Complete reference for 36 skills and 2 built-in agents"
+title: "pstack skills: all 36 Skills and 2 built-in Agents (v0.15.51)"
 lang: "en"
 version: "pstack v0.15.51"
 part: "Part IV · Reference Appendices & Glossary"
 chapter: "21"
 canonical_html: "https://pstack.qiwihui.com/en/reference/02-skills-reference.html"
 markdown_url: "https://pstack.qiwihui.com/en/reference/02-skills-reference.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---
 
-# Complete reference for 36 skills and 2 built-in agents
+# pstack skills: all 36 Skills and 2 built-in Agents (v0.15.51)
 
-This reference is based on the local `pstack` plugin source code (`v0.15.51`). It covers all 36 functional Skills (on-demand task instruction packages) and 2 built-in Agents (subagents dispatched by the main session). The 24 `principle-*` coding principles are individual rule constraints that `/poteto-mode` loads on demand during execution, so they are excluded from these 36 functional Skills.
+**`pstack skills`** are the 36 on-demand workflow packages (plus 2 built-in subagents, `poteto-agent` and `comment-sicko`) shipped in `pstack v0.15.51` for Cursor, Claude Code, and Antigravity. Instead of dumping huge rule files into every chat, `/poteto-mode` routes each task to one Playbook and loads only the matching Skills across setup, prompt shaping, codebase Q&A, architecture, TDD, multi-model review, verification, and learning capture. Run any skill directly via `/<name>` (or `/pstack:<name>` in Claude Code); the 24 `principle-*` rules load lazily alongside them.
 
 ## Invocation modes and common boundaries
 

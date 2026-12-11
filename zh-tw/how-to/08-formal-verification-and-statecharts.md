@@ -6,7 +6,7 @@ part: "第二部分 · 日常開發與驗證閉環"
 chapter: "11"
 canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html"
 markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 ---

@@ -6,7 +6,7 @@ part: "Deel III · Parallel werken, Oplevering & Teamstandaarden"
 chapter: "16"
 canonical_html: "https://pstack.qiwihui.com/nl/how-to/13-team-standards-and-custom-skills.html"
 markdown_url: "https://pstack.qiwihui.com/nl/how-to/13-team-standards-and-custom-skills.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/nl/llms.txt"
 ---

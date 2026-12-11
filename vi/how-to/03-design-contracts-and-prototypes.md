@@ -6,7 +6,7 @@ part: "Phần II · Phát triển hằng ngày & Xác minh"
 chapter: "06"
 canonical_html: "https://pstack.qiwihui.com/vi/how-to/03-design-contracts-and-prototypes.html"
 markdown_url: "https://pstack.qiwihui.com/vi/how-to/03-design-contracts-and-prototypes.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/vi/llms.txt"
 ---

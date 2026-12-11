@@ -6,7 +6,7 @@ part: "Phần IV · Phụ lục tra cứu & Bảng thuật ngữ"
 chapter: "20"
 canonical_html: "https://pstack.qiwihui.com/vi/reference/01-playbooks-reference.html"
 markdown_url: "https://pstack.qiwihui.com/vi/reference/01-playbooks-reference.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/vi/llms.txt"
 ---

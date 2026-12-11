@@ -6,7 +6,7 @@ part: "3부 · 병렬 협업, 배포와 팀 도입"
 chapter: "13"
 canonical_html: "https://pstack.qiwihui.com/ko/how-to/10-review-others-prs-and-threads.html"
 markdown_url: "https://pstack.qiwihui.com/ko/how-to/10-review-others-prs-and-threads.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
 ---

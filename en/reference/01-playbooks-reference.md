@@ -6,7 +6,7 @@ part: "Part IV · Reference Appendices & Glossary"
 chapter: "20"
 canonical_html: "https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html"
 markdown_url: "https://pstack.qiwihui.com/en/reference/01-playbooks-reference.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---
@@ -95,6 +95,6 @@ If a task spans multiple stages, has a broad goal, or does not fit any single pl
 
 ## Where to go next
 
-- Look up invocation rules and boundaries for all 36 Skills and 2 built-in Agents: [Complete reference for 36 skills and 2 built-in agents](02-skills-reference.md).
+- Look up invocation rules and boundaries for all 36 Skills and 2 built-in Agents: [pstack skills reference (36 skills and 2 agents)](02-skills-reference.md).
 - Copy course-correction prompts keyed by principle name: [24 engineering principles reference](03-principles-reference.md).
 - Understand how `/poteto-mode` routes Playbooks and loads principles on demand: [Architecture, lazy routing, and safe automation](../explanation/02-architecture-and-safe-automation.md).

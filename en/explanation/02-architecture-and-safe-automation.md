@@ -6,7 +6,7 @@ part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
 chapter: "17"
 canonical_html: "https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html"
 markdown_url: "https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---
@@ -17,7 +17,7 @@ Understanding how `pstack` works under the hood comes down to three ideas: how t
 
 ## The `/poteto-mode` lazy-loading router and subagent isolation
 
-Local `pstack` v0.15.51 ships 60 skill directories (36 task skills and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
+Local `pstack` v0.15.51 ships 60 skill directories (36 task [pstack skills](../reference/02-skills-reference.md) and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
 
 To avoid that bloat, `/poteto-mode` acts as a lightweight router of roughly a hundred lines:
 

@@ -422,7 +422,39 @@ tr:last-child td { border-bottom: none; }
   border-radius: 10px;
   background: var(--bg-soft);
   padding: 14px 16px;
+  scroll-margin-top: 72px;
 }
+.skills-glance { margin: 16px 0 26px; }
+.skills-glance h2 { margin-top: 16px; }
+.skills-glance-row[hidden] { display: none; }
+.focus-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 26px;
+}
+.focus-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.focus-link-card:hover { border-color: var(--accent); text-decoration: none; }
+.focus-link-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.focus-link-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; }
+.focus-link-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 .ref-card[hidden] { display: none; }
 .ref-card-head {
   font-weight: 700;
@@ -704,6 +736,7 @@ blockquote p:last-child { margin-bottom: 0; }
   .desktop-search, .brand .badge { display: none; }
   .icon-btn { min-height: 38px; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
   .quick-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .focus-links-grid { grid-template-columns: 1fr; }
   .faq-list { grid-template-columns: 1fr; }
   .layout { grid-template-columns: 1fr; padding: 16px 16px 64px; }
   .content h1 { font-size: 24px; }

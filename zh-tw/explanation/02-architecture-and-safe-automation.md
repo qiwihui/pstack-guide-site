@@ -6,7 +6,7 @@ part: "第三部分 · 平行協作、交付與團隊落地"
 chapter: "17"
 canonical_html: "https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html"
 markdown_url: "https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
 ---

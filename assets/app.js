@@ -197,6 +197,7 @@
   var refCount = document.getElementById('ref-count');
   if (refFilter) {
     var refCards = Array.prototype.slice.call(document.querySelectorAll('.ref-card'));
+    var glanceRows = Array.prototype.slice.call(document.querySelectorAll('.skills-glance-row'));
     var updateRefFilter = function () {
       var q = refFilter.value.trim().toLowerCase();
       var shown = 0;
@@ -204,6 +205,10 @@
         var hit = !q || card.textContent.toLowerCase().includes(q);
         card.hidden = !hit;
         if (hit) shown++;
+      });
+      glanceRows.forEach(function (row) {
+        var hit = !q || row.textContent.toLowerCase().includes(q);
+        row.hidden = !hit;
       });
       if (refCount) {
         refCount.textContent = refCount.getAttribute('data-tpl').replace('{n}', String(shown));

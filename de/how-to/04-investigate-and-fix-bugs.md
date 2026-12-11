@@ -6,7 +6,7 @@ part: "Teil II · Entwicklungsalltag & Verifikation"
 chapter: "07"
 canonical_html: "https://pstack.qiwihui.com/de/how-to/04-investigate-and-fix-bugs.html"
 markdown_url: "https://pstack.qiwihui.com/de/how-to/04-investigate-and-fix-bugs.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
 ---

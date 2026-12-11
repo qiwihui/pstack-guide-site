@@ -26,7 +26,7 @@ Author: qiwihui (https://qiwihui.com) | Support: https://buymeacoffee.com/qiwihu
 - 18. Comparing pstack with mainstream AI engineering workflows (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html
 - 19. Cost boundaries, upgrades, and troubleshooting FAQ (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html
 - 20. Playbooks quick reference for all 22 checklists (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html
-- 21. Complete reference for 36 skills and 2 built-in agents (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/02-skills-reference.html
+- 21. pstack skills: all 36 Skills and 2 built-in Agents (v0.15.51) (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/02-skills-reference.html
 - 22. 24 engineering principles reference (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/03-principles-reference.html
 - 23. Specialized reference, cross-host setup, and glossary (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html
 
@@ -42,8 +42,8 @@ When you first use AI to write code, it often edits a file and declares the job 
 
 Choose the installation steps for your host tool. If you also want cleanup and terminal or UI control tools (`/deslop`, `control-cli`, `control-ui`), you can install the companion plugin `cursor-team-kit` after you finish.
 
-- **Cursor**: Type `/add-plugin pstack` in the chat input and press Enter to install.
-- **Claude Code**: Run these two commands in order to add the marketplace and install the plugin:
+- **Cursor**: Type `/add-plugin pstack` in the chat input and press Enter to install. For full Custom Mode shortcuts, cloud agents, and troubleshooting, read [pstack for Cursor](../guides/pstack-cursor.md).
+- **Claude Code**: Run these two commands in order to add the marketplace and install the plugin (or see the dedicated walkthrough [pstack for Claude Code](../guides/pstack-claude-code.md)):
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -99,7 +99,7 @@ When the final reply arrives, check three items to confirm the result meets the 
 
 Keep one boundary in mind as you start using `pstack`: `/poteto-mode` spawns subagents and enforces full verification gates, so it spends more tokens than a normal chat turn. For small, obvious edits such as fixing a typo or tweaking one line of copy, use a regular chat instead and save `/poteto-mode` for work that needs rigor. See [Cost control, boundaries, and troubleshooting](../how-to/14-cost-boundaries-and-troubleshooting.md) for budget tuning and troubleshooting.
 
-If you are unsure which command fits a later task, type `/poteto-help` and describe what you want to do. It selects the matching Skill and gives you a prompt you can copy and run.
+If you are unsure which command fits a later task, type `/poteto-help` and describe what you want to do. It selects the matching Skill from the full [pstack skills](../reference/02-skills-reference.md) list and gives you a prompt you can copy and run.
 
 ## Where to go next
 
@@ -1555,7 +1555,7 @@ Understanding how `pstack` works under the hood comes down to three ideas: how t
 
 ## The `/poteto-mode` lazy-loading router and subagent isolation
 
-Local `pstack` v0.15.51 ships 60 skill directories (36 task skills and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
+Local `pstack` v0.15.51 ships 60 skill directories (36 task [pstack skills](../reference/02-skills-reference.md) and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
 
 To avoid that bloat, `/poteto-mode` acts as a lightweight router of roughly a hundred lines:
 
@@ -1860,7 +1860,7 @@ If a task spans multiple stages, has a broad goal, or does not fit any single pl
 
 ## Where to go next
 
-- Look up invocation rules and boundaries for all 36 Skills and 2 built-in Agents: [Complete reference for 36 skills and 2 built-in agents](02-skills-reference.md).
+- Look up invocation rules and boundaries for all 36 Skills and 2 built-in Agents: [pstack skills reference (36 skills and 2 agents)](02-skills-reference.md).
 - Copy course-correction prompts keyed by principle name: [24 engineering principles reference](03-principles-reference.md).
 - Understand how `/poteto-mode` routes Playbooks and loads principles on demand: [Architecture, lazy routing, and safe automation](../explanation/02-architecture-and-safe-automation.md).
 
@@ -1868,9 +1868,9 @@ If a task spans multiple stages, has a broad goal, or does not fit any single pl
 
 <!-- Chapter 21 | Part: Part IV · Reference Appendices & Glossary | HTML: https://pstack.qiwihui.com/en/reference/02-skills-reference.html | MD: https://pstack.qiwihui.com/en/reference/02-skills-reference.md -->
 
-# Complete reference for 36 skills and 2 built-in agents
+# pstack skills: all 36 Skills and 2 built-in Agents (v0.15.51)
 
-This reference is based on the local `pstack` plugin source code (`v0.15.51`). It covers all 36 functional Skills (on-demand task instruction packages) and 2 built-in Agents (subagents dispatched by the main session). The 24 `principle-*` coding principles are individual rule constraints that `/poteto-mode` loads on demand during execution, so they are excluded from these 36 functional Skills.
+**`pstack skills`** are the 36 on-demand workflow packages (plus 2 built-in subagents, `poteto-agent` and `comment-sicko`) shipped in `pstack v0.15.51` for Cursor, Claude Code, and Antigravity. Instead of dumping huge rule files into every chat, `/poteto-mode` routes each task to one Playbook and loads only the matching Skills across setup, prompt shaping, codebase Q&A, architecture, TDD, multi-model review, verification, and learning capture. Run any skill directly via `/<name>` (or `/pstack:<name>` in Claude Code); the 24 `principle-*` rules load lazily alongside them.
 
 ## Invocation modes and common boundaries
 
@@ -2089,7 +2089,7 @@ When you spot a common drift pattern during `/poteto-mode` and cannot recall the
 ## Where to go next
 
 - Learn how to steer agents mid-flight with principle names: [Frame prompts and steer](../how-to/01-frame-prompts-and-steer.md).
-- Look up triggers and boundaries for Playbooks and Skills: [Playbooks reference](01-playbooks-reference.md) and [Skills and agents reference](02-skills-reference.md).
+- Look up triggers and boundaries for Playbooks and Skills: [Playbooks reference](01-playbooks-reference.md) and [pstack skills and agents reference](02-skills-reference.md).
 - Browse the 16 TypeScript rules, `/statechart` parameters, and full glossary: [Specialized reference, cross-host setup, and glossary](04-specialized-reference-and-glossary.md).
 
 ---

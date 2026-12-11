@@ -6,7 +6,7 @@ part: "Part IV · Reference Appendices & Glossary"
 chapter: "22"
 canonical_html: "https://pstack.qiwihui.com/en/reference/03-principles-reference.html"
 markdown_url: "https://pstack.qiwihui.com/en/reference/03-principles-reference.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---
@@ -87,5 +87,5 @@ When you spot a common drift pattern during `/poteto-mode` and cannot recall the
 ## Where to go next
 
 - Learn how to steer agents mid-flight with principle names: [Frame prompts and steer](../how-to/01-frame-prompts-and-steer.md).
-- Look up triggers and boundaries for Playbooks and Skills: [Playbooks reference](01-playbooks-reference.md) and [Skills and agents reference](02-skills-reference.md).
+- Look up triggers and boundaries for Playbooks and Skills: [Playbooks reference](01-playbooks-reference.md) and [pstack skills and agents reference](02-skills-reference.md).
 - Browse the 16 TypeScript rules, `/statechart` parameters, and full glossary: [Specialized reference, cross-host setup, and glossary](04-specialized-reference-and-glossary.md).

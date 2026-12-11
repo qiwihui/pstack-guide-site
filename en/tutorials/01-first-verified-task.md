@@ -6,7 +6,7 @@ part: "Part I · Getting Started & Core Mental Model"
 chapter: "01"
 canonical_html: "https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html"
 markdown_url: "https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---
@@ -19,8 +19,8 @@ When you first use AI to write code, it often edits a file and declares the job 
 
 Choose the installation steps for your host tool. If you also want cleanup and terminal or UI control tools (`/deslop`, `control-cli`, `control-ui`), you can install the companion plugin `cursor-team-kit` after you finish.
 
-- **Cursor**: Type `/add-plugin pstack` in the chat input and press Enter to install.
-- **Claude Code**: Run these two commands in order to add the marketplace and install the plugin:
+- **Cursor**: Type `/add-plugin pstack` in the chat input and press Enter to install. For full Custom Mode shortcuts, cloud agents, and troubleshooting, read [pstack for Cursor](../guides/pstack-cursor.md).
+- **Claude Code**: Run these two commands in order to add the marketplace and install the plugin (or see the dedicated walkthrough [pstack for Claude Code](../guides/pstack-claude-code.md)):
 
 ```bash
 /plugin marketplace add cursor/plugins
@@ -76,7 +76,7 @@ When the final reply arrives, check three items to confirm the result meets the 
 
 Keep one boundary in mind as you start using `pstack`: `/poteto-mode` spawns subagents and enforces full verification gates, so it spends more tokens than a normal chat turn. For small, obvious edits such as fixing a typo or tweaking one line of copy, use a regular chat instead and save `/poteto-mode` for work that needs rigor. See [Cost control, boundaries, and troubleshooting](../how-to/14-cost-boundaries-and-troubleshooting.md) for budget tuning and troubleshooting.
 
-If you are unsure which command fits a later task, type `/poteto-help` and describe what you want to do. It selects the matching Skill and gives you a prompt you can copy and run.
+If you are unsure which command fits a later task, type `/poteto-help` and describe what you want to do. It selects the matching Skill from the full [pstack skills](../reference/02-skills-reference.md) list and gives you a prompt you can copy and run.
 
 ## Where to go next
 

@@ -6,7 +6,7 @@ part: "Deel IV · Volledige naslag & Woordenlijst"
 chapter: "22"
 canonical_html: "https://pstack.qiwihui.com/nl/reference/03-principles-reference.html"
 markdown_url: "https://pstack.qiwihui.com/nl/reference/03-principles-reference.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/nl/llms.txt"
 ---

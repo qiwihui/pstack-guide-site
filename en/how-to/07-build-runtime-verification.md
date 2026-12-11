@@ -6,7 +6,7 @@ part: "Part II · Daily Engineering & Verification Workflows"
 chapter: "10"
 canonical_html: "https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html"
 markdown_url: "https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---

@@ -6,7 +6,7 @@ part: "第四部分 · 全量速查与技术参考"
 chapter: "21"
 canonical_html: "https://pstack.qiwihui.com/reference/02-skills-reference.html"
 markdown_url: "https://pstack.qiwihui.com/reference/02-skills-reference.md"
-updated: "2026-12-09"
+updated: "2026-12-11"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---
