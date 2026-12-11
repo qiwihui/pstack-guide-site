@@ -434,6 +434,7 @@ tr:last-child td { border-bottom: none; }
   gap: 12px;
   margin: 0 0 26px;
 }
+.focus-link-card.featured { grid-column: 1 / -1; }
 .focus-link-card {
   display: flex;
   flex-direction: column;

@@ -224,6 +224,14 @@
     "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
   },
   {
+    "title": "pstack 深度解析",
+    "section": "生态指南与速查",
+    "url": "guides/pstack-deep-dive.html",
+    "isArticle": false,
+    "headings": "pstack 是什么 为什么会有 pstack pstack 能在 Cursor 以外运行吗 pstack 怎么用 安装与模型配置 pstack 架构 /poteto-mode 如何工作 22 份 Playbook 各自负责什么 改动前先搞清现状 编写与修改代码 只诊断不改码 推进长程与多阶段任务 安全交接与恢复上下文 维护交付流水线与技能质量 用 /how、/why、/teach 与 /recall 理解代码库 /how 梳理当前实现 /why 从历史记录找依据 /teach 把机制与历史揉成渐进讲解 /recall 重建最近的工作上下文 用 /architect 与 /arena 先定设计再写码 /architect 先画两种结构再选型 /arena 并行竞选再手工融合 /swarm 与 /arena 的区别 用 /interrogate 做多模型实证审查 24 条工程原则 验证是工作流的一等公民 生成与维护项目级运行时验证 用形式化方法与状态图兜底并发与证明 无人值守与过夜运行 pstack 自带的其他实用技能 pstack 不包含什么 把 pstack 改造成你自己的工作流 什么场景值得上 pstack 第一次上手的实用流程 常见踩坑清单 总结 常见问题（FAQ）",
+    "excerpt": "pstack 深度解析 AI 编程代理能够一次吐出几百行代码，但真正的软件工程远不止生成代码行。你依然需要读懂现有系统，敲定接口与数据形状，验证修改在真实环境里跑通，严格审视每一行 diff，并在不破坏现有功能的前提下把代码合入主干。 pstack 正是为了解决这一整段交付链路而设计的工程化插件。它通过一套可组合的技能、工程原则、任务清单和配套程序，把单次对话式的试错改造成有门槛、可验证、能放心并行扩展的研发流程。 pstack 是什么"
+  },
+  {
     "title": "配套工具与适用边界",
     "section": "生态指南与速查",
     "url": "guides/pstack-tools.html",
