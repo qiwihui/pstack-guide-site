@@ -5,7 +5,7 @@ version: "pstack v0.15.51"
 part: "Host & Ecosystem Guides"
 canonical_html: "https://pstack.qiwihui.com/en/guides/pstack-all.html"
 markdown_url: "https://pstack.qiwihui.com/en/guides/pstack-all.md"
-updated: "2026-12-11"
+updated: "2026-12-13"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
 ---
