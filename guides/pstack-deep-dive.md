@@ -5,7 +5,7 @@ version: "pstack v0.15.51"
 part: "生态指南与速查"
 canonical_html: "https://pstack.qiwihui.com/guides/pstack-deep-dive.html"
 markdown_url: "https://pstack.qiwihui.com/guides/pstack-deep-dive.md"
-updated: "2026-12-13"
+updated: "2026-12-18"
 author: "qiwihui (https://qiwihui.com)"
 handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
 ---
